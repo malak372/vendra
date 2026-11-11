@@ -1,0 +1,11 @@
+# Keep all machine-specific secrets out of Git
+node_modules/
+.env
+.env.*
+!.env.example
+generated/
+dist/
+coverage/
+*.log
+.DS_Store
+*.zip
