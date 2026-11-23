@@ -1,20 +1,41 @@
-import cors from "cors";
-import express from "express";
-import { healthRouter } from "./routes/health.routes";
-import { storesRouter } from "./routes/stores.routes";
-import { productsRouter } from "./routes/products.routes";
-
-export const app = express();
-const frontendOrigin = process.env.FRONTEND_ORIGIN;
-app.use(cors(frontendOrigin ? { origin: frontendOrigin } : {}));
-app.use(express.json({ limit: "1mb" }));
-
-app.use("/api", healthRouter);
-app.use("/api", storesRouter);
-app.use("/api", productsRouter);
-
-app.use((_req, res) => { res.status(404).json({ error: "Route not found" }); });
-app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
-  console.error("API error", err);
-  res.status(500).json({ error: "Internal server error" });
+import cors from 'cors';
+import express, {type ErrorRequestHandler} from 'express';
+import { HttpError } from './lib/http';
+import { log } from './lib/logger';
+import { healthRouter } from './routes/health.routes';
+import { storesRouter } from './routes/stores.routes';
+import { productsRouter } from './routes/products.routes';
+import { catalogRouter } from './routes/catalog.routes';
+import { authRouter } from './routes/auth.routes';
+import { cartRouter } from './routes/cart.routes';
+import { checkoutRouter } from './routes/checkout.routes';
+import { merchantRouter } from './routes/merchant.routes';
+import { adminRouter } from './routes/admin.routes';
+import { eventsRouter } from './routes/events.routes';
+export const app=express();
+const origin=process.env.FRONTEND_ORIGIN;
+app.disable('x-powered-by');
+app.use(cors(origin?{origin:origin.split(',').map(s=>s.trim())}:{}));
+app.use(express.json({limit:'256kb'}));
+app.use((req,res,next)=>{
+ const started=Date.now();res.on('finish',()=>log('info','request',{method:req.method,path:req.path,status:res.statusCode,durationMs:Date.now()-started}));next();
 });
+app.use('/api',healthRouter);
+app.use('/api',storesRouter);
+app.use('/api',productsRouter);
+app.use('/api',catalogRouter);
+app.use('/api',authRouter);
+app.use('/api',cartRouter);
+app.use('/api',checkoutRouter);
+app.use('/api',merchantRouter);
+app.use('/api',adminRouter);
+app.use('/api',eventsRouter);
+app.use((_req,res)=>res.status(404).json({error:'Route not found'}));
+const errorHandler:ErrorRequestHandler=(err,req,res,_next)=>{
+ let status=err instanceof HttpError?err.status:500;
+ if((err as {code?:string}).code==='P2002')status=409;
+ if((err as {code?:string}).code==='P2003')status=409;
+ log('error','request_error',{method:req.method,path:req.path,status,code:(err as {code?:string}).code||null,message:status>=500?'Internal error':String(err.message)});
+ res.status(status).json({error:status>=500?(status===503?String(err.message||'Service unavailable'):'Internal server error'):String(err.message)});
+};
+app.use(errorHandler);

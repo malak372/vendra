@@ -1,0 +1,2 @@
+-- DEPRECATED. The chosen architecture uses the SAME shopdb database.
+-- Do not run this file; use sql/01_auth_shopdb.sql after approval.
