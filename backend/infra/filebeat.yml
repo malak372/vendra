@@ -1,0 +1,16 @@
+filebeat.inputs:
+  - type: filestream
+    id: vendra-json-logs
+    enabled: true
+    paths:
+      - /var/log/vendra/vendra.log
+    parsers:
+      - ndjson:
+          target: ''
+          add_error_key: true
+output.elasticsearch:
+  hosts: ['http://elasticsearch:9200']
+  index: 'vendra-logs-%{+yyyy.MM.dd}'
+setup.ilm.enabled: false
+setup.template.name: vendra-logs
+setup.template.pattern: vendra-logs-*
