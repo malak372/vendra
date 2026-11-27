@@ -27,7 +27,7 @@ cartRouter.get('/cart',async(req,res)=>{
  json(res,{storeId:cart.storeId,items:cart.items.map(i=>({productId:i.productId,quantity:i.quantity,product:mapped.get(i.productId)||null}))});
 });
 cartRouter.post('/cart/items',async(req,res)=>{
- const key=await cartKey(req),id=bigId(String(req.body?.productId)),quantity=integer(req.body?.quantity,'quantity',1,99);
+ const key=await cartKey(req),id=bigId(String(req.body?.product_id ?? req.body?.productId),'product_id'),quantity=integer(req.body?.quantity,'quantity',1,99);
  const product=await prisma.products.findFirst({where:{id,is_active:true},select:{store_id:true,stock_qty:true}});
  if(!product)throw new HttpError(404,'Product unavailable');
  const cart=await loadCart(key);
