@@ -11,8 +11,11 @@ storesRouter.get("/stores", async (req, res, next) => {
       res.status(400).json({ error: "Invalid pagination parameters" });
       return;
     }
+    const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
+    if (q.length > 120) { res.status(400).json({error:"Invalid q"}); return; }
     const stores = await prisma.stores.findMany({
-      select: { id: true, name: true, slug: true, currency: true },
+      where: q ? {OR:[{name:{contains:q}},{slug:{contains:q}}]} : undefined,
+      select: { id: true, name: true, slug: true, currency: true, logo_url:true },
       orderBy: { id: "asc" }, skip: (page - 1) * limit, take: limit,
     });
     res.json({ data: stores, page, limit });
@@ -23,7 +26,7 @@ storesRouter.get("/stores/:slug", async (req, res, next) => {
   try {
     const store = await prisma.stores.findUnique({
       where: { slug: String(req.params.slug) },
-      select: { id: true, name: true, slug: true, currency: true },
+      select: { id: true, name: true, slug: true, currency: true, logo_url:true },
     });
     if (!store) { res.status(404).json({ error: "Store not found" }); return; }
     res.json({ data: store });
