@@ -1,0 +1,9 @@
+node_modules/
+generated/
+logs/
+dist/
+.env
+.env.*
+!.env.example
+*.pem
+*.key

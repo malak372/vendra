@@ -1,0 +1,37 @@
+{
+  "name": "vendra-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.19.0" },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "db:pull": "prisma db pull",
+    "db:generate": "prisma generate",
+    "auth:bootstrap": "tsx src/scripts/bootstrap-admin.ts",
+    "search:reindex": "tsx src/scripts/reindex.ts"
+  },
+  "dependencies": {
+    "@elastic/elasticsearch": "^8.17.0",
+    "@prisma/adapter-mariadb": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.0.0",
+    "express": "^5.1.0",
+    "mysql2": "^3.12.0",
+    "redis": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "prisma": "7.10.1",
+    "tsx": "^4.0.0",
+    "typescript": "^5.9.0"
+  }
+}

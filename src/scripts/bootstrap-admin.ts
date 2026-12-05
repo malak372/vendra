@@ -1,0 +1,14 @@
+import 'dotenv/config';
+import bcrypt from 'bcryptjs';
+import {authDb,closeAuthDb} from '../lib/auth-db';
+import {authWritesAllowed} from '../lib/auth-config';
+if (!authWritesAllowed()) throw new Error('Auth writes disabled: set ENABLE_AUTH_WRITES=true and AUTH_CONFIRM_DB to the database name after team approval');
+const email=process.env.ADMIN_EMAIL?.trim().toLowerCase();
+const password=process.env.ADMIN_PASSWORD;
+if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!password||password.length<12)throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD (min 12 chars) in local .env for one-time bootstrap');
+const pool=authDb();
+const [rows]=await pool.query<import('mysql2').RowDataPacket[]>('SELECT COUNT(*) AS c FROM app_users WHERE role=\'admin\'');
+if(Number(rows[0].c)>0)throw new Error('An admin already exists; bootstrap is permitted only once');
+await pool.execute('INSERT INTO app_users(email,password_hash,role,is_active) VALUES(?,?,\'admin\',1)',[email,await bcrypt.hash(password,12)]);
+console.log('Initial admin account created; delete ADMIN_EMAIL and ADMIN_PASSWORD from .env now');
+await closeAuthDb();

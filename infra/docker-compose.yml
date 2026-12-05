@@ -1,0 +1,28 @@
+# LOCAL DEVELOPMENT ONLY; Elasticsearch security disabled and ports on loopback.
+services:
+  redis:
+    image: redis:7.4-alpine
+    ports: ['127.0.0.1:6379:6379']
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.8
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports: ['127.0.0.1:9200:9200']
+    volumes: ['esdata:/usr/share/elasticsearch/data']
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.17.8
+    depends_on: [elasticsearch]
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ports: ['127.0.0.1:5601:5601']
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:8.17.8
+    depends_on: [elasticsearch]
+    command: ['filebeat','-e','--strict.perms=false']
+    volumes:
+      - ./filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - ../logs:/var/log/vendra:ro
+volumes:
+  esdata:
