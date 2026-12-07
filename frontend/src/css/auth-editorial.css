@@ -1,0 +1,402 @@
+/* ==================================================
+   VENDRA — Login & Register Editorial Pages
+   Palette: Emerald #0F5C45 · Tangerine #F28C28 · White #FFFFFF
+   ================================================== */
+
+.va-page {
+  --emerald: #0f5c45;
+  --emerald-deep: #06271d;
+  --emerald-mid: #187a5c;
+  --emerald-soft: #eaf4f0;
+  --tangerine: #f28c28;
+  --tangerine-dark: #d87416;
+  --white: #ffffff;
+  --ink: #10211a;
+  --muted: #556961;
+  --border: #dce8e2;
+
+  min-height: calc(100vh - 80px);
+  background:
+    radial-gradient(circle at 12% 15%, rgba(242, 140, 40, 0.14) 0%, transparent 35%),
+    radial-gradient(circle at 88% 82%, rgba(15, 92, 69, 0.12) 0%, transparent 40%),
+    linear-gradient(180deg, #f3faf7 0%, #ffffff 55%, #eef6f2 100%);
+  display: grid;
+  place-items: center;
+  padding: 36px 0 80px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.va-shell {
+  width: min(1140px, 92%);
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 26px 65px rgba(6, 39, 29, 0.12);
+}
+
+/* ---------- LEFT EMERALD SHOWCASE PANEL ---------- */
+.va-visual-panel {
+  position: relative;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(242, 140, 40, 0.36) 0%, transparent 48%),
+    radial-gradient(circle at 18% 85%, rgba(24, 122, 92, 0.4) 0%, transparent 50%),
+    linear-gradient(145deg, #052219 0%, #0f5c45 65%, #167558 100%);
+  color: var(--white);
+  padding: clamp(32px, 4.5vw, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.va-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(242, 140, 40, 0.45);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.va-brand-pill i {
+  color: var(--tangerine);
+}
+
+.va-visual-panel h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin: 22px 0 14px;
+  color: var(--white);
+}
+
+.va-visual-panel h2 em {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--tangerine);
+}
+
+.va-visual-panel p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+}
+
+.va-perks {
+  display: grid;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.va-perk-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.va-perk-item i {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--tangerine);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* ---------- RIGHT FORM PANEL ---------- */
+.va-form-panel {
+  padding: clamp(32px, 4.5vw, 54px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.va-form-panel h1 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 6px;
+}
+
+.va-sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+/* Role Switcher (Shopper vs Store Owner) */
+.va-role-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 6px;
+  border-radius: 16px;
+  background: #f3f8f5;
+  border: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+
+.va-role-btn {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.va-role-btn.active {
+  background: var(--white);
+  color: var(--emerald);
+  box-shadow: 0 4px 12px rgba(15, 92, 69, 0.1);
+}
+
+.va-role-btn.active i {
+  color: var(--tangerine);
+}
+
+.va-form {
+  display: grid;
+  gap: 16px;
+}
+
+.va-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.va-field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.va-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.va-input-wrap i {
+  position: absolute;
+  left: 15px;
+  color: var(--emerald);
+  font-size: 16px;
+}
+
+.va-input-wrap input {
+  width: 100%;
+  padding: 13px 15px 13px 42px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: #f9fcfa;
+  font-size: 14px;
+  color: var(--ink);
+  outline: 0;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.va-input-wrap input:focus {
+  border-color: var(--emerald);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(15, 92, 69, 0.08);
+}
+
+.va-row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.va-row-between a {
+  color: var(--emerald);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.va-row-between a:hover {
+  color: var(--tangerine);
+}
+
+.va-submit-btn {
+  margin-top: 6px;
+  width: 100%;
+  padding: 15px 22px;
+  border: 0;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #f28c28, #ff9f40);
+  color: var(--white);
+  font-size: 15.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 12px 26px rgba(242, 140, 40, 0.34);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.va-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(242, 140, 40, 0.44);
+}
+
+.va-switch-text {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.va-switch-text a {
+  color: var(--emerald);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.va-switch-text a:hover {
+  color: var(--tangerine);
+}
+
+@media (max-width: 880px) {
+  .va-shell {
+    grid-template-columns: 1fr;
+  }
+  .va-visual-panel {
+    padding: 32px 26px;
+  }
+}
+/* ---------- Enhanced Motion & Split-Screen Fusion ---------- */
+.va-visual-panel {
+  overflow: hidden;
+}
+
+.va-aurora-orb {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 140, 40, 0.34) 0%, transparent 70%);
+  top: -90px;
+  right: -90px;
+  pointer-events: none;
+  filter: blur(18px);
+}
+
+.va-aurora-orb-secondary {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(28, 152, 114, 0.35) 0%, transparent 70%);
+  bottom: -80px;
+  left: -60px;
+  pointer-events: none;
+  filter: blur(18px);
+}
+
+/* Sliding Pill Indicator inside Role Switcher */
+.va-role-tabs {
+  position: relative;
+}
+
+.va-role-btn {
+  position: relative;
+  z-index: 1;
+}
+
+.va-role-btn.active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.va-role-pill-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 92, 69, 0.12);
+  z-index: -1;
+}
+/* ---------- Continuous Alive Motion & Interactive Glow ---------- */
+.va-shell {
+  transition: box-shadow 0.35s ease;
+}
+
+.va-shell:hover {
+  box-shadow: 0 32px 80px rgba(6, 39, 29, 0.18);
+}
+
+.va-perk-item {
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.va-perk-item:hover {
+  border-color: rgba(242, 140, 40, 0.65);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+/* Shimmer Sweep across the Orange Submit Button */
+.va-submit-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.va-submit-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: skewX(-22deg);
+  animation: vaBtnShimmer 3.4s infinite ease-in-out;
+}
+
+@keyframes vaBtnShimmer {
+  0%, 45% {
+    left: -120%;
+  }
+  100% {
+    left: 160%;
+  }
+}
