@@ -1,0 +1,402 @@
+/* ==================================================
+   VENDRA — Order Tracking & Order History Pages
+   Palette: Emerald #0F5C45 · Tangerine #F28C28 · White #FFFFFF
+   ================================================== */
+
+.vo-page {
+  --emerald: #0f5c45;
+  --emerald-deep: #072d21;
+  --emerald-mid: #187a5c;
+  --emerald-soft: #eaf4f0;
+  --tangerine: #f28c28;
+  --tangerine-dark: #d87416;
+  --white: #ffffff;
+  --ink: #10211a;
+  --muted: #556961;
+  --border: #dce8e2;
+
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 12%, rgba(242, 140, 40, 0.12) 0%, transparent 32%),
+    radial-gradient(circle at 90% 42%, rgba(15, 92, 69, 0.1) 0%, transparent 40%),
+    linear-gradient(180deg, #f3faf7 0%, #ffffff 48%, #eef6f2 100%);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  padding: 24px 0 90px;
+}
+
+.vo-container {
+  width: min(1320px, 92%);
+  margin: 0 auto;
+}
+
+/* ---------- HERO BANNER ---------- */
+.vo-hero {
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 86% 22%, rgba(242, 140, 40, 0.34) 0%, transparent 45%),
+    linear-gradient(125deg, #06271d 0%, #0f5c45 58%, #187a5c 100%);
+  color: var(--white);
+  padding: clamp(28px, 4vw, 48px);
+  margin-bottom: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: 0 22px 55px rgba(6, 39, 29, 0.22);
+}
+
+.vo-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(242, 140, 40, 0.45);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.vo-kicker i {
+  color: var(--tangerine);
+}
+
+.vo-hero h1 {
+  font-size: clamp(32px, 3.8vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 14px 0 8px;
+  color: var(--white);
+}
+
+.vo-hero h1 em {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--tangerine);
+}
+
+.vo-hero p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 15px;
+  max-width: 500px;
+}
+
+/* Search Box inside Tracking Hero */
+.vo-track-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  padding: 6px 6px 6px 16px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+.vo-track-search i {
+  color: var(--emerald);
+}
+
+.vo-track-search input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.vo-track-search button {
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #f28c28, #ff9f40);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+/* ---------- TRACKING TIMELINE CARD ---------- */
+.vo-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: clamp(24px, 3.5vw, 36px);
+  margin-bottom: 26px;
+  box-shadow: 0 14px 36px rgba(15, 92, 69, 0.06);
+}
+
+.vo-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #eef4f1;
+}
+
+.vo-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(242, 140, 40, 0.14);
+  color: var(--tangerine-dark);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.vo-status-badge.delivered {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+/* Horizontal Stepper */
+.vo-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  position: relative;
+}
+
+.vo-step {
+  position: relative;
+  padding: 18px;
+  border-radius: 20px;
+  background: #f8fbf9;
+  border: 1.5px solid var(--border);
+  transition: all 0.25s;
+}
+
+.vo-step.done {
+  background: var(--emerald-soft);
+  border-color: var(--emerald);
+}
+
+.vo-step.current {
+  background: linear-gradient(145deg, #06271d, #0f5c45);
+  border-color: var(--tangerine);
+  color: var(--white);
+  box-shadow: 0 14px 30px rgba(15, 92, 69, 0.22);
+}
+
+.vo-step-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--white);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.vo-step.done .vo-step-icon {
+  background: var(--emerald);
+  color: var(--white);
+}
+
+.vo-step.current .vo-step-icon {
+  background: var(--tangerine);
+  color: var(--white);
+}
+
+.vo-step h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+
+.vo-step p {
+  font-size: 12.5px;
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* Boutique Parcel Breakdown Grid */
+.vo-parcels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.vo-parcel-card {
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: #f9fcfa;
+}
+
+.vo-parcel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.vo-parcel-store {
+  font-weight: 800;
+  color: var(--emerald);
+  font-size: 14.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vo-parcel-store i {
+  color: var(--tangerine);
+}
+
+/* ---------- ORDER HISTORY LIST ---------- */
+.vo-filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.vo-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vo-pill {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.vo-pill.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: var(--white);
+}
+
+.vo-history-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 28px rgba(15, 92, 69, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.vo-history-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(15, 92, 69, 0.1);
+}
+
+.vo-hc-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eef4f1;
+}
+
+.vo-hc-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 0;
+}
+
+.vo-hc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: #f6faf8;
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.vo-hc-chip img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.vo-hc-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #eef4f1;
+}
+
+.vo-btn-orange {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 0;
+  background: linear-gradient(135deg, #f28c28, #ff9f40);
+  color: var(--white);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.vo-btn-emerald {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1.5px solid #cde0d7;
+  background: var(--white);
+  color: var(--emerald);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.vo-btn-emerald:hover {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+@media (max-width: 900px) {
+  .vo-stepper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .vo-stepper {
+    grid-template-columns: 1fr;
+  }
+}

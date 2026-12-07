@@ -1,0 +1,432 @@
+/* ==================================================
+   VENDRA — Premium Navbar
+   Palette: Emerald #0F5C45 · White #FFFFFF · Tangerine #F28C28
+   ================================================== */
+
+.vx-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+/* ---------- Top promo strip ---------- */
+.vx-topbar {
+    background: linear-gradient(90deg, #071d16, #0F5C45);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+    font-weight: 500;
+    max-height: 40px;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.35s ease;
+}
+
+.vx-topbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-block: 9px;
+}
+
+.vx-topbar i {
+    color: #F28C28;
+    margin-right: 6px;
+}
+
+.vx-header.scrolled .vx-topbar {
+    max-height: 0;
+    opacity: 0;
+}
+
+/* ---------- Main bar ---------- */
+.vx-nav {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border-bottom: 1px solid rgba(15, 92, 69, 0.08);
+    padding: 14px 0;
+    transition: padding 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vx-header.scrolled .vx-nav {
+    padding: 8px 0;
+    box-shadow: 0 10px 30px rgba(18, 32, 26, 0.08);
+}
+
+.vx-nav > .container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* ---------- Logo ---------- */
+.vx-brand {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 24px;
+}
+
+.vx-brand img {
+    height: 42px;
+    width: auto;
+    transition: transform 0.3s ease, height 0.3s ease;
+}
+
+.vx-brand:hover img {
+    transform: scale(1.04);
+}
+
+.vx-header.scrolled .vx-brand img {
+    height: 36px;
+}
+
+/* ---------- Links (pill group) ---------- */
+.vx-links {
+    gap: 4px;
+    padding: 5px;
+    background: #EAF4F0;
+    border: 1px solid #DCE9E3;
+    border-radius: 999px;
+}
+
+.vx-links .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px !important;
+    border-radius: 999px;
+    color: #65736D !important;
+    font-size: 14.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+.vx-links .nav-link i {
+    font-size: 15px;
+    opacity: 0.7;
+}
+
+.vx-links .nav-link:hover {
+    color: #12201A !important;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.vx-links .nav-link.active {
+    color: #0F5C45 !important;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(15, 92, 69, 0.15);
+}
+
+.vx-links .nav-link.active i {
+    opacity: 1;
+    color: #F28C28;
+}
+
+/* ---------- Icon buttons ---------- */
+.vx-menu-actions,
+.vx-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vx-menu-actions {
+    margin-left: 16px;
+}
+
+.vx-right {
+    margin-left: 8px;
+}
+
+.vx-icon-btn {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid #DCE9E3;
+    background: #ffffff;
+    color: #12201A;
+    font-size: 18px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.vx-icon-btn:hover {
+    color: #0F5C45;
+    border-color: #2F7A66;
+    background: #EAF4F0;
+    transform: translateY(-2px);
+}
+
+.cart-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 2px solid #ffffff;
+    background: linear-gradient(135deg, #F28C28, #FFA64D);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.vx-cart.bump {
+    animation: vx-bump 0.45s ease;
+}
+
+@keyframes vx-bump {
+    0%, 100% { transform: scale(1); }
+    40% { transform: scale(1.18); }
+}
+
+.vx-divider {
+    width: 1px;
+    height: 28px;
+    margin: 0 6px;
+    background: #DCE9E3;
+}
+
+/* ---------- Sign in ---------- */
+.vx-signin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0F5C45, #2F7A66);
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(15, 92, 69, 0.3);
+    transition: all 0.25s ease;
+}
+
+button.vx-signin {
+    border: 0;
+    cursor: pointer;
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vx-signin:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(15, 92, 69, 0.4);
+}
+
+/* ---------- Mobile menu button ---------- */
+.vx-toggler {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid #DCE9E3;
+    border-radius: 14px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.vx-toggler span {
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: #12201A;
+    transition: all 0.3s ease;
+}
+
+.vx-toggler[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.vx-toggler[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.vx-toggler[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Tablet & mobile ---------- */
+@media (max-width: 991.98px) {
+    .vx-brand {
+        margin-right: auto;
+    }
+
+    .vx-brand img {
+        height: 36px;
+    }
+
+    .vx-nav .navbar-collapse {
+        margin-top: 14px;
+        padding: 14px;
+        background: #ffffff;
+        border: 1px solid #DCE9E3;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(18, 32, 26, 0.1);
+    }
+
+    .vx-links {
+        background: transparent;
+        border: 0;
+        padding: 0;
+        border-radius: 0;
+    }
+
+    .vx-links .nav-link {
+        display: flex;
+        padding: 12px 16px !important;
+        border-radius: 14px;
+    }
+
+    .vx-links .nav-link.active {
+        background: #EAF4F0;
+        box-shadow: none;
+    }
+
+    .vx-menu-actions {
+        margin: 12px 0 0;
+        padding-top: 12px;
+        border-top: 1px solid #DCE9E3;
+        flex-wrap: wrap;
+    }
+
+    .vx-menu-actions .vx-icon-btn {
+        width: auto;
+        flex: 1;
+        display: inline-flex;
+        gap: 8px;
+        justify-content: center;
+        border-radius: 14px;
+        font-size: 14.5px;
+        font-weight: 600;
+    }
+
+    .vx-menu-actions .vx-icon-btn i {
+        font-size: 17px;
+    }
+
+    .vx-menu-actions .vx-signin {
+        width: 100%;
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .vx-topbar {
+        font-size: 12px;
+    }
+
+    .vx-topbar .container {
+        justify-content: center;
+    }
+}
+/* ---------- Refinement for Emerald + Tangerine Header Balance ---------- */
+
+/* Active link pill highlight */
+.vx-links .nav-link.active {
+  background: #ffffff !important;
+  color: #0f5c45 !important;
+  box-shadow: 0 4px 12px rgba(15, 92, 69, 0.14) !important;
+}
+
+.vx-links .nav-link.active i {
+  color: #f28c28 !important;
+  opacity: 1 !important;
+}
+
+/* Differentiate "My Orders" button so it doesn't clash with "Sign in" */
+.vx-right a[href*="order"],
+.vx-right .btn-orders,
+.vx-menu-actions a[href*="order"] {
+  background: #eaf4f0 !important;
+  color: #0f5c45 !important;
+  border: 1px solid #cde0d7 !important;
+  box-shadow: none !important;
+}
+
+.vx-right a[href*="order"]:hover,
+.vx-menu-actions a[href*="order"]:hover {
+  background: #d8ece3 !important;
+  color: #0a4333 !important;
+}
+
+/* Make primary "Sign in" CTA pop in Signature Tangerine */
+.vx-signin {
+  background: linear-gradient(135deg, #f28c28, #ff9f40) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(242, 140, 40, 0.32) !important;
+}
+
+.vx-signin:hover {
+  background: linear-gradient(135deg, #d87416, #f28c28) !important;
+  box-shadow: 0 12px 26px rgba(242, 140, 40, 0.42) !important;
+}
+/* Force convert purple logo to Emerald & Tangerine regardless of cache or inline SVG */
+.vx-brand img {
+  filter: hue-rotate(235deg) saturate(1.15) brightness(0.72) !important;
+}
+
+.vx-brand svg rect,
+.vx-brand svg [fill="#7c3aed"],
+.vx-brand svg [fill="#6d28d9"],
+.vx-brand svg [fill="#8b5cf6"] {
+  fill: #0f5c45 !important;
+}
+
+.vx-brand svg circle,
+.vx-brand svg [fill="#a78bfa"] {
+  fill: #f28c28 !important;
+}
+
+/* ---------- Keep the desktop header on ONE row ---------- */
+@media (min-width: 992px) {
+  .vx-nav > .container {
+    flex-wrap: nowrap;
+  }
+  .vx-links {
+    flex-wrap: nowrap;
+  }
+  .vx-links .nav-link {
+    white-space: nowrap;
+  }
+  .vx-right,
+  .vx-menu-actions {
+    flex-shrink: 0;
+  }
+  .vx-right .vx-signin {
+    white-space: nowrap;
+  }
+  .vx-user-name {
+    display: inline-block;
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+  }
+}
+
+/* Medium desktops: icon-only "My Orders" to save space */
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  .vx-right a[href="/orders"].vx-signin {
+    padding: 0 14px;
+    font-size: 0;
+    gap: 0;
+  }
+  .vx-right a[href="/orders"].vx-signin i {
+    font-size: 16px;
+  }
+  .vx-links .nav-link {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
