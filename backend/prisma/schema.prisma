@@ -108,8 +108,6 @@ model products {
   stock_qty   Int           @default(0)
   is_active   Boolean       @default(true)
   created_at  DateTime      @db.DateTime(0)
-  description String?       @db.Text
-  old_price   Decimal?      @db.Decimal(10, 2)
   image_url   String?       @db.VarChar(2048)
   order_items order_items[]
   stores      stores        @relation(fields: [store_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_products_store")
@@ -124,7 +122,6 @@ model stores {
   slug       String      @unique(map: "uq_stores_slug") @db.VarChar(120)
   currency   String      @default("USD") @db.Char(3)
   created_at DateTime    @db.DateTime(0)
-  logo_url   String?     @db.VarChar(2048)
   customers  customers[]
   orders     orders[]
   products   products[]
@@ -140,6 +137,42 @@ model tenants {
   country_code String       @db.Char(2)
   created_at   DateTime     @db.DateTime(0)
   stores       stores[]
+}
+
+model app_order_ownership {
+  user_id    BigInt    @db.UnsignedBigInt
+  order_id   BigInt    @db.UnsignedBigInt
+  source_db  String    @db.VarChar(64)
+  store_id   Int       @db.UnsignedInt
+  created_at DateTime  @default(now()) @db.DateTime(0)
+  app_users  app_users @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_order_ownership_app_user")
+
+  @@id([user_id, source_db, order_id])
+  @@unique([source_db, order_id], map: "uq_app_order_source")
+  @@index([user_id, created_at], map: "idx_app_order_owner_time")
+}
+
+model app_users {
+  id                   BigInt                 @id @default(autoincrement()) @db.UnsignedBigInt
+  email                String                 @unique(map: "uq_app_users_email") @db.VarChar(190)
+  password_hash        String                 @db.VarChar(255)
+  role                 app_users_role
+  is_active            Boolean                @default(true)
+  created_at           DateTime               @default(now()) @db.DateTime(0)
+  app_order_ownership  app_order_ownership[]
+  merchant_assignments merchant_assignments[]
+
+  @@index([role, is_active], map: "idx_app_users_role_active")
+}
+
+model merchant_assignments {
+  user_id   BigInt    @db.UnsignedBigInt
+  store_id  Int       @db.UnsignedInt
+  tenant_id Int       @db.UnsignedInt
+  app_users app_users @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_assignments_app_user")
+
+  @@id([user_id, store_id])
+  @@index([store_id, tenant_id], map: "idx_merchant_assignments_store")
 }
 
 enum tenants_plan {
@@ -197,24 +230,8 @@ enum events_device {
   app
 }
 
-// App-owned tables. Do not change the eight original coursework tables via db push.
-model reviews {
-  id         BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
-  product_id BigInt   @db.UnsignedBigInt
-  user_id    BigInt   @db.UnsignedBigInt
-  rating     Int      @db.UnsignedTinyInt
-  comment    String?  @db.Text
-  created_at DateTime @default(now()) @db.DateTime(0)
-
-  @@unique([product_id, user_id], map: "uq_review_product_user")
-  @@index([product_id, created_at], map: "idx_reviews_product_created")
-}
-
-model wishlist {
-  user_id    BigInt   @db.UnsignedBigInt
-  product_id BigInt   @db.UnsignedBigInt
-  created_at DateTime @default(now()) @db.DateTime(0)
-
-  @@id([user_id, product_id])
-  @@index([product_id], map: "idx_wishlist_product")
+enum app_users_role {
+  customer
+  merchant
+  admin
 }
