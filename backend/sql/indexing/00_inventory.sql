@@ -1,0 +1,32 @@
+-- Read-only metadata, MySQL 8.0. Run with the isolated clone selected.
+SELECT DATABASE() AS selected_schema, VERSION() AS mysql_version,
+       @@session.optimizer_switch AS optimizer_switch;
+
+SELECT TABLE_NAME, ENGINE, TABLE_ROWS AS estimated_rows, DATA_LENGTH, INDEX_LENGTH
+FROM information_schema.TABLES
+WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE'
+ORDER BY TABLE_NAME;
+
+SELECT TABLE_NAME, INDEX_NAME, NON_UNIQUE, SEQ_IN_INDEX, COLUMN_NAME, EXPRESSION,
+       COLLATION, SUB_PART, CARDINALITY, INDEX_TYPE, IS_VISIBLE, INDEX_COMMENT
+FROM information_schema.STATISTICS
+WHERE TABLE_SCHEMA = DATABASE()
+ORDER BY TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX;
+
+SELECT tc.TABLE_NAME, tc.CONSTRAINT_NAME, tc.CONSTRAINT_TYPE,
+       k.ORDINAL_POSITION, k.COLUMN_NAME, k.REFERENCED_TABLE_NAME, k.REFERENCED_COLUMN_NAME,
+       r.UPDATE_RULE, r.DELETE_RULE
+FROM information_schema.TABLE_CONSTRAINTS AS tc
+LEFT JOIN information_schema.KEY_COLUMN_USAGE AS k
+  ON k.CONSTRAINT_SCHEMA = tc.CONSTRAINT_SCHEMA AND k.TABLE_NAME = tc.TABLE_NAME
+ AND k.CONSTRAINT_NAME = tc.CONSTRAINT_NAME
+LEFT JOIN information_schema.REFERENTIAL_CONSTRAINTS AS r
+  ON r.CONSTRAINT_SCHEMA = tc.CONSTRAINT_SCHEMA AND r.TABLE_NAME = tc.TABLE_NAME
+ AND r.CONSTRAINT_NAME = tc.CONSTRAINT_NAME
+WHERE tc.TABLE_SCHEMA = DATABASE()
+ORDER BY tc.TABLE_NAME, tc.CONSTRAINT_NAME, k.ORDINAL_POSITION;
+
+-- Optional if sys is available and the account can read it. Interpret usage
+-- only over a known Performance Schema observation window.
+-- SELECT * FROM sys.schema_redundant_indexes WHERE table_schema = DATABASE();
+-- SELECT * FROM sys.schema_unused_indexes WHERE object_schema = DATABASE();

@@ -1,0 +1,596 @@
+.vendra-admin {
+  min-height: 100svh;
+  color: var(--dark);
+  background: var(--bg-soft);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.vendra-admin :is(a, button, input, select, main, .va-admin-table-scroll):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.va-admin-layout {
+  display: grid;
+  grid-template-columns: 246px minmax(0, 1fr);
+}
+
+.va-admin-skip {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--primary);
+}
+
+.va-admin-skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.va-admin-sidebar {
+  min-width: 0;
+  padding: 24px 16px;
+  border-right: 1px solid var(--border);
+  background: var(--white);
+}
+
+.va-admin-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 8px 22px;
+}
+
+.va-admin-brand {
+  display: inline-flex;
+  border-radius: 8px;
+}
+
+.va-admin-brand img {
+  display: block;
+  height: auto;
+}
+
+.va-admin-navigation ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.va-admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  color: var(--primary-dark);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.va-admin-nav-item:is(:hover, [aria-current="page"]) {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.va-admin-menu-toggle,
+.va-admin-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid var(--primary);
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.va-admin-button:hover {
+  border-color: var(--primary-dark);
+  background: var(--primary-dark);
+  color: var(--white);
+}
+
+.va-admin-menu-toggle,
+.va-admin-button-outline {
+  flex-shrink: 0;
+  border-color: var(--border);
+  background: var(--white);
+  color: var(--primary-dark);
+}
+
+.va-admin-menu-toggle {
+  display: none;
+}
+
+.va-admin-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.va-admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  min-height: 80px;
+  padding: 14px clamp(18px, 4vw, 48px);
+  border-bottom: 1px solid var(--border);
+  background: var(--white);
+}
+
+.va-admin-header-title {
+  color: var(--primary-dark);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.va-admin-header-account,
+.va-admin-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.va-admin-identity i {
+  color: var(--primary);
+  font-size: 1.35rem;
+}
+
+.va-admin-identity span,
+.va-admin-identity strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 0.8125rem;
+}
+
+.va-admin-identity span {
+  color: var(--text);
+}
+
+.va-admin-main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 48px);
+}
+
+.va-admin-dashboard-heading {
+  margin-bottom: 24px;
+  padding: clamp(22px, 4vw, 36px);
+  border-radius: var(--radius);
+  background: linear-gradient(120deg, var(--primary-dark), var(--primary));
+  box-shadow: var(--shadow);
+  color: var(--white);
+}
+
+.va-admin-dashboard-heading h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.va-admin-dashboard-heading p {
+  margin: 0;
+  color: var(--primary-soft);
+}
+
+.va-admin-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.va-admin-panel {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.va-admin-metric dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary-dark);
+  font-size: 0.875rem;
+}
+
+.va-admin-metric-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 1rem;
+}
+
+.va-admin-metric:nth-child(3) .va-admin-metric-icon {
+  background: var(--accent-soft);
+  color: var(--primary-dark);
+  box-shadow: inset 0 -2px var(--accent);
+}
+
+.va-admin-metric dd {
+  margin: 12px 0 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.va-admin-metric .va-admin-count-unavailable {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.va-admin-feedback h1,
+.va-admin-feedback h2,
+.va-admin-access-panel h1 {
+  color: var(--primary-dark);
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  font-weight: 800;
+}
+
+.va-admin-feedback p,
+.va-admin-access-panel p {
+  margin: 0;
+  color: var(--text);
+}
+
+.va-admin-metrics + .va-admin-feedback,
+.va-admin-feedback .va-admin-button {
+  margin-top: 16px;
+}
+
+.va-admin-access {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.va-admin-access-panel {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  width: min(100%, 460px);
+  padding: clamp(22px, 5vw, 36px);
+}
+
+.va-admin-text-link {
+  color: var(--primary);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.va-admin-list {
+  display: grid;
+  gap: 16px;
+  padding: clamp(14px, 3vw, 20px);
+}
+
+.va-admin-list-search {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 360px);
+  color: var(--primary-dark);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.va-admin-list-search :is(input, select) {
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  color: var(--dark);
+  font-weight: 500;
+}
+
+.va-admin-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.va-admin-filters .va-admin-list-search {
+  flex: 1 1 150px;
+  width: auto;
+}
+
+.va-admin-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.va-admin-action-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.va-admin-action-bar p {
+  margin: 0;
+  color: var(--primary-dark);
+}
+
+.va-admin-dialog {
+  width: min(510px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: clamp(16px, 4vw, 26px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--dark);
+  box-shadow: var(--shadow);
+}
+
+.va-admin-dialog::backdrop {
+  background: rgb(10 67 51 / 55%);
+}
+
+.va-admin-dialog :is(form, fieldset) {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.va-admin-dialog .va-admin-list-search {
+  width: 100%;
+}
+
+.va-admin-dialog h2 {
+  margin: 0;
+  color: var(--primary-dark);
+  font-size: 1.25rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.va-admin-dialog p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.va-admin-action-error {
+  color: #9a2e25;
+}
+
+.va-admin-back {
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+.va-admin-order-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.va-admin-order-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.va-admin-detail-heading {
+  color: var(--primary-dark);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.va-admin-breakdown {
+  margin-top: 16px;
+}
+
+.va-admin-breakdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.va-admin-breakdown-header h2 {
+  margin: 0;
+}
+
+.va-admin-count-chart,
+.va-admin-account-details {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.va-admin-count-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+}
+
+.va-admin-count-row dd,
+.va-admin-account-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.va-admin-count-row dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.va-admin-count-track {
+  grid-column: 1 / -1;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--primary-soft);
+}
+
+.va-admin-count-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+}
+
+.va-admin-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 16px;
+}
+
+.va-admin-settings-note {
+  margin: 10px 0 0;
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.va-admin-list-message {
+  margin: 0;
+  color: var(--text);
+}
+
+.va-admin-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.va-admin-table {
+  width: 100%;
+  min-width: 600px;
+  font-size: 0.875rem;
+}
+
+.va-admin-table :is(th, td) {
+  padding: 12px;
+  text-align: start;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.vendra-admin[data-table-density="compact"] .va-admin-table :is(th, td) {
+  padding-block: 7px;
+}
+
+.va-admin-table th {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.va-admin-table:has(th:nth-child(8)) {
+  min-width: 880px;
+}
+
+.va-admin-table:has(th:nth-child(10)) {
+  min-width: 1120px;
+}
+
+.va-admin-table tbody tr {
+  border-top: 1px solid var(--border);
+}
+
+.va-admin-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--dark);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.va-admin-status-active {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.va-admin-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.va-admin-pagination button:disabled {
+  background: var(--bg-soft);
+  border-color: var(--border);
+  color: var(--text);
+  cursor: default;
+}
+
+@media (max-width: 1199px) {
+  .va-admin-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .va-admin-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .va-admin-sidebar {
+    padding: 12px 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .va-admin-brand-row {
+    padding: 0;
+  }
+
+  .va-admin-menu-toggle {
+    display: inline-flex;
+  }
+
+  .va-admin-navigation {
+    display: none;
+  }
+
+  .va-admin-navigation-open {
+    display: block;
+    padding-top: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .va-admin-header-account {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .va-admin-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

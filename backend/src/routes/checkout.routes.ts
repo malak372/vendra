@@ -47,14 +47,14 @@ checkoutRouter.post('/customer/checkout',...customerOnly,requireDevWrites,async(
 });
 checkoutRouter.get('/customer/orders',...customerOnly,async(req,res)=>{
  const user=res.locals.identity as Identity,{page,limit,skip}=pageArgs(req);
- const [rows]=await authDb().query<import('mysql2').RowDataPacket[]>('SELECT order_id,store_id FROM app_order_ownership WHERE user_id=? AND source_db=? ORDER BY created_at DESC LIMIT ? OFFSET ?',[user.id,currentDb(),limit,skip]);
+ const [rows]=await authDb().query<import('mysql2').RowDataPacket[]>('SELECT order_id,store_id FROM app_order_ownership WHERE user_id=CAST(? AS UNSIGNED) AND source_db=? ORDER BY created_at DESC LIMIT ? OFFSET ?',[user.id,currentDb(),limit,skip]);
  const ids=rows.map(r=>BigInt(String(r.order_id)));
  const orders=ids.length?await prisma.orders.findMany({where:{id:{in:ids}},select:{id:true,store_id:true,order_number:true,status:true,total:true,currency:true,created_at:true},orderBy:{id:'desc'}}):[];
  json(res,{data:orders,page,limit});
 });
 checkoutRouter.get('/customer/orders/:id',...customerOnly,async(req,res)=>{
  const user=res.locals.identity as Identity,id=bigId(String(req.params.id));
- const [rows]=await authDb().query<import('mysql2').RowDataPacket[]>('SELECT store_id FROM app_order_ownership WHERE user_id=? AND source_db=? AND order_id=? LIMIT 1',[user.id,currentDb(),id.toString()]);
+ const [rows]=await authDb().query<import('mysql2').RowDataPacket[]>('SELECT store_id FROM app_order_ownership WHERE user_id=CAST(? AS UNSIGNED) AND source_db=? AND order_id=CAST(? AS UNSIGNED) LIMIT 1',[user.id,currentDb(),id.toString()]);
  if(!rows.length)throw new HttpError(404,'Order not found');
  const order=await prisma.orders.findFirst({where:{id,store_id:Number(rows[0].store_id)},include:{order_items:{select:{quantity:true,unit_price:true,line_total:true,products:{select:{title:true,sku:true}}}}}});
  if(!order)throw new HttpError(404,'Order not found');json(res,{data:order});
