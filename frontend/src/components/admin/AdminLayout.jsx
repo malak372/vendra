@@ -10,13 +10,37 @@ const adminSections = [
   { label: "Orders", icon: "bi-receipt", path: "/admin/orders" },
   { label: "Products", icon: "bi-box-seam", path: "/admin/products" },
   { label: "Activity", icon: "bi-activity", path: "/admin/activity" },
+  { label: "Reports", icon: "bi-bar-chart", path: "/admin/reports" },
+  { label: "Settings", icon: "bi-gear", path: "/admin/settings" },
 ];
+
+const TABLE_DENSITY_KEY = "vendraAdminTableDensity";
+
+function readTableDensity() {
+  try {
+    if (window.localStorage.getItem(TABLE_DENSITY_KEY) === "compact") return "compact";
+  } catch {
+    // The default layout is available when browser storage is blocked.
+  }
+  return "comfortable";
+}
 
 export default function AdminLayout() {
   const admin = useOutletContext();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  const [tableDensity, setTableDensity] = useState(readTableDensity);
+
+  function updateTableDensity(value) {
+    setTableDensity(value);
+    try {
+      window.localStorage.setItem(TABLE_DENSITY_KEY, value);
+      return true;
+    } catch {
+      return false;
+    }
+  }
 
   async function handleLogout() {
     setSigningOut(true);
@@ -25,7 +49,7 @@ export default function AdminLayout() {
   }
 
   return (
-    <div className="vendra-admin va-admin-layout">
+    <div className="vendra-admin va-admin-layout" data-table-density={tableDensity}>
       <a className="va-admin-skip" href="#admin-main">Skip to content</a>
       <aside className="va-admin-sidebar">
         <div className="va-admin-brand-row">
@@ -80,7 +104,7 @@ export default function AdminLayout() {
         </header>
 
         <main className="va-admin-main" id="admin-main" tabIndex={-1}>
-          <Outlet />
+          <Outlet context={{ admin, tableDensity, updateTableDensity }} />
         </main>
       </div>
     </div>

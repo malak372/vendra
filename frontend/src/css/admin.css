@@ -405,6 +405,73 @@
   font-weight: 800;
 }
 
+.va-admin-breakdown {
+  margin-top: 16px;
+}
+
+.va-admin-breakdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.va-admin-breakdown-header h2 {
+  margin: 0;
+}
+
+.va-admin-count-chart,
+.va-admin-account-details {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.va-admin-count-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+}
+
+.va-admin-count-row dd,
+.va-admin-account-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.va-admin-count-row dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.va-admin-count-track {
+  grid-column: 1 / -1;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--primary-soft);
+}
+
+.va-admin-count-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+}
+
+.va-admin-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 16px;
+}
+
+.va-admin-settings-note {
+  margin: 10px 0 0;
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
 .va-admin-list-message {
   margin: 0;
   color: var(--text);
@@ -427,6 +494,10 @@
   text-align: start;
   vertical-align: middle;
   overflow-wrap: anywhere;
+}
+
+.vendra-admin[data-table-density="compact"] .va-admin-table :is(th, td) {
+  padding-block: 7px;
 }
 
 .va-admin-table th {

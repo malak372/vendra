@@ -27,6 +27,8 @@ import AdminActivity from "./pages/AdminActivity";
 import AdminMerchants, { AdminMerchantAssignments } from "./pages/AdminMerchants";
 import AdminOrders, { AdminOrderDetail } from "./pages/AdminOrders";
 import AdminProducts from "./pages/AdminProducts";
+import AdminReports from "./pages/AdminReports";
+import AdminSettings from "./pages/AdminSettings";
 
 function StorefrontLayout() {
   return (
@@ -53,6 +55,8 @@ function App() {
             <Route path="orders/:id" element={<AdminOrderDetail />} />
             <Route path="products" element={<AdminProducts />} />
             <Route path="activity" element={<AdminActivity />} />
+            <Route path="reports" element={<AdminReports />} />
+            <Route path="settings" element={<AdminSettings />} />
             <Route path="*" element={<AdminPageUnavailable />} />
           </Route>
         </Route>
