@@ -195,7 +195,7 @@ export async function logout() {
   clearCartCache();
 }
 
-export const me = () => request("/auth/me");
+export const me = (signal) => request("/auth/me", { signal });
 
 export function isCustomer() {
   const u = getUser();

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   motion,
   AnimatePresence,
@@ -42,8 +42,20 @@ const PERKS = [
   },
 ];
 
+function safeLoginRedirect(value) {
+  if (!value?.startsWith("/") || value.startsWith("//") || /[\\\t\n\r]/.test(value)) return null;
+  const target = new URL(value, window.location.origin);
+  if (target.origin !== window.location.origin || target.pathname.startsWith("//")) {
+    return null;
+  }
+  return target.pathname + target.search + target.hash;
+}
+
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirect = safeLoginRedirect(new URLSearchParams(location.search).get("redirect"));
+  const adminSignIn = /^\/admin(?:\/|[?#]|$)/i.test(redirect || "");
   const [role, setRole] = useState("shopper");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -82,11 +94,10 @@ export default function Login() {
     setIsSubmitting(true);
     try {
       const user = await login(email.trim().toLowerCase(), password);
-      if (role === "seller" && user.role !== "merchant") {
+      if (!adminSignIn && role === "seller" && user.role !== "merchant") {
         setError("Signed in, but this account is a shopper account (not a store owner).");
       }
-      const redirect = new URLSearchParams(window.location.search).get("redirect") || "/";
-      setTimeout(() => navigate(redirect.startsWith("/") ? redirect : "/"), 550);
+      setTimeout(() => navigate(redirect || (user.role === "admin" ? "/admin" : "/")), 550);
     } catch (err) {
       setError(err.status === 401 ? "Incorrect email or password." : err.message);
       setIsSubmitting(false);
@@ -148,14 +159,16 @@ export default function Login() {
 
             <AnimatePresence mode="wait">
               <motion.div
-                key={role}
+                key={adminSignIn ? "admin" : role}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.3 }}
               >
                 <h2>
-                  {role === "shopper" ? (
+                  {adminSignIn ? (
+                    <>Vendra platform<br /><em>administration.</em></>
+                  ) : role === "shopper" ? (
                     <>
                       Welcome back to
                       <br />
@@ -170,7 +183,9 @@ export default function Login() {
                   )}
                 </h2>
                 <p>
-                  {role === "shopper"
+                  {adminSignIn
+                    ? "Sign in with your administrator account to access the marketplace dashboard."
+                    : role === "shopper"
                     ? "Sign in to access your saved multi-store cart, track consolidated deliveries, or manage your boutique wishlist."
                     : "Access your Vendra seller dashboard to track incoming multi-store orders, update inventory, and view payouts."}
                 </p>
@@ -180,7 +195,7 @@ export default function Login() {
 
           {/* Continuously Floating Perks Widgets */}
           <div className="va-perks" style={{ position: "relative", zIndex: 2 }}>
-            {PERKS.map((perk, idx) => (
+            {!adminSignIn && PERKS.map((perk, idx) => (
               <motion.div
                 key={perk.text}
                 className="va-perk-item"
@@ -225,12 +240,16 @@ export default function Login() {
           initial="hidden"
           animate="visible"
         >
-          <motion.h1 variants={itemSlideUp}>Sign in</motion.h1>
+          <motion.h1 variants={itemSlideUp}>{adminSignIn ? "Administrator sign-in" : "Sign in"}</motion.h1>
           <motion.p variants={itemSlideUp} className="va-sub">
-            Choose your account type to continue
+            {adminSignIn
+              ? location.state?.adminSessionExpired
+                ? "Your session has ended. Sign in again to continue."
+                : "Use your Platform Administrator account."
+              : "Choose your account type to continue"}
           </motion.p>
 
-          <motion.div variants={itemSlideUp} className="va-role-tabs">
+          {!adminSignIn && <motion.div variants={itemSlideUp} className="va-role-tabs">
             {[
               { id: "shopper", label: "Shopper", icon: "bi-person-fill" },
               { id: "seller", label: "Store Owner", icon: "bi-shop" },
@@ -251,7 +270,7 @@ export default function Login() {
                 <i className={`bi ${tab.icon}`} /> {tab.label}
               </button>
             ))}
-          </motion.div>
+          </motion.div>}
 
           <form className="va-form" onSubmit={handleSubmit}>
             <motion.div variants={itemSlideUp} className="va-field">
@@ -284,7 +303,7 @@ export default function Login() {
               </div>
             </motion.div>
 
-            <motion.div variants={itemSlideUp} className="va-row-between">
+            {!adminSignIn && <motion.div variants={itemSlideUp} className="va-row-between">
               <label
                 style={{
                   display: "inline-flex",
@@ -301,7 +320,7 @@ export default function Login() {
                 <span>Remember me</span>
               </label>
               <Link to="/login">Forgot password?</Link>
-            </motion.div>
+            </motion.div>}
 
             {error && (
               <p role="alert" style={{ color: "#c0392b", fontSize: "13.5px", margin: "0 0 12px" }}>
@@ -323,7 +342,7 @@ export default function Login() {
                 </>
               ) : (
                 <>
-                  Sign in as {role === "shopper" ? "Shopper" : "Store Owner"}{" "}
+                  {adminSignIn ? "Sign in" : `Sign in as ${role === "shopper" ? "Shopper" : "Store Owner"}`}{" "}
                   <i className="bi bi-arrow-right" />
                 </>
               )}
@@ -331,7 +350,9 @@ export default function Login() {
           </form>
 
           <motion.p variants={itemSlideUp} className="va-switch-text">
-            New to Vendra? <Link to="/register">Create an account</Link>
+            {adminSignIn ? <Link to="/login">Shopper or store owner sign-in</Link> : (
+              <>New to Vendra? <Link to="/register">Create an account</Link></>
+            )}
           </motion.p>
         </motion.div>
       </motion.div>

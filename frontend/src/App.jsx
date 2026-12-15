@@ -1,5 +1,6 @@
 import {
   BrowserRouter,
+  Outlet,
   Route,
   Routes
 } from "react-router-dom";
@@ -17,39 +18,72 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Stores from "./pages/Stores";
 import Wishlist from "./pages/Wishlist";
+import AdminGate from "./components/admin/AdminGate";
+import AdminLayout, { AdminPageUnavailable } from "./components/admin/AdminLayout";
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminStores from "./pages/AdminStores";
+import AdminUsers from "./pages/AdminUsers";
+import AdminActivity from "./pages/AdminActivity";
+import AdminMerchants, { AdminMerchantAssignments } from "./pages/AdminMerchants";
+import AdminOrders, { AdminOrderDetail } from "./pages/AdminOrders";
+import AdminProducts from "./pages/AdminProducts";
+
+function StorefrontLayout() {
+  return (
+    <>
+      <Navbar />
+      <Outlet />
+      <Footer />
+    </>
+  );
+}
 
 function App() {
   return (
     <BrowserRouter>
-      <Navbar />
-
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/admin" element={<AdminGate />}>
+          <Route element={<AdminLayout />}>
+            <Route index element={<AdminDashboard />} />
+            <Route path="merchants" element={<AdminMerchants />} />
+            <Route path="merchants/:id/assignments" element={<AdminMerchantAssignments />} />
+            <Route path="stores" element={<AdminStores />} />
+            <Route path="users" element={<AdminUsers />} />
+            <Route path="orders" element={<AdminOrders />} />
+            <Route path="orders/:id" element={<AdminOrderDetail />} />
+            <Route path="products" element={<AdminProducts />} />
+            <Route path="activity" element={<AdminActivity />} />
+            <Route path="*" element={<AdminPageUnavailable />} />
+          </Route>
+        </Route>
 
-        <Route path="/products" element={<Products />} />
-        <Route path="/product/:productName" element={<ProductDetails />} />
-        <Route path="/product/:name" element={<ProductDetails />} />
+        <Route element={<StorefrontLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/login" element={<Login />} />
 
-        <Route path="/stores" element={<Stores />} />
-        <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/product/:productName" element={<ProductDetails />} />
+          <Route path="/product/:name" element={<ProductDetails />} />
 
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/checkout" element={<Checkout />} />
+          <Route path="/stores" element={<Stores />} />
+          <Route path="/wishlist" element={<Wishlist />} />
 
-        {/* Order History Routes */}
-        <Route path="/orders" element={<OrderHistory />} />
-        <Route path="/order-history" element={<OrderHistory />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
 
-        {/* Order Tracking Routes */}
-        <Route path="/track-order" element={<OrderTracking />} />
-        <Route path="/track-order/:id" element={<OrderTracking />} />
-        <Route path="/order-tracking" element={<OrderTracking />} />
-        <Route path="/order-tracking/:id" element={<OrderTracking />} />
+          {/* Order History Routes */}
+          <Route path="/orders" element={<OrderHistory />} />
+          <Route path="/order-history" element={<OrderHistory />} />
+
+          {/* Order Tracking Routes */}
+          <Route path="/track-order" element={<OrderTracking />} />
+          <Route path="/track-order/:id" element={<OrderTracking />} />
+          <Route path="/order-tracking" element={<OrderTracking />} />
+          <Route path="/order-tracking/:id" element={<OrderTracking />} />
+          <Route path="*" element={<></>} />
+        </Route>
       </Routes>
-
-      <Footer />
     </BrowserRouter>
   );
 }

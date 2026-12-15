@@ -105,7 +105,7 @@ export async function request(path, { method = "GET", body, query, auth = true, 
 
   if (!response.ok) {
     // Expired / revoked session: forget it so the UI shows "Sign in" again.
-    if (response.status === 401 && token) clearSession();
+    if (response.status === 401 && token && !signal?.aborted && getToken() === token) clearSession();
     throw new ApiError(response.status, friendlyError(response.status, data?.error));
   }
   return data;
