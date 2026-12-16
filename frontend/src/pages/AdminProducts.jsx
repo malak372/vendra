@@ -16,7 +16,6 @@ const productColumns = [
   { label: "Store ID", value: (product) => displayId(product.store_id) },
   { label: "Tenant ID", value: (product) => displayId(product.tenant_id) },
   { label: "Price", value: (product) => amountLabel(product.price, product.currency) },
-  { label: "Previous price", value: (product) => product.old_price === null ? "None" : amountLabel(product.old_price, product.currency) },
   { label: "Stock quantity", value: (product) => product.stock_qty ?? "Unavailable" },
   { label: "Status", value: (product) => activeLabel(product.is_active) },
   { label: "Created (local time)", value: (product) => dateLabel(product.created_at) },
