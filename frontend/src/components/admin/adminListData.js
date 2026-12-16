@@ -2,13 +2,13 @@ export const PAGE_SIZE = 20;
 const MAX_OFFSET = 10_000;
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "medium" });
 
-export function readAdminPage(response, page) {
+export function readAdminPage(response, page, limit = PAGE_SIZE) {
   if (
     response?.page !== page ||
-    response.limit !== PAGE_SIZE ||
+    response.limit !== limit ||
     (response.has_more !== undefined && typeof response.has_more !== "boolean") ||
     !Array.isArray(response.data) ||
-    response.data.length > PAGE_SIZE ||
+    response.data.length > limit ||
     response.data.some((row) => !row || typeof row !== "object" || Array.isArray(row))
   ) {
     throw new Error("The server did not return a valid page of results.");
@@ -18,14 +18,6 @@ export function readAdminPage(response, page) {
 
 export function hasNextPage(page, hasMore) {
   return hasMore && page * PAGE_SIZE <= MAX_OFFSET;
-}
-
-export function filterRows(rows, fields, search) {
-  const term = search.trim().toLowerCase();
-  if (!term) return rows;
-  return rows.filter((row) =>
-    fields.some((field) => String(row[field] ?? "").toLowerCase().includes(term))
-  );
 }
 
 export function displayId(value) {

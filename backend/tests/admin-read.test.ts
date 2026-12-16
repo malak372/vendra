@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { once } from 'node:events';
 import { after, before, test } from 'node:test';
 import express, { Router, type ErrorRequestHandler } from 'express';
-import { adminReads } from '../src/lib/admin-reads';
+import { adminReads, AdminSearchTimeout } from '../src/lib/admin-reads';
 import { authDb, closeAuthDb } from '../src/lib/auth-db';
 import { HttpError } from '../src/lib/http';
 import { requireIdentity, requireRole } from '../src/lib/sessions';
@@ -22,13 +22,17 @@ const assignment = { id: 1, store_id: 1, tenant_id: 2, store_name: null, store_s
 const product = {
   id: orderId.toString(), price: '0.10', currency: 'GBP', stock_qty: 0, is_active: 0,
   old_price: null, store_id: 1, tenant_id: 2, store_name: 'Test store', sku: 'TEST', title: 'Test',
-  category: 'Coffee', created_at: timestamp,
+  category: 'Coffee', created_at: timestamp, image_url: '/images/test.webp',
 };
 let readCount = 0;
 const reads: Reads = {
-  async merchants(page, q) {
+  async merchants(page, filters) {
     readCount++;
-    assert.equal(q, 'owner_');
+    if (page.limit === 5) {
+      assert.deepEqual(filters, { id: orderId.toString() });
+      return [{ id: orderId.toString(), role: 'merchant', is_active: 0, email: 'owner@example.test', created_at: timestamp }];
+    }
+    assert.deepEqual(filters, { q: 'owner_', is_active: false, store_id: 1, tenant_id: 2 });
     assert.deepEqual(page, { page: 101, limit: 100, skip: 10000 });
     return Array.from({ length: page.limit + 1 }, (_, index) => ({
       id: String(index + 1), role: 'merchant', is_active: 1,
@@ -41,12 +45,17 @@ const reads: Reads = {
   },
   async orders(page, filters) {
     readCount++;
+    if (page.limit === 5) {
+      if (filters.order_number === 'MISSING') throw new AdminSearchTimeout();
+      assert.ok(filters.id === orderId.toString() || filters.order_number === 'TEST');
+      return [{ ...order, id: orderId.toString() }];
+    }
     assert.deepEqual(page, { page: 2, limit: 20, skip: 20 });
     assert.deepEqual(filters, {
-      status: 'paid', storeId: 4294967295,
-      from: new Date('2024-02-29T00:00:00Z'), to: new Date('2024-02-29T23:59:59.999Z'),
+      status: 'paid', store_id: 4294967295, tenant_id: 2, order_number: 'TEST', currency: 'USD',
+      from: '2024-02-29', to: '2024-02-29', min_total: '9999999999.98', max_total: '9999999999.99',
     });
-    return [order];
+    return [{ ...order, id: orderId.toString() }];
   },
   async order(id) {
     readCount++;
@@ -58,9 +67,34 @@ const reads: Reads = {
   },
   async products(page, filters) {
     readCount++;
+    if (page.limit === 5) {
+      assert.deepEqual(filters, { id: orderId.toString() });
+      return Array.from({ length: 6 }, (_, index) => ({ ...product, id: (orderId - BigInt(index)).toString() }));
+    }
     assert.deepEqual(page, { page: 1, limit: 20, skip: 0 });
-    assert.deepEqual(filters, { q: 'A_%=', storeId: 1, category: 'Coffee', active: false });
+    assert.deepEqual(filters, { q: 'A_%=', store_id: 1, category: 'Coffee', is_active: false, min_stock: 0, stock: 'out_of_stock' });
     return [product];
+  },
+  async stores(page, filters) {
+    readCount++;
+    assert.deepEqual(page, { page: 3, limit: 20, skip: 40 });
+    assert.deepEqual(filters, { name: 'Harbor', slug: 'harbor', currency: 'GBP', tenant_id: 2, sort: 'id_desc' });
+    return [{ id: 1, name: 'Harbor', slug: 'harbor', tenant_id: 2, currency: 'GBP' }];
+  },
+  async users(page, filters) {
+    readCount++;
+    if (page.limit === 5) {
+      assert.deepEqual(filters, { id: orderId.toString() });
+    } else {
+      assert.deepEqual(filters, { id: orderId.toString(), q: 'owner', role: 'merchant', is_active: false, from: '2024-01-01', to: '2024-01-31' });
+    }
+    return [{ id: orderId.toString(), email: 'owner@example.test', role: 'merchant', is_active: 0, created_at: timestamp }];
+  },
+  async events(page, filters) {
+    readCount++;
+    if (page.limit === 5) assert.deepEqual(filters, { id: orderId.toString() });
+    else assert.deepEqual(filters, { event_type: 'order_placed', store_id: 1, tenant_id: 2, order_id: orderId.toString(), product_id: '3', from: '2024-01-01' });
+    return [{ id: orderId.toString(), store_id: 1, tenant_id: 2, event_type: 'order_placed', order_id: orderId.toString(), product_id: '3', occurred_at: timestamp }];
   },
 };
 
@@ -109,6 +143,7 @@ test('all new read routes reject missing sessions and non-admin users before que
   const beforeReads = readCount;
   for (const route of [
     '/merchants', '/merchants/1/assignments', '/orders', '/orders/1', '/orders/1/items', '/products',
+    '/stores', '/users', '/events', '/search?q=abcd',
   ]) {
     assert.equal((await get(route, '')).status, 401);
     assert.equal((await get(route, 'customer')).status, 403);
@@ -126,6 +161,11 @@ test('invalid queries, dates and identifiers are rejected before querying', asyn
     '/orders?from=2026-12-31&to=2026-12-01', '/orders?to=2026-12-01T00%3A00%3A00Z',
     '/orders/18446744073709551616', '/orders/1?customer=true', '/orders/0/items',
     '/products?is_active=yes', '/products?store_id=1&store_id=2', '/products?sort=id',
+    '/orders?min_total=0', '/orders?store_id=1&min_total=1.01&max_total=1.00', '/orders?min_total=1e7&store_id=1',
+    '/products?min_price=100000000.00', '/products?min_stock=3&max_stock=2', '/products?stock=0',
+    '/stores?currency=EU', '/users?role=password', '/events?event_type=toString', '/events?product_id=18446744073709551616',
+    '/search?q=ab', '/search?q=abc&q=def', '/search?q=abc&category=reports', `/search?q=${'a'.repeat(191)}`,
+    '/stores?sort=id_desc%3BSELECT%201',
   ]) {
     assert.equal((await get(route)).status, 400, route);
   }
@@ -133,7 +173,7 @@ test('invalid queries, dates and identifiers are rejected before querying', asyn
 });
 
 test('lists trim lookahead and keep the shared pagination envelope', async () => {
-  const response = await get('/merchants?page=101&limit=100&q=owner_');
+  const response = await get('/merchants?page=101&limit=100&q=owner_&is_active=false&store_id=1&tenant_id=2');
   assert.equal(response.status, 200);
   const body = await response.json();
   assert.equal(body.data.length, 100);
@@ -143,7 +183,7 @@ test('lists trim lookahead and keep the shared pagination envelope', async () =>
 });
 
 test('orders and line items serialize exact IDs, timestamps and money without customer fields', async () => {
-  const list = await get('/orders?page=2&status=paid&store_id=4294967295&from=2024-02-29&to=2024-02-29');
+  const list = await get('/orders?page=2&status=paid&store_id=4294967295&tenant_id=2&order_number=TEST&currency=usd&from=2024-02-29&to=2024-02-29&min_total=9999999999.98&max_total=9999999999.99');
   assert.equal(list.status, 200);
   const body = await list.json();
   const serialized = { ...order, id: orderId.toString(), created_at: timestamp.toISOString(), updated_at: timestamp.toISOString() };
@@ -168,7 +208,7 @@ test('assignments preserve unresolved mappings, and missing parent records retur
 });
 
 test('products forward the inactive filter and preserve empty stock and decimal strings', async () => {
-  const response = await get('/products?q=A_%25%3D&store_id=1&category=Coffee&is_active=false');
+  const response = await get('/products?q=A_%25%3D&store_id=1&category=Coffee&is_active=false&min_stock=0&stock=out_of_stock');
   assert.equal(response.status, 200);
   assert.deepEqual((await response.json()).data, [{ ...product, created_at: timestamp.toISOString() }]);
 });
@@ -181,17 +221,62 @@ test('products query keeps the compatibility field without selecting a missing c
     await closeAuthDb();
   });
 
-  const query = t.mock.method(authDb(), 'query', async (sql: string, params: unknown[]) => {
+  const execute = t.mock.fn(async ({ sql }: { sql: string }, params: unknown[]) => {
     assert.doesNotMatch(sql, /\bp\.old_price\b/i);
+    assert.doesNotMatch(sql, /\bp\.description\b/i);
+    assert.match(sql, /\bp\.image_url\b/i);
     assert.match(sql, /\bNULL AS old_price\b/i);
     assert.match(sql, /LEFT JOIN stores s ON s\.id = p\.store_id AND s\.tenant_id = p\.tenant_id/);
-    assert.deepEqual(params, [1, 'Coffee', 0, 'A=_=%==%', 'A=_=%==%', 21, 20]);
+    assert.match(sql, /MAX_EXECUTION_TIME\(1200\)/);
+    assert.match(sql, /ORDER BY p\.id ASC LIMIT \? OFFSET \?/);
+    assert.match(sql, /p\.price >= CAST\(\? AS DECIMAL\(10,2\)\)/);
+    assert.match(sql, /p\.stock_qty <= 0/);
+    assert.ok(!sql.includes("' OR 1=1"));
+    assert.deepEqual(params, [1, 'Coffee', 0, '0.10', "A=_=%==' OR 1==1%", "A=_=%==' OR 1==1%", 21, 20]);
     return [[product], []];
   });
+  const unprepare = t.mock.fn();
+  const release = t.mock.fn();
+  t.mock.method(authDb(), 'getConnection', async () => ({ execute, unprepare, release }) as unknown as Awaited<ReturnType<ReturnType<typeof authDb>['getConnection']>>);
 
   const rows = await adminReads.products({ limit: 20, skip: 20 }, {
-    q: 'A_%=', storeId: 1, category: 'Coffee', active: false,
+    q: "A_%=' OR 1=1", store_id: 1, category: 'Coffee', is_active: false, min_price: '0.10', stock: 'out_of_stock', sort: 'id_asc',
   });
-  assert.equal(query.mock.callCount(), 1);
+  assert.equal(execute.mock.callCount(), 1);
+  assert.equal(unprepare.mock.callCount(), 1);
+  assert.equal(release.mock.callCount(), 1);
   assert.deepEqual(rows, [product]);
+});
+
+test('store, user and activity filters are forwarded with consistent pagination and IDs', async () => {
+  const stores = await get('/stores?page=3&name=Harbor&slug=harbor&tenant_id=2&currency=gbp&sort=id_desc');
+  assert.equal(stores.status, 200);
+  assert.deepEqual(await stores.json(), {
+    data: [{ id: 1, name: 'Harbor', slug: 'harbor', tenant_id: 2, currency: 'GBP' }], page: 3, limit: 20, has_more: false,
+  });
+  const users = await get(`/users?id=${orderId}&q=owner&role=merchant&is_active=false&from=2024-01-01&to=2024-01-31`);
+  assert.equal(users.status, 200);
+  assert.equal((await users.json()).data[0].id, orderId.toString());
+  const events = await get(`/events?event_type=order_placed&store_id=1&tenant_id=2&order_id=${orderId}&product_id=3&from=2024-01-01`);
+  assert.equal(events.status, 200);
+  assert.deepEqual((await events.json()).data[0], {
+    id: orderId.toString(), store_id: 1, tenant_id: 2, event_type: 'order_placed', order_id: orderId.toString(), product_id: '3', occurred_at: timestamp.toISOString(),
+  });
+});
+
+test('global search bounds each group, routes numeric IDs and isolates slow categories', async () => {
+  const response = await get(`/search?q=${orderId}`);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  const { groups } = await response.json();
+  assert.deepEqual(groups.map(({ category, results }: { category: string; results: unknown[] }) => [category, results.length]), [
+    ['products', 5], ['orders', 1], ['stores', 0], ['merchants', 1], ['users', 1], ['activity', 1],
+  ]);
+  assert.deepEqual(groups[4].results[0], { id: orderId.toString(), label: 'owner@example.test', detail: 'merchant' });
+  const scoped = await get('/search?q=TEST&category=orders');
+  assert.equal(scoped.status, 200);
+  assert.equal((await scoped.json()).groups[0].results[0].id, orderId.toString());
+  const slow = await get('/search?q=MISSING&category=orders');
+  assert.equal(slow.status, 200);
+  assert.deepEqual((await slow.json()).groups, [{ category: 'orders', results: [], unavailable: true }]);
 });

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { Icon } from "./AdminUI";
 
-export default function AdminActionDialog({ title, prompt, submitLabel, submit, onDismiss, onSuccess, children }) {
+export default function AdminActionDialog({ title, prompt, submitLabel, submit, onDismiss, onSuccess, children, destructive = false, icon }) {
   const dialog = useRef(null);
   const inFlight = useRef(false);
   const titleId = useId();
@@ -45,21 +46,25 @@ export default function AdminActionDialog({ title, prompt, submitLabel, submit, 
     <dialog
       ref={dialog}
       className="va-admin-dialog"
+      data-tone={destructive ? "red" : "emerald"}
       aria-labelledby={titleId}
       aria-describedby={prompt ? promptId : undefined}
       onCancel={(event) => { event.preventDefault(); dismiss(); }}
     >
-      <form onSubmit={handleSubmit}>
-        <h2 id={titleId}>{title}</h2>
-        {prompt && <p id={promptId}>{prompt}</p>}
+      <form onSubmit={handleSubmit} aria-busy={pending}>
+        <header className="va-admin-dialog-header">
+          <span className="va-admin-symbol" data-tone={destructive ? "red" : "emerald"}><Icon name={icon || (destructive ? "exclamation-triangle" : "shield-check")} /></span>
+          <h2 id={titleId}>{title}</h2>
+          {prompt && <p id={promptId}>{prompt}</p>}
+        </header>
         {children && <fieldset disabled={pending}>{children}</fieldset>}
-        {error && <p className="va-admin-action-error" role="alert">{error}</p>}
+        {error && <p className="va-admin-action-error" role="alert"><Icon name="exclamation-circle" /> {error}</p>}
         <div className="va-admin-filter-actions">
-          <button className="va-admin-button" type="submit" disabled={pending}>
-            {pending ? "Saving…" : submitLabel}
-          </button>
           <button className="va-admin-button va-admin-button-outline" type="button" data-cancel onClick={dismiss} disabled={pending}>
             Cancel
+          </button>
+          <button className={`va-admin-button${destructive ? " va-admin-button-danger" : ""}`} type="submit" disabled={pending}>
+            {pending ? "Saving…" : submitLabel}
           </button>
         </div>
       </form>

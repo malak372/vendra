@@ -1,21 +1,97 @@
 import type { RowDataPacket } from 'mysql2';
-import type { orders_status } from '../../generated/prisma/enums';
+import type { events_event_type, orders_channel, orders_status } from '../../generated/prisma/enums';
 import { authDb } from './auth-db';
+import type { AdminFilters } from './admin-filters';
+import { HttpError } from './http';
 
 type Page = { limit: number; skip: number };
-type OrderFilters = { status?: orders_status; storeId?: number; from?: Date; to?: Date };
-type ProductFilters = { q?: string; storeId?: number; category?: string; active?: boolean };
-type Merchant = { id: string; email: string; role: 'merchant'; is_active: number; created_at: Date };
+type Account = { id: string; email: string; role: 'admin' | 'customer' | 'merchant'; is_active: number; created_at: Date };
+type Store = { id: number; tenant_id: number; name: string; slug: string; currency: string };
+type Event = {
+  id: string; tenant_id: number; store_id: number; event_type: events_event_type;
+  order_id: string | null; product_id: string | null; occurred_at: Date;
+};
+type Order = {
+  id: string; order_number: string; store_id: number; tenant_id: number; store_name: string | null;
+  currency: string; status: orders_status; channel: orders_channel; total: string; subtotal: string;
+  shipping_fee: string; discount: string; item_count: number; created_at: Date; updated_at: Date;
+};
 type Assignment = { id: number; store_id: number; tenant_id: number; store_name: string | null; store_slug: string | null };
 type Product = {
   id: string; tenant_id: number; store_id: number; store_name: string | null; currency: string | null;
   sku: string; title: string; category: string; price: string; old_price: null;
-  stock_qty: number; is_active: number; created_at: Date;
+  stock_qty: number; is_active: number; created_at: Date; image_url: string | null;
 };
 
 function literalPrefix(value: string) {
   return value.replace(/[=%_]/g, (character) => `=${character}`) + '%';
 }
+
+type Parameter = string | number;
+type Sort = 'id_asc' | 'id_desc';
+
+class Conditions {
+  readonly clauses: string[] = [];
+  readonly params: Parameter[] = [];
+
+  add(clause: string, ...params: (Parameter | undefined)[]) {
+    if (params.some((param) => param === undefined)) return;
+    this.clauses.push(clause);
+    this.params.push(...params as Parameter[]);
+  }
+
+  prefix(column: string, value: string | undefined) {
+    this.add(`${column} LIKE ? ESCAPE '='`, value === undefined ? undefined : literalPrefix(value));
+  }
+
+  dates(column: string, { from, to }: { from?: string; to?: string }) {
+    this.add(`${column} >= ?`, from && `${from} 00:00:00.000`);
+    this.add(`${column} <= ?`, to && `${to} 23:59:59.999`);
+  }
+
+  where() {
+    return this.clauses.length ? `WHERE ${this.clauses.join(' AND ')}` : '';
+  }
+}
+
+export class AdminSearchTimeout extends HttpError {
+  constructor() {
+    super(503, 'This search exceeded the database time limit. Narrow your filters or use an exact ID.');
+  }
+}
+
+async function selectPage<T>(page: Page, fields: string, from: string, id: string, where: Conditions, sort: Sort): Promise<T[]> {
+  // The hint bounds server work even when the browser disconnects or aborts a request.
+  const sql = `SELECT /*+ MAX_EXECUTION_TIME(1200) */ ${fields}
+    FROM ${from} ${where.where()}
+    ORDER BY ${id} ${sort === 'id_asc' ? 'ASC' : 'DESC'} LIMIT ? OFFSET ?`;
+  const connection = await authDb().getConnection();
+  const options = { sql, timezone: 'Z' as const };
+  try {
+    const [rows] = await connection.execute<(RowDataPacket & T)[]>(
+      options, [...where.params, page.limit + 1, page.skip],
+    );
+    return rows;
+  } catch (error) {
+    if ((error as { errno?: number }).errno === 3024) throw new AdminSearchTimeout();
+    throw error;
+  } finally {
+    // Avoid accumulating one cached statement for each combination of optional filters.
+    try { connection.unprepare(options); } finally { connection.release(); }
+  }
+}
+
+function accountConditions(filters: AdminFilters<'users'>) {
+  const where = new Conditions();
+  where.add('u.id = CAST(? AS UNSIGNED)', filters.id);
+  where.prefix('u.email', filters.q);
+  where.add('u.role = ?', filters.role);
+  where.add('u.is_active = ?', filters.is_active === undefined ? undefined : Number(filters.is_active));
+  where.dates('u.created_at', filters);
+  return where;
+}
+
+const accountFields = 'u.id, u.email, u.role, u.is_active, u.created_at';
 
 const orderSelect = {
   id: true, order_number: true, store_id: true, tenant_id: true, status: true, channel: true,
@@ -42,14 +118,31 @@ function orderOutput<T extends {
 }
 
 export const adminReads = {
-  async merchants({ limit, skip }: Page, search?: string): Promise<Merchant[]> {
-    const prefix = search ? literalPrefix(search) : null;
-    const [rows] = await authDb().query<(RowDataPacket & Merchant)[]>(`
-      SELECT id, email, role, is_active, created_at
-      FROM app_users
-      WHERE role = 'merchant' ${prefix ? "AND email LIKE ? ESCAPE '='" : ''}
-      ORDER BY id ASC LIMIT ? OFFSET ?`, prefix ? [prefix, limit + 1, skip] : [limit + 1, skip]);
-    return rows;
+  merchants(page: Page, filters: AdminFilters<'merchants'>) {
+    const where = accountConditions({ ...filters, role: 'merchant' });
+    if (filters.store_id !== undefined || filters.tenant_id !== undefined) {
+      const assignment = new Conditions();
+      assignment.add('a.user_id = u.id');
+      assignment.add('a.store_id = ?', filters.store_id);
+      assignment.add('a.tenant_id = ?', filters.tenant_id);
+      where.add(`EXISTS (SELECT 1 FROM merchant_assignments a ${assignment.where()})`, ...assignment.params);
+    }
+    return selectPage<Account & { role: 'merchant' }>(page, accountFields, 'app_users u', 'u.id', where, filters.sort ?? 'id_asc');
+  },
+
+  users(page: Page, filters: AdminFilters<'users'>) {
+    return selectPage<Account>(page, accountFields, 'app_users u', 'u.id', accountConditions(filters), filters.sort ?? 'id_asc');
+  },
+
+  stores(page: Page, filters: AdminFilters<'stores'>, search?: string) {
+    const where = new Conditions();
+    where.add('s.id = ?', filters.id);
+    where.add('s.tenant_id = ?', filters.tenant_id);
+    where.add('s.currency = ?', filters.currency);
+    where.prefix('s.name', filters.name);
+    where.prefix('s.slug', filters.slug);
+    if (search) where.add("(s.slug LIKE ? ESCAPE '=' OR s.name LIKE ? ESCAPE '=')", literalPrefix(search), literalPrefix(search));
+    return selectPage<Store>(page, 's.id, s.tenant_id, s.name, s.slug, s.currency', 'stores s', 's.id', where, filters.sort ?? 'id_asc');
   },
 
   async assignments(id: bigint, { limit, skip }: Page): Promise<Assignment[] | null> {
@@ -69,20 +162,20 @@ export const adminReads = {
     return rows;
   },
 
-  async orders({ limit, skip }: Page, filters: OrderFilters) {
-    const { prisma } = await import('./prisma');
-    const rows = await prisma.orders.findMany({
-      where: {
-        status: filters.status,
-        store_id: filters.storeId,
-        created_at: filters.from || filters.to ? { gte: filters.from, lte: filters.to } : undefined,
-      },
-      select: orderSelect,
-      orderBy: { id: 'desc' },
-      take: limit + 1,
-      skip,
-    });
-    return rows.map(orderOutput);
+  orders(page: Page, filters: AdminFilters<'orders'>) {
+    const where = new Conditions();
+    where.add('o.id = CAST(? AS UNSIGNED)', filters.id);
+    where.add('o.order_number = ?', filters.order_number);
+    where.add('o.store_id = ?', filters.store_id);
+    where.add('o.tenant_id = ?', filters.tenant_id);
+    where.add('o.status = ?', filters.status);
+    where.add('o.currency = ?', filters.currency);
+    where.dates('o.created_at', filters);
+    where.add('o.total >= CAST(? AS DECIMAL(12,2))', filters.min_total);
+    where.add('o.total <= CAST(? AS DECIMAL(12,2))', filters.max_total);
+    return selectPage<Order>(page, `o.id, o.order_number, o.store_id, o.tenant_id, s.name AS store_name,
+      o.status, o.channel, o.currency, o.total, o.subtotal, o.shipping_fee, o.discount, o.item_count, o.created_at, o.updated_at`,
+    'orders o LEFT JOIN stores s ON s.id = o.store_id AND s.tenant_id = o.tenant_id', 'o.id', where, filters.sort ?? 'id_desc');
   },
 
   async order(id: bigint) {
@@ -107,34 +200,39 @@ export const adminReads = {
     }));
   },
 
-  async products({ limit, skip }: Page, filters: ProductFilters): Promise<Product[]> {
-    const conditions: string[] = [];
-    const params: (string | number)[] = [];
-    if (filters.storeId !== undefined) {
-      conditions.push('p.store_id = ?');
-      params.push(filters.storeId);
-    }
-    if (filters.category) {
-      conditions.push('p.category = ?');
-      params.push(filters.category);
-    }
-    if (filters.active !== undefined) {
-      conditions.push('p.is_active = ?');
-      params.push(filters.active ? 1 : 0);
-    }
+  products(page: Page, filters: AdminFilters<'products'>) {
+    const where = new Conditions();
+    where.add('p.id = CAST(? AS UNSIGNED)', filters.id);
+    where.add('p.store_id = ?', filters.store_id);
+    where.add('p.tenant_id = ?', filters.tenant_id);
+    where.add('p.category = ?', filters.category);
+    where.add('p.is_active = ?', filters.is_active === undefined ? undefined : Number(filters.is_active));
+    where.prefix('p.sku', filters.sku);
+    where.prefix('p.title', filters.title);
+    where.add('p.price >= CAST(? AS DECIMAL(10,2))', filters.min_price);
+    where.add('p.price <= CAST(? AS DECIMAL(10,2))', filters.max_price);
+    where.add('p.stock_qty >= ?', filters.min_stock);
+    where.add('p.stock_qty <= ?', filters.max_stock);
+    if (filters.stock) where.add(filters.stock === 'in_stock' ? 'p.stock_qty > 0' : 'p.stock_qty <= 0');
     if (filters.q) {
-      conditions.push("(p.sku LIKE ? ESCAPE '=' OR p.title LIKE ? ESCAPE '=')");
       const prefix = literalPrefix(filters.q);
-      params.push(prefix, prefix);
+      where.add("(p.sku LIKE ? ESCAPE '=' OR p.title LIKE ? ESCAPE '=')", prefix, prefix);
     }
-    const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
-    const [rows] = await authDb().query<(RowDataPacket & Product)[]>(`
-      SELECT p.id, p.tenant_id, p.store_id, s.name AS store_name, s.currency,
-             p.sku, p.title, p.category, p.price, NULL AS old_price, p.stock_qty, p.is_active, p.created_at
-      FROM products p
-      LEFT JOIN stores s ON s.id = p.store_id AND s.tenant_id = p.tenant_id
-      ${where}
-      ORDER BY p.id DESC LIMIT ? OFFSET ?`, [...params, limit + 1, skip]);
-    return rows;
+    return selectPage<Product>(page, `p.id, p.tenant_id, p.store_id, s.name AS store_name, s.currency,
+      p.sku, p.title, p.category, p.price, NULL AS old_price, p.stock_qty, p.is_active, p.created_at, p.image_url`,
+    'products p LEFT JOIN stores s ON s.id = p.store_id AND s.tenant_id = p.tenant_id', 'p.id', where, filters.sort ?? 'id_desc');
+  },
+
+  events(page: Page, filters: AdminFilters<'events'>) {
+    const where = new Conditions();
+    where.add('e.id = CAST(? AS UNSIGNED)', filters.id);
+    where.add('e.event_type = ?', filters.event_type);
+    where.add('e.store_id = ?', filters.store_id);
+    where.add('e.tenant_id = ?', filters.tenant_id);
+    where.add('e.product_id = CAST(? AS UNSIGNED)', filters.product_id);
+    where.add('e.order_id = CAST(? AS UNSIGNED)', filters.order_id);
+    where.dates('e.occurred_at', filters);
+    return selectPage<Event>(page, 'e.id, e.store_id, e.tenant_id, e.event_type, e.product_id, e.order_id, e.occurred_at',
+      'events e', 'e.id', where, filters.sort ?? 'id_desc');
   },
 };

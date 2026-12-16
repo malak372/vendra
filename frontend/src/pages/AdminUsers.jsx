@@ -1,17 +1,15 @@
 import AdminAccounts from "../components/admin/AdminAccounts";
+import { ActiveBadge, Avatar, RecordCell, RoleBadge } from "../components/admin/AdminUI";
 import { dateLabel, displayId } from "../components/admin/adminListData";
+import { userFilters } from "../components/admin/adminFilterFields";
 
-function accountStatus(active) {
-  if (active === 1 || active === true) return <span className="va-admin-status va-admin-status-active">Active</span>;
-  if (active === 0 || active === false) return <span className="va-admin-status">Inactive</span>;
-  return "Unavailable";
-}
+const roleTones = { admin: "violet", merchant: "emerald", customer: "blue" };
 
 const columns = [
-  { label: "User ID", value: (user) => displayId(user.id) },
-  { label: "Email", value: (user) => user.email || "Unavailable" },
-  { label: "Role", value: (user) => user.role || "Unavailable" },
-  { label: "Status", value: (user) => accountStatus(user.is_active) },
+  { label: "Account", value: (user) => <RecordCell title={user.email || "Unavailable"}
+    detail={`User ID ${displayId(user.id)}`} leading={<Avatar email={user.email} tone={roleTones[user.role] || "neutral"} />} /> },
+  { label: "Role", value: (user) => <RoleBadge role={user.role} /> },
+  { label: "Status", value: (user) => <ActiveBadge value={user.is_active} /> },
   { label: "Created (local time)", value: (user) => dateLabel(user.created_at) },
 ];
 
@@ -22,6 +20,7 @@ export default function AdminUsers() {
       description="Platform accounts, roles, and account status."
       endpoint="/admin/users"
       columns={columns}
+      filters={userFilters}
     />
   );
 }
