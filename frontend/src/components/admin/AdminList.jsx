@@ -1,12 +1,21 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useId, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { request } from "../../api/client";
-import { PAGE_SIZE, filterRows, hasNextPage, readAdminPage } from "./adminListData";
+import AdminFilters from "./AdminFilters";
+import { PAGE_SIZE, hasNextPage, readAdminPage } from "./adminListData";
+import { Feedback, Icon, PageHeading, TableSkeleton } from "./AdminUI";
 
-export default function AdminList({ title, description, endpoint, columns, searchFields, filters, backTo, embedded, actions, refreshKey }) {
-  const [{ page, attempt, query }, setRequest] = useState({ page: 1, attempt: 0, query: {} });
-  const [search, setSearch] = useState("");
+export default function AdminList({ title, description, endpoint, columns, filters, filterNote, backTo, embedded, actions, refreshKey }) {
+  const [urlParams, setUrlParams] = useSearchParams();
+  const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState(null);
+  const titleId = useId();
+  const urlPage = urlParams.get("page");
+  const requestedPage = Number(urlPage);
+  const page = urlPage && /^[1-9][0-9]*$/.test(urlPage) && hasNextPage(requestedPage - 1, true) ? requestedPage : 1;
+  const query = useMemo(() => Object.fromEntries((filters ?? [])
+    .map(({ name }) => [name, urlParams.get(name)?.trim()]).filter(([, value]) => value)), [filters, urlParams]);
+  const requestKey = JSON.stringify([endpoint, page, attempt, refreshKey, query]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -14,109 +23,59 @@ export default function AdminList({ title, description, endpoint, columns, searc
       .then((response) => {
         if (controller.signal.aborted) return;
         const rows = readAdminPage(response, page);
-        setResult({ endpoint, attempt, refreshKey, rows, hasMore: response.has_more ?? rows.length === PAGE_SIZE });
+        setResult({ key: requestKey, rows, hasMore: response.has_more ?? rows.length === PAGE_SIZE });
       })
       .catch((error) => {
-        if (!controller.signal.aborted) setResult({ endpoint, attempt, refreshKey, error });
+        if (!controller.signal.aborted) setResult({ key: requestKey, error });
       });
     return () => controller.abort();
-  }, [endpoint, page, attempt, query, refreshKey]);
+  }, [endpoint, page, query, requestKey]);
 
-  const current = result?.endpoint === endpoint && result.attempt === attempt && result.refreshKey === refreshKey ? result : null;
+  const current = result?.key === requestKey ? result : null;
   const { rows, error, hasMore } = current ?? {};
-  const visibleRows = rows && searchFields ? filterRows(rows, searchFields, search) : rows;
   const canGoNext = hasNextPage(page, Boolean(hasMore));
   const forbidden = error?.status === 403;
 
   function loadPage(nextPage) {
-    setRequest((previous) => ({ ...previous, page: nextPage, attempt: previous.attempt + 1 }));
+    const next = new URLSearchParams(query);
+    if (nextPage > 1) next.set("page", String(nextPage));
+    setUrlParams(next, { preventScrollReset: true });
   }
-
-  function applyFilters(query) {
-    setRequest((previous) => ({ page: 1, attempt: previous.attempt + 1, query }));
-  }
-
-  const titleId = embedded ? "admin-embedded-list-title" : "admin-list-title";
 
   return (
     <section aria-labelledby={titleId}>
-      {backTo && <Link className="va-admin-text-link va-admin-back" to={backTo.path}>{backTo.label}</Link>}
-      {embedded ? <h2 className="va-admin-detail-heading" id={titleId}>{title}</h2> : (
-        <div className="va-admin-dashboard-heading">
-          <h1 id={titleId}>{title}</h1>
-          <p>{description}</p>
-        </div>
-      )}
+      {backTo && <Link className="va-admin-text-link va-admin-back" to={backTo.path}><Icon name="arrow-left" />{backTo.label}</Link>}
+      {embedded ? <h2 className="va-admin-detail-heading" id={titleId}>{title}</h2> : <PageHeading id={titleId} title={title} description={description} />}
 
       <div className="va-admin-panel va-admin-list">
         {!forbidden && error?.status !== 404 && actions}
-        {filters && (
-          <form
-            className="va-admin-filters"
-            onSubmit={(event) => {
-              event.preventDefault();
-              applyFilters(Object.fromEntries(new FormData(event.currentTarget)));
-            }}
-            onReset={() => applyFilters({})}
-          >
-            {filters.map(({ name, label, options, ...attributes }) => (
-              <label className="va-admin-list-search" key={name}>
-                {label}
-                {options ? (
-                  <select name={name} {...attributes}>
-                    {options.map(([value, text]) => <option value={value} key={value}>{text}</option>)}
-                  </select>
-                ) : <input name={name} {...attributes} />}
-              </label>
-            ))}
-            <div className="va-admin-filter-actions">
-              <button className="va-admin-button" type="submit">Apply filters</button>
-              <button className="va-admin-button va-admin-button-outline" type="reset">Clear</button>
-            </div>
-          </form>
-        )}
-        {searchFields && (
-          <label className="va-admin-list-search">
-            Search this page
-            <input
-              type="search"
-              placeholder="Name, slug, currency or ID"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-            />
-          </label>
-        )}
+        {filters && <AdminFilters fields={filters} values={query} note={filterNote}
+          onApply={(values) => setUrlParams(values, { preventScrollReset: true })} />}
 
         {!current ? (
-          <p className="va-admin-list-message" role="status">Loading page {page}…</p>
+          <TableSkeleton label={`Loading ${title.toLowerCase()}, page ${page}`} withHeader />
         ) : error ? (
-          <div className="va-admin-feedback">
-            <div role="alert">
-              <h2>{forbidden ? "Access denied" : "Data unavailable"}</h2>
-              <p>{forbidden ? "This account does not have permission to view this page." : error.message}</p>
-            </div>
+          <Feedback error title={forbidden ? "Access denied" : "Data unavailable"}
+            message={forbidden ? "This account does not have permission to view this page." : error.message}>
             {!forbidden && (
-              <button className="va-admin-button" type="button" onClick={() => loadPage(page)}>Retry</button>
+              <button className="va-admin-button va-admin-button-outline" type="button" onClick={() => setAttempt((value) => value + 1)}><Icon name="arrow-clockwise" /> Retry</button>
             )}
-          </div>
-        ) : visibleRows.length === 0 ? (
-          <p className="va-admin-list-message" role="status">
-            {rows.length > 0
-              ? "No records on this page match your search."
-              : page === 1 ? "No records found." : "No more records found."}
-          </p>
+          </Feedback>
+        ) : rows.length === 0 ? (
+          <Feedback icon="inbox" title={page > 1 && rows.length === 0 ? "No more records" : "No records found"}
+            message={Object.keys(query).some((name) => name !== "sort") ? "Try a different search or remove a filter." : undefined} />
         ) : (
           <div className="va-admin-table-scroll" role="region" aria-label={`${title} table`} tabIndex={0}>
             <table className="va-admin-table" aria-labelledby={titleId}>
               <thead>
                 <tr>
-                  {columns.map(({ label }) => <th key={label} scope="col">{label}</th>)}
+                  {columns.map(({ label, align }) => <th key={label} scope="col" data-align={align}>{label}</th>)}
                 </tr>
               </thead>
               <tbody>
-                {visibleRows.map((row, index) => (
+                {rows.map((row, index) => (
                   <tr key={row.id == null ? `missing-${index}` : String(row.id)}>
-                    {columns.map(({ label, value }) => <td key={label}>{value(row)}</td>)}
+                    {columns.map(({ label, value, align }) => <td key={label} data-align={align}>{value(row)}</td>)}
                   </tr>
                 ))}
               </tbody>
@@ -126,6 +85,7 @@ export default function AdminList({ title, description, endpoint, columns, searc
 
         {!forbidden && (rows?.length > 0 || page > 1) && (
           <nav className="va-admin-pagination" aria-label={`${title} pagination`}>
+            <span className="va-admin-page-summary">{rows ? `${rows.length} on this page` : ""}</span>
             <button
               className="va-admin-button va-admin-button-outline"
               type="button"
@@ -135,7 +95,7 @@ export default function AdminList({ title, description, endpoint, columns, searc
               <i className="bi bi-chevron-left" aria-hidden="true" />
               Previous
             </button>
-            <span aria-live="polite">Page {page}</span>
+            <span className="va-admin-page-number" aria-live="polite">Page {page}</span>
             <button
               className="va-admin-button va-admin-button-outline"
               type="button"

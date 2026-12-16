@@ -1,596 +1,1013 @@
-.vendra-admin {
+﻿.vendra-admin {
+  --va-bg: #f4f7f6;
+  --va-surface: #fff;
+  --va-emerald: #0f5c45;
+  --va-forest: #0b3d2e;
+  --va-mint: #34d399;
+  --va-orange: #f28c28;
+  --va-ink: #172e26;
+  --va-muted: #50665d;
+  --va-line: #dce7e1;
+  --va-soft: #f1f6f3;
+  --va-focus: #187958;
+  --va-radius: 15px;
+  --va-control-radius: 9px;
+  --va-shadow: 0 1px 2px #183b2908, 0 7px 24px #183b290a;
+  --va-shadow-raised: 0 3px 5px #123e2910, 0 12px 25px #123e2919;
+  --va-motion-fast: 130ms;
+  --va-motion: 190ms;
+  --va-ease: cubic-bezier(.2, .75, .3, 1);
+  --va-sidebar-width: 232px;
   min-height: 100svh;
-  color: var(--dark);
-  background: var(--bg-soft);
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: var(--va-ink);
+  background: radial-gradient(ellipse at 100% 0, #e8f3ed 0, transparent 36rem), var(--va-bg);
+  font: 400 0.875rem/1.5 "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
 }
 
-.vendra-admin :is(a, button, input, select, main, .va-admin-table-scroll):focus-visible {
-  outline: 2px solid var(--primary);
+.vendra-admin :where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--va-focus);
   outline-offset: 3px;
 }
 
-.va-admin-layout {
-  display: grid;
-  grid-template-columns: 246px minmax(0, 1fr);
+.vendra-admin :where(.va-admin-sidebar, .va-admin-featured-heading) :focus-visible {
+  outline-color: #90f4c9;
 }
 
-.va-admin-skip {
+.vendra-admin .va-admin-sr-only,
+.vendra-admin .va-admin-skip:not(:focus) {
   position: absolute;
-  z-index: 1;
-  top: 12px;
-  left: 12px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: var(--white);
-  color: var(--primary);
-}
-
-.va-admin-skip:not(:focus) {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
   clip-path: inset(50%);
 }
 
-.va-admin-sidebar {
-  min-width: 0;
-  padding: 24px 16px;
-  border-right: 1px solid var(--border);
-  background: var(--white);
+.vendra-admin .va-admin-skip {
+  position: fixed;
+  z-index: 5;
+  top: 12px;
+  left: 12px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: var(--va-surface);
+  color: var(--va-forest);
 }
 
-.va-admin-brand-row {
+.vendra-admin.va-admin-layout {
+  display: grid;
+  grid-template-columns: var(--va-sidebar-width) minmax(0, 1fr);
+  align-items: start;
+}
+
+.vendra-admin .va-admin-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: auto;
+  padding: 24px 15px 20px;
+  background: radial-gradient(ellipse at 10% 0%, #176149, transparent 53%), linear-gradient(170deg, var(--va-forest), #092e24);
+  color: #eafaf3;
+  box-shadow: inset -1px 0 #c3eed92a, 1px 0 4px #092e2420;
+  scrollbar-color: #7eb19f transparent;
+}
+
+.vendra-admin .va-admin-brand-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 0 8px 22px;
+  padding: 0 7px 21px;
+  border-bottom: 1px solid #d6ffeb25;
 }
 
-.va-admin-brand {
-  display: inline-flex;
-  border-radius: 8px;
+.vendra-admin :is(.va-admin-brand, .va-admin-nav-item, .va-admin-header-title, .va-admin-header-account, .va-admin-identity) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.va-admin-brand img {
-  display: block;
-  height: auto;
+.vendra-admin .va-admin-brand {
+  color: #fff;
+  text-decoration: none;
 }
 
-.va-admin-navigation ul {
+.vendra-admin .va-admin-brand-mark {
   display: grid;
-  gap: 6px;
+  flex: none;
+  width: 41px;
+  height: 41px;
+  place-items: center;
+  border: 1px solid #a1f8cd;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #b0ffdb, #55dda3);
+  box-shadow: inset 0 1px #e7fff5, 0 3px #1c8f68, 0 5px 14px #031b1380;
+  color: #104a35;
+  font-size: 1.25rem;
+}
+
+.vendra-admin .va-admin-brand strong {
+  display: block;
+  font-size: 1.23rem;
+  font-weight: 760;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.vendra-admin .va-admin-brand small {
+  color: #b8dece;
+  font-size: 0.73rem;
+}
+
+.vendra-admin .va-admin-nav-group { margin-top: 21px; }
+
+.vendra-admin .va-admin-nav-group p {
+  margin: 0 0 6px 11px;
+  color: #b8dece;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.vendra-admin .va-admin-nav-group ul {
+  display: grid;
+  gap: 3px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.va-admin-nav-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 8px 10px;
-  border-radius: 12px;
-  color: var(--primary-dark);
-  font-size: 0.875rem;
-  font-weight: 700;
+.vendra-admin .va-admin-nav-item {
+  position: relative;
+  min-height: 42px;
+  padding: 7px 11px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #ddf0e8;
+  font-weight: 590;
   text-decoration: none;
+  transition: background-color var(--va-motion-fast) ease, color var(--va-motion-fast) ease,
+    border-color var(--va-motion) ease, box-shadow var(--va-motion) ease;
 }
 
-.va-admin-nav-item:is(:hover, [aria-current="page"]) {
-  background: var(--primary-soft);
-  color: var(--primary-dark);
+.vendra-admin .va-admin-nav-item .bi { color: #9bd8c1; font-size: 1.02rem; transition: color var(--va-motion-fast) ease; }
+.vendra-admin .va-admin-nav-item:hover { background: #e3fff212; color: #fff; }
+.vendra-admin .va-admin-nav-item:hover .bi,
+.vendra-admin .va-admin-nav-item[aria-current="page"] .bi { color: #a9f3d2; }
+
+.vendra-admin .va-admin-nav-item[aria-current="page"] {
+  border-color: #c0ffe540;
+  background: linear-gradient(100deg, #9ff1cb35, #b1ffdf18);
+  box-shadow: 0 3px 8px #031b1333, inset 0 1px #d7ffed1d;
+  color: #fff;
 }
 
-.va-admin-menu-toggle,
-.va-admin-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 9px 14px;
-  border: 1px solid var(--primary);
-  border-radius: 12px;
-  background: var(--primary);
-  color: var(--white);
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-decoration: none;
+.vendra-admin .va-admin-nav-item[aria-current="page"]::after {
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--va-mint);
+  box-shadow: 0 0 0 3px #34d39926;
+  content: "";
 }
 
-.va-admin-button:hover {
-  border-color: var(--primary-dark);
-  background: var(--primary-dark);
-  color: var(--white);
-}
+.vendra-admin .va-admin-workspace { min-width: 0; }
 
-.va-admin-menu-toggle,
-.va-admin-button-outline {
-  flex-shrink: 0;
-  border-color: var(--border);
-  background: var(--white);
-  color: var(--primary-dark);
-}
-
-.va-admin-menu-toggle {
-  display: none;
-}
-
-.va-admin-button:disabled {
-  cursor: wait;
-  opacity: 0.65;
-}
-
-.va-admin-header {
+.vendra-admin .va-admin-header {
   display: flex;
-  flex-wrap: wrap;
+  min-height: 67px;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
-  min-height: 80px;
-  padding: 14px clamp(18px, 4vw, 48px);
-  border-bottom: 1px solid var(--border);
-  background: var(--white);
+  gap: 12px 18px;
+  padding: 10px clamp(18px, 3vw, 42px);
+  border-bottom: 1px solid var(--va-line);
+  background: linear-gradient(110deg, #fff, #f9fcfa);
 }
 
-.va-admin-header-title {
-  color: var(--primary-dark);
-  font-size: 1rem;
-  font-weight: 800;
-}
+.vendra-admin .va-admin-header-title { color: var(--va-muted); }
+.vendra-admin .va-admin-header-title strong { color: var(--va-ink); }
+.vendra-admin .va-admin-header-title .bi-shield-check { color: var(--va-emerald); font-size: 1.08rem; }
+.vendra-admin .va-admin-header-title .bi-chevron-right { font-size: 0.65rem; }
+.vendra-admin .va-admin-header-account > .va-admin-button { flex: none; white-space: nowrap; }
 
-.va-admin-header-account,
-.va-admin-identity {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.vendra-admin .va-admin-identity {
   min-width: 0;
+  padding: 3px 6px;
+  border-radius: var(--va-control-radius);
+  color: var(--va-ink);
+  text-decoration: none;
+  transition: background-color var(--va-motion-fast) ease;
 }
 
-.va-admin-identity i {
-  color: var(--primary);
-  font-size: 1.35rem;
-}
+.vendra-admin .va-admin-identity:hover { background: var(--va-soft); }
+.vendra-admin .va-admin-identity div { min-width: 0; }
+.vendra-admin .va-admin-identity div span,
+.vendra-admin .va-admin-identity strong { display: block; overflow-wrap: anywhere; font-size: 0.75rem; }
+.vendra-admin .va-admin-identity div span { color: var(--va-muted); }
 
-.va-admin-identity span,
-.va-admin-identity strong {
-  display: block;
-  overflow-wrap: anywhere;
-  font-size: 0.8125rem;
-}
-
-.va-admin-identity span {
-  color: var(--text);
-}
-
-.va-admin-main {
-  max-width: 1320px;
+.vendra-admin .va-admin-main {
+  max-width: 1600px;
+  min-width: 0;
   margin: 0 auto;
-  padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 48px);
+  padding: 27px clamp(18px, 3vw, 42px) 44px;
 }
 
-.va-admin-dashboard-heading {
-  margin-bottom: 24px;
-  padding: clamp(22px, 4vw, 36px);
-  border-radius: var(--radius);
-  background: linear-gradient(120deg, var(--primary-dark), var(--primary));
-  box-shadow: var(--shadow);
-  color: var(--white);
+.vendra-admin .va-admin-dashboard-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 22px;
+  margin-bottom: 23px;
 }
 
-.va-admin-dashboard-heading h1 {
-  margin: 0 0 6px;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 800;
+.vendra-admin .va-admin-dashboard-heading h1 {
+  margin: 0;
+  color: var(--va-ink);
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  font-weight: 760;
+  line-height: 1.16;
   letter-spacing: -0.045em;
 }
 
-.va-admin-dashboard-heading p {
-  margin: 0;
-  color: var(--primary-soft);
-}
+.vendra-admin .va-admin-dashboard-heading p { margin: 6px 0 0; color: var(--va-muted); }
 
-.va-admin-metrics {
+.vendra-admin .va-admin-featured-heading {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin: 0;
+  justify-content: start;
+  gap: 14px;
+  overflow: hidden;
+  margin-bottom: 23px;
+  padding: 24px clamp(20px, 3vw, 35px);
+  border: 1px solid #15503b;
+  border-radius: var(--va-radius);
+  background: radial-gradient(ellipse at 93% 117%, #439777 0, transparent 52%), linear-gradient(110deg, #0b3d2e 25%, #104f3b 75%, #145d46);
+  box-shadow: 0 8px 24px #123f2c24, inset 0 1px #e0ffef20;
 }
 
-.va-admin-panel {
+.vendra-admin .va-admin-featured-heading h1 { color: #fff; }
+.vendra-admin .va-admin-featured-heading p { color: #d6f1e5; }
+.vendra-admin .va-admin-featured-heading > div:first-child { max-width: 58ch; }
+
+.vendra-admin .va-admin-hero-art {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: 9%;
+  width: 184px;
+  height: 154px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.vendra-admin .va-admin-hero-art::before {
+  position: absolute;
+  inset: -85px -110px;
+  opacity: 0.26;
+  background: repeating-linear-gradient(90deg, transparent 0 21px, #b5f6de55 21px 22px), repeating-linear-gradient(0deg, transparent 0 21px, #b5f6de55 21px 22px);
+  mask-image: radial-gradient(ellipse, #000 18%, transparent 69%);
+  content: "";
+}
+
+.vendra-admin .va-admin-hero-art span {
+  position: absolute;
+  inset: 22px 33px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #9ffbd37a;
+  border-radius: 23px;
+  background: linear-gradient(145deg, #abfadd37, #16886137);
+  box-shadow: 0 10px 0 #042c2080, 0 17px 27px #031e1760, inset 0 1px #d7ffeb71;
+  transform: translateY(33px) rotate(-20deg) skewX(12deg) scaleY(0.75);
+}
+
+.vendra-admin .va-admin-hero-art span:nth-child(2) {
+  transform: translate(15px, 12px) rotate(-20deg) skewX(12deg) scaleY(0.75);
+}
+.vendra-admin .va-admin-hero-art span:nth-child(3) {
+  background: linear-gradient(140deg, #b0f9d4, #4ada9c 66%, #2ca574);
+  color: #124c36;
+  font-size: 2.75rem;
+  transform: translate(31px, -10px) rotate(-20deg) skewX(12deg) scaleY(0.75);
+}
+
+.vendra-admin .va-admin-panel {
+  min-width: 0;
   padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--white);
-  box-shadow: var(--shadow);
+  border: 1px solid var(--va-line);
+  border-radius: var(--va-radius);
+  background: var(--va-surface);
+  box-shadow: var(--va-shadow);
 }
 
-.va-admin-metric dt {
-  display: flex;
+.vendra-admin .va-admin-detail-heading {
+  margin: 0 0 12px;
+  color: var(--va-ink);
+  font-size: 1.05rem;
+  font-weight: 740;
+  line-height: 1.3;
+  letter-spacing: -0.022em;
+}
+
+.vendra-admin :is(.va-admin-button, .va-admin-menu-toggle) {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 40px;
   align-items: center;
-  gap: 10px;
-  color: var(--primary-dark);
-  font-size: 0.875rem;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid var(--va-emerald);
+  border-radius: var(--va-control-radius);
+  background: var(--va-emerald);
+  box-shadow: 0 2px 3px #163c2b12;
+  color: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color var(--va-motion-fast) ease, border-color var(--va-motion-fast) ease,
+    box-shadow var(--va-motion-fast) ease, transform var(--va-motion-fast) var(--va-ease);
 }
 
-.va-admin-metric-icon {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-size: 1rem;
-}
+.vendra-admin .va-admin-button:not(:disabled):hover { border-color: var(--va-forest); background: var(--va-forest); color: #fff; }
+.vendra-admin .va-admin-button:disabled { cursor: default; opacity: 0.56; }
+.vendra-admin :is(.va-admin-button, .va-admin-menu-toggle):not(:disabled):active { transform: translateY(1px); box-shadow: inset 0 1px 3px #092e2425; }
 
-.va-admin-metric:nth-child(3) .va-admin-metric-icon {
-  background: var(--accent-soft);
-  color: var(--primary-dark);
-  box-shadow: inset 0 -2px var(--accent);
+.vendra-admin .va-admin-button-outline {
+  border-color: #cadbd2;
+  background: #fff;
+  box-shadow: 0 1px 2px #163c2b0a;
+  color: var(--va-forest);
 }
+.vendra-admin .va-admin-button-outline:not(:disabled):hover { border-color: #a7c8b7; background: #eaf5ef; color: var(--va-forest); }
+.vendra-admin .va-admin-button-danger { border-color: #a63036; background: #a63036; }
+.vendra-admin .va-admin-button-danger:not(:disabled):hover { border-color: #872027; background: #872027; }
 
-.va-admin-metric dd {
-  margin: 12px 0 0;
-  overflow-wrap: anywhere;
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
-  font-weight: 800;
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-}
+.vendra-admin .va-admin-hero-button { border-color: #9de5c8; background: #f0fff8; color: var(--va-forest); }
+.vendra-admin .va-admin-hero-button:not(:disabled):hover { border-color: #a9eed2; background: #c6f5df; color: var(--va-forest); }
+.vendra-admin .va-admin-menu-toggle { display: none; border-color: #b8e9d58a; background: #ffffff16; }
 
-.va-admin-metric .va-admin-count-unavailable {
-  color: var(--text);
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.va-admin-feedback h1,
-.va-admin-feedback h2,
-.va-admin-access-panel h1 {
-  color: var(--primary-dark);
-  font-size: clamp(1.25rem, 3vw, 1.65rem);
-  font-weight: 800;
-}
-
-.va-admin-feedback p,
-.va-admin-access-panel p {
-  margin: 0;
-  color: var(--text);
-}
-
-.va-admin-metrics + .va-admin-feedback,
-.va-admin-feedback .va-admin-button {
-  margin-top: 16px;
-}
-
-.va-admin-access {
-  display: grid;
-  place-items: center;
-  padding: 20px;
-}
-
-.va-admin-access-panel {
-  display: grid;
-  justify-items: start;
-  gap: 16px;
-  width: min(100%, 460px);
-  padding: clamp(22px, 5vw, 36px);
-}
-
-.va-admin-text-link {
-  color: var(--primary);
+.vendra-admin .va-admin-text-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--va-emerald);
   font-weight: 700;
   text-underline-offset: 3px;
 }
+.vendra-admin .va-admin-text-link:hover { color: var(--va-forest); }
+.vendra-admin .va-admin-back { margin: 0 0 11px; }
 
-.va-admin-list {
-  display: grid;
-  gap: 16px;
-  padding: clamp(14px, 3vw, 20px);
+.vendra-admin [data-tone] { --va-tint: #edf2ef; --va-tone: #4b6257; --va-depth: #cddcd4; --va-light: #f6faf7; --va-bar: #608373; }
+.vendra-admin [data-tone="emerald"] { --va-tint: #def5e9; --va-tone: #126044; --va-depth: #87c8ad; --va-light: #f5fff9; --va-bar: #238961; }
+.vendra-admin [data-tone="violet"] { --va-tint: #eee8fd; --va-tone: #5c438a; --va-depth: #c2aee9; --va-light: #fcf9ff; --va-bar: #7c65af; }
+.vendra-admin [data-tone="blue"] { --va-tint: #e2f0fb; --va-tone: #285b7e; --va-depth: #a4cbe2; --va-light: #f5fbff; --va-bar: #3d83ab; }
+.vendra-admin [data-tone="orange"] { --va-tint: #ffedda; --va-tone: #784516; --va-depth: #efbd8b; --va-light: #fff9ef; --va-bar: #b96a26; }
+.vendra-admin [data-tone="red"] { --va-tint: #fde8ea; --va-tone: #942d35; --va-depth: #ebaeb4; --va-light: #fff7f7; --va-bar: #ab3d46; }
+
+.vendra-admin :is(.va-admin-symbol, .va-admin-avatar, .va-admin-thumbnail) {
+  display: inline-grid;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--va-tint, var(--va-soft));
+  color: var(--va-tone, var(--va-emerald));
+  font-size: 1rem;
 }
 
-.va-admin-list-search {
-  display: grid;
-  gap: 6px;
-  width: min(100%, 360px);
-  color: var(--primary-dark);
-  font-size: 0.875rem;
+.vendra-admin .va-admin-avatar {
+  border-radius: 50%;
+  font-size: 0.77rem;
+  font-weight: 780;
+}
+.vendra-admin .va-admin-thumbnail {
+  width: 46px;
+  height: 46px;
+  padding: 3px;
+  border: 1px solid var(--va-line);
+  background: linear-gradient(145deg, #fff 8%, var(--va-tint));
+  box-shadow: inset 0 1px #fff, 0 1px 2px #173d2910;
+}
+.vendra-admin .va-admin-thumbnail img { display: block; width: 100%; height: 100%; border-radius: 6px; object-fit: contain; }
+.vendra-admin .va-admin-thumbnail .va-admin-illustration { width: 85%; height: 85%; }
+
+.vendra-admin .va-admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--va-tint);
+  color: var(--va-tone);
+  font-size: 0.75rem;
   font-weight: 700;
+  line-height: 1.4;
+}
+.vendra-admin .va-admin-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.vendra-admin .va-admin-muted { color: var(--va-muted); }
+.vendra-admin .va-admin-code { color: var(--va-muted); font: 0.79rem/1.4 ui-monospace, "Cascadia Mono", monospace; white-space: nowrap; }
+.vendra-admin .va-admin-numeric { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.vendra-admin .va-admin-metrics,
+.vendra-admin .va-admin-shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+.vendra-admin .va-admin-metric {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  align-content: center;
+  min-height: 120px;
+  padding: 13px 15px;
+  background: radial-gradient(ellipse at 100% 0, var(--va-tint), transparent 65%), linear-gradient(145deg, #fff 45%, var(--va-light));
+  transition: transform var(--va-motion) var(--va-ease), border-color var(--va-motion) ease, box-shadow var(--va-motion) ease;
+}
+.vendra-admin .va-admin-metric dt { display: contents; font-weight: 660; color: var(--va-muted); }
+.vendra-admin .va-admin-metric dt > span:first-child { grid-area: 1 / 1; align-self: center; }
+.vendra-admin .va-admin-metric dd {
+  grid-area: 2 / 1 / 3 / -1;
+  z-index: 1;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--va-ink);
+  font-size: clamp(1.45rem, 2.25vw, 2.12rem);
+  font-weight: 770;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.vendra-admin .va-admin-metric .va-admin-count-unavailable { color: var(--va-muted); font-size: 0.87rem; letter-spacing: normal; }
+.vendra-admin .va-admin-metric-icon {
+  display: grid;
+  grid-area: 1 / 2;
+  width: 49px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #ffffffc9;
+  border-radius: 13px;
+  background: linear-gradient(150deg, #ffffffc9, var(--va-tint));
+  box-shadow: inset 0 1px #fff, 0 3px 9px #183b291c;
+}
+.vendra-admin .va-admin-illustration { width: 100%; height: 100%; display: block; }
+.vendra-admin .va-art-shadow { fill: color-mix(in srgb, var(--va-tone) 17%, transparent); }
+.vendra-admin .va-art-object { stroke: var(--va-tone); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+.vendra-admin .va-art-top { fill: var(--va-depth); }
+.vendra-admin .va-art-face { fill: color-mix(in srgb, var(--va-depth) 86%, var(--va-bar)); }
+.vendra-admin .va-art-side { fill: color-mix(in srgb, var(--va-bar) 77%, var(--va-depth)); }
+.vendra-admin .va-art-pale { fill: var(--va-light); }
+.vendra-admin .va-art-line { fill: none; stroke-width: 1.75; }
+.vendra-admin .va-admin-metric-icon svg { width: 94%; height: 94%; transition: transform var(--va-motion) var(--va-ease); }
+
+@container (min-width: 205px) {
+  .vendra-admin .va-admin-metric dd { grid-column: 1; }
+  .vendra-admin .va-admin-metric-icon { grid-row: 1 / 3; align-self: center; width: 62px; height: 59px; }
 }
 
-.va-admin-list-search :is(input, select) {
-  min-width: 0;
-  min-height: 44px;
-  padding: 9px 12px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg-soft);
-  color: var(--dark);
-  font-weight: 500;
+.vendra-admin .va-admin-shortcuts { margin-top: 25px; }
+.vendra-admin .va-admin-shortcut {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px;
+  color: var(--va-ink);
+  text-decoration: none;
+  transition: border-color var(--va-motion) ease, background-color var(--va-motion) ease,
+    transform var(--va-motion) var(--va-ease), box-shadow var(--va-motion) ease;
 }
+.vendra-admin .va-admin-shortcut:is(:hover, :focus-visible) { border-color: #9bc6b2; background: #fafffc; color: var(--va-ink); }
+.vendra-admin .va-admin-shortcut .va-admin-illustration { width: 30px; height: 30px; }
+.vendra-admin :is(.va-admin-shortcut, .va-admin-record) strong { display: block; font-weight: 740; overflow-wrap: anywhere; }
+.vendra-admin :is(.va-admin-shortcut, .va-admin-record) small { display: block; margin-top: 2px; color: var(--va-muted); font-size: 0.75rem; overflow-wrap: anywhere; }
+.vendra-admin .va-admin-shortcut-arrow { margin-left: auto; color: var(--va-emerald); transition: transform var(--va-motion) var(--va-ease); }
 
-.va-admin-filters {
+@media (hover: hover) and (pointer: fine) {
+  .vendra-admin :is(.va-admin-metric, .va-admin-shortcut):hover { transform: translateY(-2px); border-color: #b6d7c8; box-shadow: var(--va-shadow-raised); }
+  .vendra-admin .va-admin-metric:hover .va-admin-illustration { transform: translateY(-2px) rotate(-3deg); }
+  .vendra-admin .va-admin-shortcut:hover .va-admin-shortcut-arrow { transform: translateX(2px); }
+}
+.vendra-admin .va-admin-recent { margin-top: 21px; padding: 0; }
+.vendra-admin .va-admin-recent-header {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--va-line);
+}
+.vendra-admin .va-admin-recent-header .va-admin-detail-heading { margin: 0; }
+.vendra-admin .va-admin-recent-events { margin: 0; padding: 0; list-style: none; }
+.vendra-admin .va-admin-recent-events li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--va-line);
+}
+.vendra-admin .va-admin-recent-events li:last-child { border-bottom: 0; }
+.vendra-admin .va-admin-recent-events li > span { color: var(--va-muted); font-size: 0.77rem; }
+
+.vendra-admin .va-admin-list { overflow: clip; padding: 0; }
+.vendra-admin .va-admin-toolbar { padding: 14px 16px; border-bottom: 1px solid var(--va-line); }
+.vendra-admin .va-admin-toolbar > .va-admin-list-search { max-width: 390px; }
+.vendra-admin .va-admin-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--va-line);
+}
+.vendra-admin .va-admin-action-bar p { margin: 0; color: var(--va-emerald); font-weight: 650; }
+
+.vendra-admin .va-admin-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr));
   align-items: end;
   gap: 12px;
 }
-
-.va-admin-filters .va-admin-list-search {
-  flex: 1 1 150px;
-  width: auto;
-}
-
-.va-admin-filter-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.va-admin-action-bar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.va-admin-action-bar p {
-  margin: 0;
-  color: var(--primary-dark);
-}
-
-.va-admin-dialog {
-  width: min(510px, calc(100% - 32px));
-  max-height: calc(100dvh - 32px);
-  padding: clamp(16px, 4vw, 26px);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--white);
-  color: var(--dark);
-  box-shadow: var(--shadow);
-}
-
-.va-admin-dialog::backdrop {
-  background: rgb(10 67 51 / 55%);
-}
-
-.va-admin-dialog :is(form, fieldset) {
+.vendra-admin .va-admin-filter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.vendra-admin .va-admin-filters > .va-admin-filter-actions { grid-column: span 2; }
+.vendra-admin .va-admin-list-search {
   display: grid;
-  gap: 14px;
   min-width: 0;
+  gap: 5px;
+  margin: 0;
+  color: var(--va-ink);
+  font-size: 0.78rem;
+  font-weight: 680;
 }
+.vendra-admin .va-admin-list-search small { color: var(--va-muted); font-size: 0.75rem; font-weight: 400; }
 
-.va-admin-dialog .va-admin-list-search {
+.vendra-admin .va-admin-list-search :is(input, select) {
+  display: block;
   width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 7px 9px;
+  border: 1px solid #cadbd2;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--va-ink);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 440;
 }
+.vendra-admin .va-admin-list-search input::placeholder { color: #597166; opacity: 1; }
+.vendra-admin .va-admin-input-wrap { position: relative; display: block; }
+.vendra-admin .va-admin-input-wrap > .bi { position: absolute; top: 50%; left: 11px; color: var(--va-muted); transform: translateY(-50%); pointer-events: none; }
+.vendra-admin .va-admin-input-wrap > .bi + input { padding-left: 33px; }
 
-.va-admin-dialog h2 {
-  margin: 0;
-  color: var(--primary-dark);
-  font-size: 1.25rem;
-  font-weight: 800;
-  overflow-wrap: anywhere;
+.vendra-admin .va-admin-table-scroll { max-height: min(64vh, 650px); overflow: auto; overscroll-behavior-inline: contain; }
+.vendra-admin .va-admin-table-scroll:focus-visible { outline-offset: -3px; }
+.vendra-admin .va-admin-table {
+  width: 100%;
+  min-width: max-content;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--va-ink);
+  font-size: 0.83rem;
+  text-align: left;
 }
-
-.va-admin-dialog p {
-  margin: 0;
-  overflow-wrap: anywhere;
+.vendra-admin .va-admin-table :is(th, td) { padding: 10px 15px; border-bottom: 1px solid var(--va-line); vertical-align: middle; }
+.vendra-admin .va-admin-table th {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: linear-gradient(#f3f8f5, #eaf2ee);
+  box-shadow: inset 0 -1px #f8fcfa;
+  color: #35564a;
+  font-size: 0.73rem;
+  font-weight: 760;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
 }
-
-.va-admin-action-error {
-  color: #9a2e25;
+.vendra-admin .va-admin-table [data-align="end"] { text-align: right; font-variant-numeric: tabular-nums; }
+.vendra-admin .va-admin-table td[data-align="end"] { font-weight: 730; }
+.vendra-admin .va-admin-table tbody tr:last-child td { border-bottom: 0; }
+.vendra-admin .va-admin-table tbody tr:nth-child(even) { background: #f9fbfa; }
+.vendra-admin .va-admin-table tbody tr:focus-within { background: #eaf6ef; }
+.vendra-admin .va-admin-table tbody tr:focus-within > td:first-child { box-shadow: inset 3px 0 #4d957a; }
+@media (hover: hover) and (pointer: fine) {
+  .vendra-admin .va-admin-table tbody tr:hover { background: #edf7f1; }
+  .vendra-admin .va-admin-table tbody tr:hover > td:first-child { box-shadow: inset 3px 0 #78b79d; }
 }
+.vendra-admin .va-admin-table .va-admin-button { min-height: 36px; }
+.vendra-admin[data-table-density="compact"] .va-admin-table td { padding-block: 5px; }
+.vendra-admin[data-table-density="compact"] .va-admin-table .va-admin-button { min-height: 32px; }
+.vendra-admin[data-table-density="compact"] .va-admin-table :is(.va-admin-avatar, .va-admin-symbol, .va-admin-thumbnail) { width: 30px; height: 30px; }
 
-.va-admin-back {
-  display: inline-block;
-  margin-bottom: 14px;
+.vendra-admin .va-admin-record { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.vendra-admin .va-admin-record > div { min-width: 0; max-width: 30ch; }
+.vendra-admin .va-admin-event-icon { position: relative; border: 1px solid var(--va-depth); }
+.vendra-admin .va-admin-table td:has(.va-admin-event-icon) { position: relative; }
+.vendra-admin .va-admin-table td:has(.va-admin-event-icon)::before { position: absolute; inset: 0 auto 0 32px; border-left: 1px dashed #a9cbb9; content: ""; }
+.vendra-admin .va-admin-table tr:first-child td:has(.va-admin-event-icon)::before { top: 50%; }
+.vendra-admin .va-admin-table tr:last-child td:has(.va-admin-event-icon)::before { bottom: 50%; }
+
+.vendra-admin .va-admin-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--va-line);
+  background: #fbfdfc;
 }
+.vendra-admin .va-admin-page-summary { flex: 1; color: var(--va-muted); font-size: 0.78rem; }
+.vendra-admin .va-admin-page-number { min-width: 65px; color: var(--va-muted); font-size: 0.79rem; font-weight: 650; text-align: center; }
+.vendra-admin .va-admin-list-message { margin: 0; padding: 12px 16px; color: var(--va-muted); }
 
-.va-admin-order-details {
+.vendra-admin .va-admin-feedback {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
+  justify-items: center;
+  gap: 9px;
+  padding: 22px 14px;
+  text-align: center;
+}
+.vendra-admin .va-admin-feedback-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 12px;
+  background: #e8f4ee;
+  color: var(--va-emerald);
+  font-size: 1.2rem;
+}
+.vendra-admin .va-admin-feedback h2,
+.vendra-admin .va-admin-access-panel h1 { margin: 0; font-size: 1.13rem; font-weight: 740; letter-spacing: -0.02em; }
+.vendra-admin .va-admin-feedback p,
+.vendra-admin .va-admin-access-panel p { margin: 4px 0 0; color: var(--va-muted); overflow-wrap: anywhere; }
+.vendra-admin .va-admin-metrics + .va-admin-feedback { margin-top: 12px; }
+
+.vendra-admin :is(.va-admin-skeleton, .va-admin-skeleton-row span) {
+  display: block;
+  border-radius: 5px;
+  background: linear-gradient(110deg, #e6efea, #eef4f1);
+}
+.vendra-admin :is(.va-admin-skeleton, .va-admin-skeleton-grid) { animation: va-admin-skeleton-pulse 1s ease-in-out 2 alternate; }
+.vendra-admin .va-admin-metric-placeholder { width: min(90px, 90%); height: 25px; }
+.vendra-admin .va-admin-metric-art-placeholder { width: 64%; height: 62%; border-radius: 9px; }
+.vendra-admin .va-admin-skeleton-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 0.8fr;
+  align-items: center;
+  gap: 20px;
+  min-height: 50px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #edf2ef;
+}
+.vendra-admin .va-admin-skeleton-row:last-child { border-bottom: 0; }
+.vendra-admin .va-admin-skeleton-row span { width: 80%; height: 12px; }
+.vendra-admin .va-admin-skeleton-row span:first-child { width: 70%; height: 16px; }
+.vendra-admin .va-admin-skeleton-row:nth-child(even) span:first-child { width: 82%; }
+.vendra-admin .va-admin-skeleton-row:nth-child(3n) span:nth-child(2) { width: 62%; }
+.vendra-admin .va-admin-skeleton-header { min-height: 38px; background: #f0f6f3; }
+.vendra-admin .va-admin-skeleton-header span:first-child,
+.vendra-admin .va-admin-skeleton-header span { width: 54%; height: 9px; background: #dceae2; }
+.vendra-admin[data-table-density="compact"] .va-admin-skeleton-row:not(.va-admin-skeleton-header) { min-height: 43px; }
+
+@keyframes va-admin-skeleton-pulse {
+  from { opacity: 1; }
+  to { opacity: 0.55; }
 }
 
-.va-admin-order-details dd {
-  margin: 0;
-  overflow-wrap: anywhere;
+.vendra-admin .va-admin-dialog {
+  width: min(480px, calc(100vw - 28px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--va-line);
+  border-radius: calc(var(--va-radius) + 4px);
+  background: var(--va-surface);
+  box-shadow: 0 24px 80px #051e1652;
+  color: var(--va-ink);
 }
+.vendra-admin .va-admin-dialog[open] { animation: va-admin-dialog-enter var(--va-motion) var(--va-ease) both; }
+.vendra-admin .va-admin-dialog::backdrop { background: #082d23a8; backdrop-filter: blur(4px); }
+.vendra-admin .va-admin-dialog[open]::backdrop { animation: va-admin-backdrop-enter var(--va-motion) ease-out both; }
 
-.va-admin-detail-heading {
-  color: var(--primary-dark);
-  font-size: 1.25rem;
-  font-weight: 800;
+@keyframes va-admin-dialog-enter {
+  from { opacity: 0; transform: translateY(7px) scale(.99); }
+  to { opacity: 1; transform: none; }
 }
+@keyframes va-admin-backdrop-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.vendra-admin .va-admin-dialog-header { padding: 19px 21px 16px; background: linear-gradient(125deg, var(--va-light), #fff 75%); }
+.vendra-admin .va-admin-dialog-header .va-admin-symbol { margin-bottom: 8px; }
+.vendra-admin .va-admin-dialog h2 { margin: 0; font-size: 1.25rem; font-weight: 750; letter-spacing: -0.03em; }
+.vendra-admin .va-admin-dialog-header p { margin: 5px 0 0; color: var(--va-muted); overflow-wrap: anywhere; }
+.vendra-admin .va-admin-dialog fieldset { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 2px 21px 18px; border: 0; }
+.vendra-admin .va-admin-dialog .va-admin-filter-actions { justify-content: flex-end; padding: 12px 21px; border-top: 1px solid var(--va-line); background: #f9fbfa; }
+.vendra-admin .va-admin-dialog .va-admin-pagination { justify-content: space-between; padding: 8px 0 0; border: 0; background: transparent; }
+.vendra-admin .va-admin-action-error { margin: 0 21px 12px; padding: 8px 10px; border-radius: 8px; background: #fde8ea; color: #942d35; overflow-wrap: anywhere; }
+.vendra-admin fieldset .va-admin-action-error { margin: 0; }
+.vendra-admin .va-admin-store-selection { padding: 8px; border: 1px solid var(--va-line); border-radius: 9px; background: #f8fcfa; }
 
-.va-admin-breakdown {
+.vendra-admin .va-admin-order-grid,
+.vendra-admin .va-admin-settings-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: 16px; }
+.vendra-admin .va-admin-order-grid { margin-bottom: 22px; }
+.vendra-admin .va-admin-order-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin: 0; }
+.vendra-admin :is(.va-admin-order-details, .va-admin-account-details) dt { color: var(--va-muted); font-size: 0.77rem; font-weight: 620; }
+.vendra-admin :is(.va-admin-order-details, .va-admin-account-details) dd { margin: 3px 0 0; overflow-wrap: anywhere; font-weight: 670; }
+.vendra-admin .va-admin-payment { display: grid; gap: 9px; margin: 0; }
+.vendra-admin .va-admin-payment > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 14px; }
+.vendra-admin .va-admin-payment dt { font-weight: 560; }
+.vendra-admin .va-admin-payment dd { margin: 0; font-weight: 710; font-variant-numeric: tabular-nums; }
+.vendra-admin .va-admin-payment > div:last-child { padding-top: 10px; border-top: 1px solid var(--va-line); color: var(--va-emerald); font-size: 1rem; }
+
+.vendra-admin .va-admin-breakdown {
+  --va-chart-label-width: 7.5rem;
+  --va-chart-value-width: min(22%, 8.25rem);
+  --va-chart-gap: 12px;
   margin-top: 16px;
 }
-
-.va-admin-breakdown-header {
-  display: flex;
+.vendra-admin .va-admin-breakdown-header,
+.vendra-admin .va-admin-preferences-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.vendra-admin :is(.va-admin-breakdown-header, .va-admin-preferences-header) .va-admin-detail-heading { margin: 0; }
+.vendra-admin .va-admin-breakdown-header p { margin: 3px 0 0; }
+.vendra-admin .va-admin-count-chart { display: grid; margin: 15px 0 0; }
+.vendra-admin .va-admin-count-row {
+  display: grid;
+  grid-template-columns: var(--va-chart-label-width) minmax(0, 1fr) var(--va-chart-value-width);
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: var(--va-chart-gap);
+  min-height: 46px;
+  padding: 6px 0;
+  border-bottom: 1px solid #edf3ef;
 }
-
-.va-admin-breakdown-header h2 {
-  margin: 0;
-}
-
-.va-admin-count-chart,
-.va-admin-account-details {
+.vendra-admin .va-admin-count-row dt { display: flex; align-items: center; gap: 7px; font-size: 0.79rem; font-weight: 680; }
+.vendra-admin .va-admin-count-row .va-admin-symbol { width: 29px; height: 29px; font-size: 0.85rem; }
+.vendra-admin .va-admin-count-track {
   display: grid;
-  gap: 14px;
+  grid-column: 2 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
   margin: 0;
 }
-
-.va-admin-count-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 6px 12px;
-}
-
-.va-admin-count-row dd,
-.va-admin-account-details dd {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.va-admin-count-row dd {
-  font-variant-numeric: tabular-nums;
-}
-
-.va-admin-count-track {
-  grid-column: 1 / -1;
-  height: 9px;
+.vendra-admin .va-admin-count-rail {
+  position: relative;
+  display: block;
+  min-width: 0;
+  height: 12px;
   overflow: hidden;
-  border-radius: 999px;
-  background: var(--primary-soft);
+  border-radius: 4px;
+  background: #eef4f0;
 }
-
-.va-admin-count-track span {
+.vendra-admin .va-admin-count-fill {
+  position: relative;
   display: block;
   height: 100%;
-  border-radius: inherit;
-  background: var(--primary);
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--va-bar) 84%, var(--va-depth)), var(--va-bar));
+  box-shadow: inset 0 1px #ffffff50;
 }
-
-.va-admin-settings-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
-  gap: 16px;
+.vendra-admin .va-admin-count-tick { position: absolute; inset-block: 0; border-left: 1px solid #c3d7cc; }
+.vendra-admin .va-admin-count-track strong { display: block; overflow-wrap: anywhere; color: var(--va-ink); font-size: 0.84rem; text-align: right; font-variant-numeric: tabular-nums; }
+.vendra-admin .va-admin-chart-axis {
+  position: relative;
+  height: 18px;
+  margin: 4px calc(var(--va-chart-value-width) + var(--va-chart-gap)) 0 calc(var(--va-chart-label-width) + var(--va-chart-gap));
 }
+.vendra-admin .va-admin-chart-axis span { position: absolute; padding-top: 3px; color: var(--va-muted); font-size: 0.68rem; white-space: nowrap; transform: translateX(-50%); }
+.vendra-admin .va-admin-chart-axis span::before { position: absolute; top: 0; left: 50%; height: 4px; border-left: 1px solid #93b1a2; content: ""; }
+.vendra-admin .va-admin-chart-axis span:first-child { transform: none; }
+.vendra-admin .va-admin-chart-axis span:first-child::before { left: 0; }
+.vendra-admin .va-admin-chart-note { margin: 7px 0 0; color: var(--va-muted); font-size: 0.75rem; }
 
-.va-admin-settings-note {
-  margin: 10px 0 0;
-  color: var(--text);
-  font-size: 0.875rem;
-}
-
-.va-admin-list-message {
-  margin: 0;
-  color: var(--text);
-}
-
-.va-admin-table-scroll {
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.va-admin-table {
-  width: 100%;
-  min-width: 600px;
-  font-size: 0.875rem;
-}
-
-.va-admin-table :is(th, td) {
-  padding: 12px;
-  text-align: start;
-  vertical-align: middle;
-  overflow-wrap: anywhere;
-}
-
-.vendra-admin[data-table-density="compact"] .va-admin-table :is(th, td) {
-  padding-block: 7px;
-}
-
-.va-admin-table th {
-  background: var(--primary-soft);
-  color: var(--primary-dark);
-}
-
-.va-admin-table:has(th:nth-child(8)) {
-  min-width: 880px;
-}
-
-.va-admin-table:has(th:nth-child(10)) {
-  min-width: 1120px;
-}
-
-.va-admin-table tbody tr {
-  border-top: 1px solid var(--border);
-}
-
-.va-admin-status {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--dark);
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-
-.va-admin-status-active {
-  background: var(--primary-soft);
-  color: var(--primary-dark);
-}
-
-.va-admin-pagination {
+.vendra-admin .va-admin-settings-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); }
+.vendra-admin .va-admin-profile-banner {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  min-height: 68px;
+  margin-bottom: 13px;
+  padding: 10px 13px;
+  border: 1px solid #c9e7d9;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 70% 90%, #b9ead6, transparent 64%), linear-gradient(110deg, #d9f2e6, #edf9f3);
+}
+.vendra-admin .va-admin-profile-banner .va-admin-avatar { width: 45px; height: 45px; border: 2px solid white; background: var(--va-emerald); color: white; font-size: 0.94rem; }
+.vendra-admin .va-admin-account-details { display: grid; gap: 9px; margin: 0; }
+.vendra-admin .va-admin-settings-note { margin: 9px 0 0; color: var(--va-muted); font-size: 0.81rem; }
+.vendra-admin .va-admin-profile .va-admin-settings-note { padding-top: 10px; border-top: 1px solid var(--va-line); }
+
+.vendra-admin .va-admin-density { min-width: 0; margin: 11px 0 0; padding: 0; border: 0; }
+.vendra-admin .va-admin-density legend { margin: 0 0 7px; font-size: 0.81rem; font-weight: 710; }
+.vendra-admin .va-admin-density-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.vendra-admin .va-admin-density-option { display: grid; gap: 6px; padding: 9px; border: 1px solid var(--va-line); border-radius: 11px; cursor: pointer; }
+.vendra-admin .va-admin-density-option:has(:checked) { border-color: #3a8b6e; background: #f4fbf7; box-shadow: inset 0 0 0 1px #3a8b6e; }
+.vendra-admin .va-admin-density-label { display: flex; align-items: center; gap: 5px; overflow-wrap: anywhere; font-size: 0.79rem; font-weight: 700; }
+.vendra-admin .va-admin-density-label input { margin: 0; accent-color: var(--va-emerald); }
+.vendra-admin .va-admin-density-option small { color: var(--va-muted); font-size: 0.72rem; }
+.vendra-admin .va-admin-density-preview { display: grid; height: 67px; align-content: start; overflow: hidden; border: 1px solid var(--va-line); border-radius: 6px; background: #fff; }
+.vendra-admin .va-admin-density-preview > span { display: flex; align-items: center; gap: 11px; min-height: 15px; padding: 0 5px; border-bottom: 1px solid var(--va-line); }
+.vendra-admin .va-admin-density-preview > span:first-child { background: #e9f3ed; }
+.vendra-admin .va-admin-density-preview[data-density="compact"] > span:not(:first-child) { min-height: 10px; }
+.vendra-admin .va-admin-density-preview > span::before,
+.vendra-admin .va-admin-density-preview > span::after { width: 30%; height: 3px; border-radius: 3px; background: #a7c5b6; content: ""; }
+.vendra-admin .va-admin-density-preview > span::after { width: 18%; background: #c7dbd0; }
+
+.vendra-admin.va-admin-access { display: grid; place-items: center; padding: 18px; }
+.vendra-admin .va-admin-access-panel { display: grid; justify-items: start; gap: 13px; width: min(100%, 420px); }
+
+@media (max-width: 1050px) {
+  .vendra-admin { --va-sidebar-width: 199px; }
+  .vendra-admin .va-admin-hero-art { right: 6%; }
+  .vendra-admin .va-admin-featured-heading > div:first-child { max-width: 42ch; }
+  .vendra-admin .va-admin-shortcut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .vendra-admin .va-admin-header-title > :is(span, .bi-chevron-right) { display: none; }
+  .vendra-admin .va-admin-identity strong { max-width: 19ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vendra-admin .va-admin-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vendra-admin .va-admin-settings-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 730px) {
+  .vendra-admin.va-admin-layout { display: block; }
+  .vendra-admin .va-admin-sidebar { position: static; height: auto; overflow: visible; padding: 11px 16px; }
+  .vendra-admin .va-admin-brand-row { padding: 0; border: 0; }
+  .vendra-admin .va-admin-menu-toggle { display: inline-flex; }
+  .vendra-admin .va-admin-navigation-shell {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--va-motion) var(--va-ease);
+  }
+  .vendra-admin .va-admin-navigation-shell.va-admin-navigation-open { grid-template-rows: 1fr; }
+  .vendra-admin .va-admin-navigation {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 10px;
+    min-height: 0;
+    overflow: clip;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity var(--va-motion) ease;
+  }
+  .vendra-admin .va-admin-navigation-open .va-admin-navigation { visibility: visible; opacity: 1; }
+  .vendra-admin .va-admin-nav-item:focus-visible { outline-offset: -3px; }
+  .vendra-admin .va-admin-nav-group { margin-top: 8px; }
+  .vendra-admin .va-admin-nav-item { min-height: 44px; padding-inline: 6px; gap: 5px; }
+  .vendra-admin .va-admin-header { min-height: 56px; padding: 7px 16px; }
+  .vendra-admin .va-admin-main { padding: 19px 15px 32px; }
+  .vendra-admin .va-admin-featured-heading { padding: 20px; }
+  .vendra-admin .va-admin-table-scroll { max-height: 65vh; }
+  .vendra-admin .va-admin-list-search :is(input, select) { font-size: 1rem; }
+}
+@media (max-width: 510px) {
+  .vendra-admin .va-admin-hero-art { right: -70px; opacity: 0.25; }
+  .vendra-admin .va-admin-header-account { gap: 4px; }
+  .vendra-admin .va-admin-identity div { display: none; }
+  .vendra-admin .va-admin-order-grid { grid-template-columns: 1fr; }
+  .vendra-admin .va-admin-shortcut-grid { grid-template-columns: 1fr; gap: 8px; }
+  .vendra-admin .va-admin-page-summary { flex-basis: 100%; text-align: center; }
+  .vendra-admin .va-admin-pagination { justify-content: center; }
+  .vendra-admin .va-admin-metrics { gap: 8px; }
+  .vendra-admin .va-admin-metric { min-height: 96px; padding: 10px; }
+  .vendra-admin .va-admin-metric dd { grid-column: 1 / -1; }
+  .vendra-admin .va-admin-metric-icon { grid-row: 1; width: 40px; height: 37px; border-radius: 9px; }
+  .vendra-admin .va-admin-nav-item[aria-current="page"]::after { display: none; }
+  .vendra-admin .va-admin-filters > .va-admin-filter-actions { grid-column: 1 / -1; }
+  .vendra-admin .va-admin-breakdown { --va-chart-label-width: 4.1rem; --va-chart-gap: 8px; padding-inline: 13px; }
+  .vendra-admin .va-admin-count-row .va-admin-symbol { display: none; }
+  .vendra-admin .va-admin-count-track strong { font-size: 0.78rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vendra-admin *, .vendra-admin *::before, .vendra-admin *::after, .vendra-admin .va-admin-dialog::backdrop {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+  .vendra-admin :is(.va-admin-metric, .va-admin-metric .va-admin-illustration, .va-admin-shortcut, .va-admin-shortcut-arrow, .va-admin-button, .va-admin-menu-toggle) {
+    transform: none !important;
+  }
+}
+
+.vendra-admin .va-admin-search-trigger kbd,
+.vendra-admin .va-admin-command kbd {
+  padding: 2px 5px;
+  border: 1px solid var(--va-line);
+  border-radius: 5px;
+  background: var(--va-soft);
+  color: var(--va-muted);
+  font: 650 0.67rem/1.25 system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.vendra-admin .va-admin-command {
+  width: min(665px, calc(100vw - 28px));
+  max-height: min(84dvh, 760px);
+}
+.vendra-admin .va-admin-command[open] { display: flex; flex-direction: column; overflow: hidden; }
+.vendra-admin .va-admin-command > header {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  color: var(--text);
-  font-size: 0.875rem;
+  padding: 13px 16px 9px;
+  background: linear-gradient(115deg, #edf8f2, #fff 78%);
 }
-
-.va-admin-pagination button:disabled {
-  background: var(--bg-soft);
-  border-color: var(--border);
-  color: var(--text);
-  cursor: default;
+.vendra-admin .va-admin-command > header button { width: 35px; min-height: 35px; padding: 4px; }
+.vendra-admin .va-admin-command-input { position: relative; margin: 0 16px 10px; }
+.vendra-admin .va-admin-command-input > .bi { position: absolute; top: 12px; left: 12px; color: var(--va-emerald); pointer-events: none; }
+.vendra-admin .va-admin-command-input input {
+  width: 100%; min-height: 44px; padding: 7px 11px 7px 36px; border: 1px solid #bcd6c8; border-radius: 10px;
+  background: #fff; color: var(--va-ink); font: inherit; font-size: 1rem;
 }
-
-@media (max-width: 1199px) {
-  .va-admin-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.vendra-admin .va-admin-command-tabs {
+  display: flex; flex: none; gap: 4px; overflow-x: auto; padding: 3px 16px 9px; border-bottom: 1px solid var(--va-line);
 }
-
-@media (max-width: 767px) {
-  .va-admin-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .va-admin-sidebar {
-    padding: 12px 18px;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .va-admin-brand-row {
-    padding: 0;
-  }
-
-  .va-admin-menu-toggle {
-    display: inline-flex;
-  }
-
-  .va-admin-navigation {
-    display: none;
-  }
-
-  .va-admin-navigation-open {
-    display: block;
-    padding-top: 12px;
-  }
+.vendra-admin .va-admin-command-tabs button {
+  flex: none; min-height: 36px; padding: 5px 10px; border: 1px solid transparent; border-radius: 8px;
+  background: transparent; color: var(--va-muted); font: inherit; font-weight: 650;
 }
+.vendra-admin .va-admin-command-tabs button:hover { background: var(--va-soft); }
+.vendra-admin .va-admin-command-tabs button[aria-selected="true"] { border-color: #abd2bf; background: #e6f5ed; color: var(--va-forest); }
+.vendra-admin .va-admin-command-panel { min-height: 140px; overflow-y: auto; overscroll-behavior: contain; padding: 8px 16px 13px; }
+.vendra-admin .va-admin-command-hint { margin: 2px 0 5px; color: var(--va-muted); font-size: 0.79rem; }
+.vendra-admin .va-admin-command-state { margin: 6px 0; padding: 10px; border-radius: 8px; background: var(--va-soft); color: var(--va-ink); }
+.vendra-admin .va-admin-command-group h3 { margin: 10px 0 4px; color: var(--va-muted); font-size: 0.73rem; font-weight: 750; }
+.vendra-admin .va-admin-command-group button {
+  display: grid;
+  width: 100%;
+  min-height: 44px;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 7px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--va-ink);
+  font: inherit;
+  text-align: left;
+}
+.vendra-admin .va-admin-command-group button:hover,
+.vendra-admin .va-admin-command-group button[aria-selected="true"] { border-color: #bddbcd; background: #eff8f3; }
+.vendra-admin .va-admin-command-group button strong { display: block; overflow-wrap: anywhere; font-weight: 700; }
+.vendra-admin .va-admin-command-group button small { display: block; overflow-wrap: anywhere; color: var(--va-muted); font-size: 0.73rem; }
+.vendra-admin .va-admin-command-group button > .bi { grid-column: 4; color: var(--va-emerald); }
+.vendra-admin .va-admin-command-group .va-admin-symbol { width: 29px; height: 29px; font-size: 0.85rem; }
+.vendra-admin .va-admin-command footer {
+  display: flex; flex: none; flex-wrap: wrap; gap: 10px 14px; padding: 8px 16px; border-top: 1px solid var(--va-line);
+  color: var(--va-muted); font-size: 0.72rem;
+}
+.vendra-admin .va-admin-command footer kbd { margin-right: 3px; }
 
-@media (max-width: 480px) {
-  .va-admin-header-account {
-    justify-content: space-between;
-    width: 100%;
-  }
+.vendra-admin .va-admin-filter-toolbar { display: grid; gap: 9px; }
+.vendra-admin .va-admin-filter-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px 12px; }
+.vendra-admin .va-admin-filter-toggle { background: #f3faf6; }
+.vendra-admin .va-admin-filter-toggle[aria-expanded="true"] .bi-chevron-down { transform: rotate(180deg); }
+.vendra-admin .va-admin-advanced-filters {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  padding: 12px;
+  border: 1px solid var(--va-line);
+  border-radius: 10px;
+  background: #fbfdfc;
+}
+.vendra-admin .va-admin-advanced-filters .va-admin-filter-actions { grid-column: 1 / -1; }
+.vendra-admin .va-admin-filter-note { grid-column: 1 / -1; margin: 0; color: var(--va-muted); font-size: 0.78rem; }
+.vendra-admin .va-admin-filter-error { color: #942d35; }
+.vendra-admin .va-admin-filter-state { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 5px 9px; }
+.vendra-admin .va-admin-filter-state p { margin: 0; color: var(--va-muted); font-size: 0.78rem; }
+.vendra-admin .va-admin-filter-state .va-admin-button { min-height: 36px; }
+.vendra-admin .va-admin-filter-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.vendra-admin .va-admin-filter-chips li { min-width: 0; max-width: 100%; }
+.vendra-admin .va-admin-filter-chips button {
+  display: inline-flex; min-height: 34px; max-width: 100%; align-items: center; gap: 7px; padding: 4px 8px;
+  border: 1px solid #c6e1d3; border-radius: 8px; background: #edf8f2; color: var(--va-forest); font: inherit; font-size: 0.75rem;
+}
+.vendra-admin .va-admin-filter-chips button span { min-width: 0; overflow-wrap: anywhere; }
+.vendra-admin .va-admin-filter-chips button:hover { background: #dcefe5; }
 
-  .va-admin-metrics {
-    grid-template-columns: minmax(0, 1fr);
-  }
+@media (max-width: 1050px) {
+  .vendra-admin .va-admin-search-trigger kbd { display: none; }
+}
+@media (max-width: 540px) {
+  .vendra-admin .va-admin-search-trigger { min-width: 39px; padding-inline: 8px; }
+  .vendra-admin .va-admin-search-trigger > span { display: none; }
+  .vendra-admin .va-admin-command-group button .va-admin-command-id { display: none; }
+  .vendra-admin .va-admin-command-tabs { flex-wrap: wrap; }
+  .vendra-admin .va-admin-command-tabs button { padding-inline: 7px; }
 }

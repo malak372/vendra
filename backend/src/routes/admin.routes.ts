@@ -1,11 +1,9 @@
 import { Router } from 'express';
 import { requireAuthWrites } from '../middleware/auth-writes';
-import type { RowDataPacket } from 'mysql2';
-import { authDb } from '../lib/auth-db';
 import { prisma } from '../lib/prisma';
 import { indexStoreProducts } from '../lib/search';
 import { requireIdentity, requireRole } from '../lib/sessions';
-import { HttpError, integer, json, pageArgs, requiredString } from '../lib/http';
+import { HttpError, integer, json, requiredString } from '../lib/http';
 import { adminReads } from '../lib/admin-reads';
 import { registerAdminReads } from './admin-read.routes';
 import { registerAdminAccountActions } from './admin-account.routes';
@@ -18,21 +16,6 @@ registerAdminAccountActions(adminRouter, createAdminAccountActions(), requireAut
 adminRouter.get('/admin/overview',async(_req,res)=>{
  const [stores,products,orders,tenants]=await Promise.all([prisma.stores.count(),prisma.products.count(),prisma.orders.count(),prisma.tenants.count()]);
  json(res,{stores,products,orders,tenants});
-});
-adminRouter.get('/admin/stores',async(req,res)=>{
- const {page,limit,skip}=pageArgs(req);
- const data=await prisma.stores.findMany({orderBy:{id:'asc'},take:limit,skip,select:{id:true,tenant_id:true,name:true,slug:true,currency:true}});
- json(res,{data,page,limit});
-});
-adminRouter.get('/admin/users',async(req,res)=>{
- const {page,limit,skip}=pageArgs(req);
- const [rows]=await authDb().query<RowDataPacket[]>('SELECT id,email,role,is_active,created_at FROM app_users ORDER BY id LIMIT ? OFFSET ?',[limit,skip]);
- json(res,{data:rows,page,limit});
-});
-adminRouter.get('/admin/events',async(req,res)=>{
- const {page,limit,skip}=pageArgs(req);
- const data=await prisma.events.findMany({orderBy:{id:'desc'},take:limit,skip,select:{id:true,store_id:true,tenant_id:true,event_type:true,product_id:true,order_id:true,occurred_at:true}});
- json(res,{data,page,limit});
 });
 adminRouter.post('/admin/search/reindex',async(req,res)=>{
  if(!process.env.ELASTICSEARCH_URL)throw new HttpError(503,'Set ELASTICSEARCH_URL first');

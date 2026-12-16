@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { request } from "../../api/client";
 import AdminList from "./AdminList";
 import AdminActionDialog from "./AdminActionDialog";
+import { Icon } from "./AdminUI";
 
 export default function AdminAccounts({ merchantOnly = false, columns, ...listProps }) {
   const [action, setAction] = useState(null);
   const [feedback, setFeedback] = useState({ message: "", revision: 0 });
+  const createButton = useRef(null);
   const createLabel = merchantOnly ? "Create merchant" : "Create account";
 
   function open(nextAction) {
@@ -16,6 +18,7 @@ export default function AdminAccounts({ merchantOnly = false, columns, ...listPr
   function success(message) {
     setAction(null);
     setFeedback((previous) => ({ message, revision: previous.revision + 1 }));
+    createButton.current?.focus();
   }
 
   async function create(fields) {
@@ -51,7 +54,7 @@ export default function AdminAccounts({ merchantOnly = false, columns, ...listPr
           aria-label={`${active ? "Deactivate" : "Activate"} account ${user.email}`}
           onClick={() => open({ user, active: !active })}
         >
-          {active ? "Deactivate" : "Activate"}
+          <Icon name={active ? "person-dash" : "person-check"} />{active ? "Deactivate" : "Activate"}
         </button>
       );
     },
@@ -65,15 +68,15 @@ export default function AdminAccounts({ merchantOnly = false, columns, ...listPr
         refreshKey={feedback.revision}
         actions={(
           <div className="va-admin-action-bar">
-            <button className="va-admin-button" type="button" onClick={() => open({ create: true })}>
-              {createLabel}
+            <button ref={createButton} className="va-admin-button" type="button" onClick={() => open({ create: true })}>
+              <Icon name="person-plus" />{createLabel}
             </button>
-            {feedback.message && <p role="status">{feedback.message}</p>}
+            {feedback.message && <p role="status"><Icon name="check-circle" /> {feedback.message}</p>}
           </div>
         )}
       />
       {action?.create && (
-        <AdminActionDialog title={createLabel} submitLabel={createLabel} submit={create} onDismiss={() => setAction(null)} onSuccess={success}>
+        <AdminActionDialog title={createLabel} icon="person-plus" submitLabel={createLabel} submit={create} onDismiss={() => setAction(null)} onSuccess={success}>
           <label className="va-admin-list-search">
             Email
             <input name="email" type="email" autoComplete="off" maxLength={190} required />
@@ -99,6 +102,8 @@ export default function AdminAccounts({ merchantOnly = false, columns, ...listPr
           title={action.active ? "Activate account" : "Deactivate account"}
           prompt={action.active ? `Allow ${action.user.email} to sign in again?` : `Disable sign-in for ${action.user.email} and revoke their sessions?`}
           submitLabel={action.active ? "Activate" : "Deactivate"}
+          destructive={!action.active}
+          icon={action.active ? "person-check" : "person-dash"}
           submit={setActive}
           onDismiss={() => setAction(null)}
           onSuccess={success}

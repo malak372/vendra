@@ -1,34 +1,8 @@
-import type { Request, Router } from 'express';
-import { orders_status } from '../../generated/prisma/enums';
-import { bigId, HttpError, integer, json, optionalString, pageArgs } from '../lib/http';
+import type { Router } from 'express';
+import { checkQuery, readAdminFilters, type AdminFilters } from '../lib/admin-filters';
 import type { adminReads } from '../lib/admin-reads';
-
-function listArgs(req: Request, filters: string[] = []) {
-  checkQuery(req, ['page', 'limit', ...filters]);
-  return pageArgs(req);
-}
-
-function checkQuery(req: Request, allowed: string[]) {
-  if (Object.keys(req.query).some((key) => !allowed.includes(key))) {
-    throw new HttpError(400, 'Unsupported query parameter');
-  }
-}
-
-function storeId(value: unknown) {
-  return value === undefined ? undefined : integer(value, 'store_id', 1, 4_294_967_295);
-}
-
-function date(value: unknown, name: string) {
-  if (value === undefined) return undefined;
-  if (typeof value !== 'string' || !/^[1-9]\d{3}-\d{2}-\d{2}$/.test(value)) {
-    throw new HttpError(400, `Invalid ${name}`);
-  }
-  const day = new Date(`${value}T00:00:00.000Z`);
-  if (Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== value) {
-    throw new HttpError(400, `Invalid ${name}`);
-  }
-  return day;
-}
+import { searchAdmin, searchCategories } from '../lib/admin-search';
+import { bigId, HttpError, json, pageArgs, requiredString } from '../lib/http';
 
 function pageResult<T>(rows: T[], { page, limit }: { page: number; limit: number }) {
   return { data: rows.slice(0, limit), page, limit, has_more: rows.length > limit };
@@ -36,33 +10,41 @@ function pageResult<T>(rows: T[], { page, limit }: { page: number; limit: number
 
 // Registered on adminRouter after its identity and administrator-role middleware.
 export function registerAdminReads(router: Router, reads: typeof adminReads) {
-  router.get('/admin/merchants', async (req, res) => {
-    const page = listArgs(req, ['q']);
-    const q = optionalString(req.query.q, 'q', 190);
-    json(res, pageResult(await reads.merchants(page, q), page));
+  function list<K extends Parameters<typeof readAdminFilters>[1], T>(
+    name: K, read: (page: ReturnType<typeof pageArgs>, filters: AdminFilters<K>) => Promise<T[]>,
+  ) {
+    router.get(`/admin/${name}`, async (req, res) => {
+      const { page, filters } = readAdminFilters(req, name);
+      res.set('Cache-Control', 'no-store');
+      json(res, pageResult(await read(page, filters), page));
+    });
+  }
+
+  list('merchants', reads.merchants);
+  list('stores', reads.stores);
+  list('users', reads.users);
+  list('orders', reads.orders);
+  list('products', reads.products);
+  list('events', reads.events);
+
+  router.get('/admin/search', async (req, res) => {
+    checkQuery(req, ['q', 'category']);
+    const rawQuery = req.query.q;
+    const q = requiredString(rawQuery, 'q', 190);
+    if (typeof rawQuery !== 'string' || rawQuery.length > 190 || (q.length < 3 && !/^\d+$/.test(q))) {
+      throw new HttpError(400, 'Enter at least three characters or an exact numeric ID');
+    }
+    const category = searchCategories.find((key) => key === req.query.category);
+    if (req.query.category !== undefined && category === undefined) throw new HttpError(400, 'Invalid category');
+    res.set('Cache-Control', 'no-store');
+    json(res, { groups: await searchAdmin(reads, q, category) });
   });
 
   router.get('/admin/merchants/:id/assignments', async (req, res) => {
-    const page = listArgs(req);
-    const id = bigId(req.params.id);
-    const rows = await reads.assignments(id, page);
+    checkQuery(req, ['page', 'limit']);
+    const page = pageArgs(req);
+    const rows = await reads.assignments(bigId(req.params.id), page);
     if (!rows) throw new HttpError(404, 'Merchant not found');
-    json(res, pageResult(rows, page));
-  });
-
-  router.get('/admin/orders', async (req, res) => {
-    const page = listArgs(req, ['status', 'store_id', 'from', 'to']);
-    const status = optionalString(req.query.status, 'status', 20);
-    if (status !== undefined && !Object.hasOwn(orders_status, status)) {
-      throw new HttpError(400, 'Invalid status');
-    }
-    const from = date(req.query.from, 'from');
-    const to = date(req.query.to, 'to');
-    if (from && to && from > to) throw new HttpError(400, 'From date must be on or before To date');
-    to?.setUTCHours(23, 59, 59, 999);
-    const rows = await reads.orders(page, {
-      status: status as orders_status | undefined, storeId: storeId(req.query.store_id), from, to,
-    });
     json(res, pageResult(rows, page));
   });
 
@@ -74,24 +56,10 @@ export function registerAdminReads(router: Router, reads: typeof adminReads) {
   });
 
   router.get('/admin/orders/:id/items', async (req, res) => {
-    const page = listArgs(req);
+    checkQuery(req, ['page', 'limit']);
+    const page = pageArgs(req);
     const rows = await reads.orderItems(bigId(req.params.id), page);
     if (!rows) throw new HttpError(404, 'Order not found');
-    json(res, pageResult(rows, page));
-  });
-
-  router.get('/admin/products', async (req, res) => {
-    const page = listArgs(req, ['q', 'store_id', 'category', 'is_active']);
-    const active = req.query.is_active;
-    if (active !== undefined && active !== 'true' && active !== 'false') {
-      throw new HttpError(400, 'Invalid is_active');
-    }
-    const rows = await reads.products(page, {
-      q: optionalString(req.query.q, 'q', 100),
-      category: optionalString(req.query.category, 'category', 60),
-      storeId: storeId(req.query.store_id),
-      active: active === undefined ? undefined : active === 'true',
-    });
     json(res, pageResult(rows, page));
   });
 }

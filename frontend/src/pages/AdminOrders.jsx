@@ -2,30 +2,28 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { request } from "../api/client";
 import AdminList from "../components/admin/AdminList";
+import { Badge, Feedback, Icon, PageHeading, RecordCell, TableSkeleton } from "../components/admin/AdminUI";
 import { amountLabel, dateLabel, displayId } from "../components/admin/adminListData";
+import { orderFilters, orderStatuses } from "../components/admin/adminFilterFields";
 
-const statuses = ["pending", "paid", "fulfilled", "shipped", "delivered", "cancelled", "refunded"];
-const orderFilters = [
-  { name: "status", label: "Status", options: [["", "All statuses"], ...statuses.map((status) => [status, status])] },
-  { name: "store_id", label: "Store ID", inputMode: "numeric", pattern: "[0-9]+", maxLength: 10 },
-  { name: "from", label: "Created from (UTC)", type: "date", min: "1000-01-01", max: "9999-12-31" },
-  { name: "to", label: "Created through (UTC)", type: "date", min: "1000-01-01", max: "9999-12-31" },
-];
+function OrderStatus({ status }) {
+  const [label, tone, icon] = Object.hasOwn(orderStatuses, status) ? orderStatuses[status] : [status || "Unavailable"];
+  return <Badge tone={tone} icon={icon}>{label}</Badge>;
+}
+
 const orderColumns = [
   {
     label: "Order",
     value: (order) => (
-      <Link className="va-admin-text-link" to={`/admin/orders/${encodeURIComponent(order.id)}`}>
-        {order.order_number || displayId(order.id)}
-      </Link>
+      <RecordCell title={<Link className="va-admin-text-link" to={`/admin/orders/${encodeURIComponent(order.id)}`}>
+        {order.order_number || displayId(order.id)} <Icon name="arrow-up-right" />
+      </Link>} detail={`Order ID ${displayId(order.id)}`} />
     ),
   },
-  { label: "Order ID", value: (order) => displayId(order.id) },
-  { label: "Store", value: (order) => order.store_name || "Unavailable" },
-  { label: "Store ID", value: (order) => displayId(order.store_id) },
-  { label: "Tenant ID", value: (order) => displayId(order.tenant_id) },
-  { label: "Status", value: (order) => order.status || "Unavailable" },
-  { label: "Total", value: (order) => amountLabel(order.total, order.currency) },
+  { label: "Store", value: (order) => <RecordCell title={order.store_name || "Unavailable"}
+    detail={`Store ${displayId(order.store_id)} · Tenant ${displayId(order.tenant_id)}`} /> },
+  { label: "Status", value: (order) => <OrderStatus status={order.status} /> },
+  { label: "Total", align: "end", value: (order) => amountLabel(order.total, order.currency) },
   { label: "Created (local time)", value: (order) => dateLabel(order.created_at) },
 ];
 
@@ -37,6 +35,7 @@ export default function AdminOrders() {
       endpoint="/admin/orders"
       columns={orderColumns}
       filters={orderFilters}
+      filterNote="Enter a store or order ID to filter by total. Use a currency code to compare totals in the same currency."
     />
   );
 }
@@ -69,12 +68,8 @@ export function AdminOrderDetail() {
     ["Store", order.store_name || "Unavailable"],
     ["Store ID", displayId(order.store_id)],
     ["Tenant ID", displayId(order.tenant_id)],
-    ["Status", order.status || "Unavailable"],
+    ["Status", <OrderStatus key="status" status={order.status} />],
     ["Channel", order.channel || "Unavailable"],
-    ["Subtotal", amountLabel(order.subtotal, order.currency)],
-    ["Shipping fee", amountLabel(order.shipping_fee, order.currency)],
-    ["Discount", amountLabel(order.discount, order.currency)],
-    ["Total", amountLabel(order.total, order.currency)],
     ["Item count", order.item_count ?? "Unavailable"],
     ["Created (local time)", dateLabel(order.created_at)],
     ["Updated (local time)", dateLabel(order.updated_at)],
@@ -82,34 +77,41 @@ export function AdminOrderDetail() {
   const itemColumns = [
     { label: "Item ID", value: (item) => displayId(item.id) },
     { label: "Product ID", value: (item) => displayId(item.product_id) },
-    { label: "Quantity", value: (item) => item.quantity ?? "Unavailable" },
-    { label: "Unit price", value: (item) => amountLabel(item.unit_price, order.currency) },
-    { label: "Line total", value: (item) => amountLabel(item.line_total, order.currency) },
+    { label: "Quantity", align: "end", value: (item) => item.quantity ?? "Unavailable" },
+    { label: "Unit price", align: "end", value: (item) => amountLabel(item.unit_price, order.currency) },
+    { label: "Line total", align: "end", value: (item) => amountLabel(item.line_total, order.currency) },
   ];
 
   return (
     <section aria-labelledby="admin-order-title">
-      <Link className="va-admin-text-link va-admin-back" to="/admin/orders">Back to orders</Link>
-      <div className="va-admin-dashboard-heading">
-        <h1 id="admin-order-title">{order?.order_number || "Order details"}</h1>
-        <p>Order ID {id}</p>
-      </div>
+      <Link className="va-admin-text-link va-admin-back" to="/admin/orders"><Icon name="arrow-left" /> Back to orders</Link>
+      <PageHeading id="admin-order-title" title={order?.order_number || "Order details"} description={`Order ID ${id}`} />
       {!current ? (
-        <div className="va-admin-panel" role="status">Loading order…</div>
+        <div className="va-admin-panel va-admin-list"><TableSkeleton label="Loading order" /></div>
       ) : error ? (
-        <div className="va-admin-panel va-admin-feedback">
-          <p role="alert">{error.status === 403 ? "Access denied" : error.message}</p>
+        <div className="va-admin-panel"><Feedback error title={error.status === 403 ? "Access denied" : error.status === 404 ? "Order not found" : "Order unavailable"} message={error.status === 403 ? undefined : error.message}>
           {error.status !== 403 && error.status !== 404 && (
             <button className="va-admin-button" type="button" onClick={() => setAttempt(attempt + 1)}>Retry</button>
           )}
-        </div>
+        </Feedback></div>
       ) : (
         <>
-          <dl className="va-admin-panel va-admin-order-details">
-            {details.map(([label, value]) => (
-              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-            ))}
-          </dl>
+          <div className="va-admin-order-grid">
+            <section className="va-admin-panel" aria-labelledby="admin-order-overview">
+              <h2 className="va-admin-detail-heading" id="admin-order-overview">Order information</h2>
+              <dl className="va-admin-order-details">
+                {details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+              </dl>
+            </section>
+            <section className="va-admin-panel" aria-labelledby="admin-order-payment">
+              <h2 className="va-admin-detail-heading" id="admin-order-payment">Payment summary</h2>
+              <dl className="va-admin-payment">
+                {[["Subtotal", "subtotal"], ["Shipping fee", "shipping_fee"], ["Discount", "discount"], ["Total", "total"]].map(([label, field]) => (
+                  <div key={field}><dt>{label}</dt><dd>{amountLabel(order[field], order.currency)}</dd></div>
+                ))}
+              </dl>
+            </section>
+          </div>
           <AdminList key={id} title="Order items" endpoint={`${endpoint}/items`} columns={itemColumns} embedded />
         </>
       )}
