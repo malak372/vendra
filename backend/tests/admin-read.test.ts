@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { once } from 'node:events';
 import { after, before, test } from 'node:test';
 import express, { Router, type ErrorRequestHandler } from 'express';
+import { adminReads } from '../src/lib/admin-reads';
+import { authDb, closeAuthDb } from '../src/lib/auth-db';
 import { HttpError } from '../src/lib/http';
 import { requireIdentity, requireRole } from '../src/lib/sessions';
 import { registerAdminReads } from '../src/routes/admin-read.routes';
@@ -169,4 +171,27 @@ test('products forward the inactive filter and preserve empty stock and decimal 
   const response = await get('/products?q=A_%25%3D&store_id=1&category=Coffee&is_active=false');
   assert.equal(response.status, 200);
   assert.deepEqual((await response.json()).data, [{ ...product, created_at: timestamp.toISOString() }]);
+});
+
+test('products query keeps the compatibility field without selecting a missing column', async (t) => {
+  const originalEnv = process.env;
+  process.env = { ...originalEnv, DATABASE_URL: 'mysql://test@127.0.0.1/shopdb', AUTH_DATABASE_URL: '' };
+  t.after(async () => {
+    process.env = originalEnv;
+    await closeAuthDb();
+  });
+
+  const query = t.mock.method(authDb(), 'query', async (sql: string, params: unknown[]) => {
+    assert.doesNotMatch(sql, /\bp\.old_price\b/i);
+    assert.match(sql, /\bNULL AS old_price\b/i);
+    assert.match(sql, /LEFT JOIN stores s ON s\.id = p\.store_id AND s\.tenant_id = p\.tenant_id/);
+    assert.deepEqual(params, [1, 'Coffee', 0, 'A=_=%==%', 'A=_=%==%', 21, 20]);
+    return [[product], []];
+  });
+
+  const rows = await adminReads.products({ limit: 20, skip: 20 }, {
+    q: 'A_%=', storeId: 1, category: 'Coffee', active: false,
+  });
+  assert.equal(query.mock.callCount(), 1);
+  assert.deepEqual(rows, [product]);
 });

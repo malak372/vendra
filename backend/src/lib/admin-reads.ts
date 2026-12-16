@@ -9,7 +9,7 @@ type Merchant = { id: string; email: string; role: 'merchant'; is_active: number
 type Assignment = { id: number; store_id: number; tenant_id: number; store_name: string | null; store_slug: string | null };
 type Product = {
   id: string; tenant_id: number; store_id: number; store_name: string | null; currency: string | null;
-  sku: string; title: string; category: string; price: string; old_price: string | null;
+  sku: string; title: string; category: string; price: string; old_price: null;
   stock_qty: number; is_active: number; created_at: Date;
 };
 
@@ -130,7 +130,7 @@ export const adminReads = {
     const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
     const [rows] = await authDb().query<(RowDataPacket & Product)[]>(`
       SELECT p.id, p.tenant_id, p.store_id, s.name AS store_name, s.currency,
-             p.sku, p.title, p.category, p.price, p.old_price, p.stock_qty, p.is_active, p.created_at
+             p.sku, p.title, p.category, p.price, NULL AS old_price, p.stock_qty, p.is_active, p.created_at
       FROM products p
       LEFT JOIN stores s ON s.id = p.store_id AND s.tenant_id = p.tenant_id
       ${where}
