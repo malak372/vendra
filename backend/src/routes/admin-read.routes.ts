@@ -1,8 +1,15 @@
-import type { Router } from 'express';
+import type { Response, Router } from 'express';
 import { checkQuery, readAdminFilters, type AdminFilters } from '../lib/admin-filters';
 import type { adminReads } from '../lib/admin-reads';
 import { searchAdmin, searchCategories } from '../lib/admin-search';
-import { bigId, HttpError, json, pageArgs, requiredString } from '../lib/http';
+import { bigId, HttpError, json as sendJson, pageArgs, requiredString } from '../lib/http';
+
+// Expose duration only, from the admin guard through data retrieval, before serialization.
+function json(res: Response, data: unknown) {
+  const start = res.locals.adminStarted;
+  if (typeof start === 'number') res.set('Server-Timing', `admin;dur=${(performance.now() - start).toFixed(1)}`);
+  sendJson(res, data);
+}
 
 function pageResult<T>(rows: T[], { page, limit }: { page: number; limit: number }) {
   return { data: rows.slice(0, limit), page, limit, has_more: rows.length > limit };
@@ -20,8 +27,25 @@ export function registerAdminReads(router: Router, reads: typeof adminReads) {
     });
   }
 
+  router.get('/admin/overview', async (req, res) => {
+    checkQuery(req, []);
+    res.set('Cache-Control', 'no-store');
+    json(res, await reads.overview());
+  });
+
+  router.get('/admin/overview/orders', async (req, res) => {
+    checkQuery(req, []);
+    res.set('Cache-Control', 'no-store');
+    json(res, await reads.orderCount());
+  });
+
   list('merchants', reads.merchants);
-  list('stores', reads.stores);
+  router.get('/admin/stores', async (req, res) => {
+    const { page, filters } = readAdminFilters(req, 'stores');
+    res.set('Cache-Control', 'no-store');
+    const result = pageResult(await reads.stores(page, filters), page);
+    json(res, { ...result, data: await reads.withMerchants(result.data) });
+  });
   list('users', reads.users);
   list('orders', reads.orders);
   list('products', reads.products);

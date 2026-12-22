@@ -426,6 +426,22 @@
   gap: 14px;
   margin: 0;
 }
+.vendra-admin .va-admin-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.vendra-admin .va-admin-assigned { display: grid; gap: 3px; min-width: 10rem; max-width: 18rem; overflow-wrap: anywhere; white-space: normal; }
+.vendra-admin .va-admin-values-placeholder { display: block; height: 150px; margin-top: 16px; }
+.vendra-admin .va-admin-values { margin-top: 16px; }
+.vendra-admin .va-admin-values h2 { margin: 0; }
+.vendra-admin .va-admin-values p { margin: 5px 0 0; color: var(--va-muted); font-size: 0.8rem; }
+.vendra-admin .va-admin-values dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 9px;
+  margin: 14px 0 0;
+}
+.vendra-admin .va-admin-values dl > div { background: #f4f9f6; border-radius: 10px; padding: 10px 12px; }
+.vendra-admin .va-admin-values dt { font-size: 0.8rem; }
+.vendra-admin .va-admin-values dt span { color: var(--va-muted); font-weight: 500; }
+.vendra-admin .va-admin-values dd { margin: 3px 0 0; font-size: 1.05rem; font-weight: 710; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .vendra-admin .va-admin-metric {
   container-type: inline-size;
   display: grid;
@@ -837,10 +853,16 @@
   .vendra-admin .va-admin-featured-heading > div:first-child { max-width: 42ch; }
   .vendra-admin .va-admin-shortcut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (min-width: 901px) and (max-width: 1150px) {
+  .vendra-admin .va-admin-metrics { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .vendra-admin .va-admin-metric { grid-column: span 2; }
+  .vendra-admin .va-admin-metric:nth-child(n+4) { grid-column: span 3; }
+}
 @media (max-width: 900px) {
   .vendra-admin .va-admin-header-title > :is(span, .bi-chevron-right) { display: none; }
   .vendra-admin .va-admin-identity strong { max-width: 19ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .vendra-admin .va-admin-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vendra-admin .va-admin-metric:last-child { grid-column: 1 / -1; }
   .vendra-admin .va-admin-settings-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 730px) {

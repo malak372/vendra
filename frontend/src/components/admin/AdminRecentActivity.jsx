@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { request } from "../../api/client";
+import { adminRead } from "./adminRead";
 import { dateLabel, displayId, readAdminPage } from "./adminListData";
 import { Feedback, Icon, RecordCell, TableSkeleton } from "./AdminUI";
 import { eventTypes } from "./adminFilterFields";
@@ -19,7 +20,8 @@ export default function AdminRecentActivity() {
 
   useEffect(() => {
     const controller = new AbortController();
-    request("/admin/events", { query: { page: 1, limit: previewLimit }, signal: controller.signal })
+    adminRead(controller.signal, () =>
+      request("/admin/events", { query: { page: 1, limit: previewLimit }, signal: controller.signal }))
       .then((response) => {
         if (!controller.signal.aborted) setResult({ attempt, events: readAdminPage(response, 1, previewLimit) });
       })

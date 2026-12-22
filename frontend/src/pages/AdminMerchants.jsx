@@ -11,7 +11,7 @@ import { merchantFilters } from "../components/admin/adminFilterFields";
 const merchantColumns = [
   { label: "Merchant", value: (merchant) => <RecordCell title={merchant.email || "Unavailable"}
     detail={`Merchant ID ${displayId(merchant.id)}`} leading={<Avatar email={merchant.email} />} /> },
-  { label: "Status", value: (merchant) => <ActiveBadge value={merchant.is_active} /> },
+  { label: "Account access", value: (merchant) => <ActiveBadge value={merchant.is_active} /> },
   { label: "Created (local time)", value: (merchant) => dateLabel(merchant.created_at) },
   {
     label: "Store assignments",
@@ -34,7 +34,7 @@ export default function AdminMerchants() {
     <AdminAccounts
       merchantOnly
       title="Merchants"
-      description="Merchant accounts and their store assignments."
+      description="Manage sign-in access and store assignments. Merchant approval and rejection are unavailable."
       endpoint="/admin/merchants"
       columns={merchantColumns}
       filters={merchantFilters}

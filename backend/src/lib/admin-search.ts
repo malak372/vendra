@@ -11,6 +11,18 @@ export async function searchAdmin(reads: typeof adminReads, query: string, categ
   const page = { limit: resultLimit, skip: 0 };
   const numeric = /^\d+$/.test(query);
   const id = numeric ? bigId(query.replace(/^0+(?=\d)/, ''), 'search ID').toString() : undefined;
+  if (id && !category) {
+    const row = await reads.numericSearch(id);
+    const hits: Record<Category, Hit[]> = {
+      products: row.title === null ? [] : [{ id, label: row.title, detail: `SKU ${row.sku}` }],
+      orders: row.order_number === null ? [] : [{ id, label: row.order_number, detail: `${row.status} · ${row.total} ${row.currency}` }],
+      stores: row.name === null ? [] : [{ id, label: row.name, detail: row.slug ?? undefined }],
+      merchants: row.email !== null && row.role === 'merchant' ? [{ id, label: row.email }] : [],
+      users: row.email === null ? [] : [{ id, label: row.email, detail: row.role ?? undefined }],
+      activity: row.event_type === null ? [] : [{ id, label: row.event_type.replaceAll('_', ' '), detail: `Store ${row.store_id}` }],
+    };
+    return searchCategories.map((key) => ({ category: key, results: hits[key], unavailable: false }));
+  }
   const eventQuery = query.toLowerCase().replace(/[ -]+/g, '_');
   const eventType = Object.values(events_event_type).find((value) => value === eventQuery);
   const looksLikeOrderNumber = /^VN[A-Z0-9]{7,14}[A-F0-9]{8}$/i.test(query);

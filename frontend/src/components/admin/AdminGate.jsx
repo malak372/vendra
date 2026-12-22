@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { Link, Navigate, Outlet, useLocation } from "react-router-dom";
 import { getToken } from "../../api/client";
 import { me } from "../../api/vendra";
+import { adminRead } from "./adminRead";
 import "../../css/admin.css";
 
 function subscribeToSession(onChange) {
@@ -26,7 +27,7 @@ export default function AdminGate() {
     if (!token) return;
 
     const controller = new AbortController();
-    me(controller.signal)
+    adminRead(controller.signal, () => me(controller.signal))
       .then(({ user }) => {
         if (!controller.signal.aborted) {
           setResult({ token, attempt, user });
