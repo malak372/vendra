@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { request } from "../../api/client";
+import { adminRead } from "./adminRead";
 import AdminFilters from "./AdminFilters";
 import { PAGE_SIZE, hasNextPage, readAdminPage } from "./adminListData";
 import { Feedback, Icon, PageHeading, TableSkeleton } from "./AdminUI";
@@ -19,7 +20,8 @@ export default function AdminList({ title, description, endpoint, columns, filte
 
   useEffect(() => {
     const controller = new AbortController();
-    request(endpoint, { query: { ...query, page, limit: PAGE_SIZE }, signal: controller.signal })
+    adminRead(controller.signal, () =>
+      request(endpoint, { query: { ...query, page, limit: PAGE_SIZE }, signal: controller.signal }))
       .then((response) => {
         if (controller.signal.aborted) return;
         const rows = readAdminPage(response, page);

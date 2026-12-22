@@ -1,10 +1,11 @@
 import AdminOverview from "../components/admin/AdminOverview";
+import { reportCsv } from "../components/admin/adminReport";
 import { Icon, PageHeading } from "../components/admin/AdminUI";
 
 const countFormat = new Intl.NumberFormat();
 const axisFormat = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
 
-function ReportBreakdown({ metrics }) {
+function ReportBreakdown({ metrics, values, ordersAsOf }) {
   const largestCount = Math.max(...metrics.map(({ count }) => count));
   const smallestNonzeroCount = Math.min(...metrics.filter(({ count }) => count > 0).map(({ count }) => count));
   const logarithmic = largestCount / smallestNonzeroCount >= 100;
@@ -15,14 +16,14 @@ function ReportBreakdown({ metrics }) {
     ? [0, ...Array.from({ length: Math.floor(maximum / tickStep) }, (_, index) => 10 ** ((index + 1) * tickStep))
       .filter((count) => Number.isSafeInteger(count) && position(count) <= 100)]
     : [...new Set([0, Math.round(largestCount / 2), largestCount])];
-  const csv = ["Metric,Count", ...metrics.map(({ label, count }) => `${label},${count}`)].join("\r\n") + "\r\n";
+  const csv = reportCsv(metrics, values, ordersAsOf);
 
   return (
     <section className="va-admin-panel va-admin-breakdown" aria-labelledby="admin-counts-title">
       <div className="va-admin-breakdown-header">
         <div>
           <h2 className="va-admin-detail-heading" id="admin-counts-title">Counts by record type</h2>
-          <p className="va-admin-muted">Current counts across all tenants</p>
+          <p className="va-admin-muted">The CSV includes available counts and eligible order values by currency.</p>
         </div>
         <a
           className="va-admin-button va-admin-button-outline"
@@ -63,7 +64,9 @@ export default function AdminReports() {
   return (
     <section aria-labelledby="admin-reports-title">
       <PageHeading id="admin-reports-title" title="Reports" description="Compare current marketplace counts and export the available metrics." />
-      <AdminOverview>{(metrics) => <ReportBreakdown metrics={metrics} />}</AdminOverview>
+      <AdminOverview>{(metrics, values, ordersAsOf) =>
+        <ReportBreakdown metrics={metrics} values={values} ordersAsOf={ordersAsOf} />}
+      </AdminOverview>
     </section>
   );
 }

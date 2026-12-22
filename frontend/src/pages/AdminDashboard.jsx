@@ -19,7 +19,7 @@ export default function AdminDashboard() {
         <div className="va-admin-hero-art" aria-hidden="true"><span /><span /><span><Icon name="grid-1x2-fill" /></span></div>
       </PageHeading>
       <h2 className="va-admin-detail-heading">Marketplace totals</h2>
-      <AdminOverview animated />
+      <AdminOverview />
       <section className="va-admin-shortcuts" aria-labelledby="admin-shortcuts-title">
         <h2 id="admin-shortcuts-title" className="va-admin-detail-heading">Quick access</h2>
         <div className="va-admin-shortcut-grid">
