@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Link, Navigate, Outlet, useLocation } from "react-router-dom";
 import { getToken } from "../../api/client";
-import { me } from "../../api/vendra";
+import { logout, me } from "../../api/vendra";
 import { getSelectedStore, listMyStores, setSelectedStore } from "../../api/merchant";
 import "../../css/admin.css";
 import "../../css/merchant.css";
@@ -79,6 +79,9 @@ export default function MerchantGate() {
           <>
             <h1 id="merchant-access-title">No store assigned yet</h1>
             <p>{verified.storesError?.message || "Ask the Vendra administrator to assign a store to your account."}</p>
+            <button className="va-admin-button" type="button" onClick={async () => { await logout(); window.location.assign(loginUrl); }}>
+              Switch account
+            </button>
           </>
         ) : verified.user ? (
           <>
