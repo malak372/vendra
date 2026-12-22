@@ -1,0 +1,26 @@
+name: vendra-sharding-demo
+
+services:
+  shard0:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    command:
+      - --server-id=901
+      - --innodb-buffer-pool-size=128M
+    volumes:
+      - shard0-data:/var/lib/mysql
+
+  shard1:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    command:
+      - --server-id=902
+      - --innodb-buffer-pool-size=128M
+    volumes:
+      - shard1-data:/var/lib/mysql
+
+volumes:
+  shard0-data:
+  shard1-data:

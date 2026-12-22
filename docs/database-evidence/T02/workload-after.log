@@ -1,0 +1,87 @@
+target full: 127.0.0.1:3306/shopdb_full - sampling parameters from the live data ...
+200 stores, 6,000,000 orders, 44,000,040 events. Running 20 query shapes on 2 threads for 300s ...
+      5s       255 statements
+     10s       296 statements
+     15s       296 statements
+     20s       296 statements
+     25s       306 statements
+     30s       376 statements
+     35s       386 statements
+     40s       386 statements
+     45s       387 statements
+     50s       446 statements
+     55s       474 statements
+     60s       474 statements
+     65s       474 statements
+     70s       485 statements
+     75s       547 statements
+     80s       547 statements
+     85s       547 statements
+     90s       583 statements
+     95s       668 statements
+    100s       690 statements
+    105s       690 statements
+    110s       690 statements
+    115s       694 statements
+    120s       707 statements
+    125s       707 statements
+    130s       707 statements
+    135s       747 statements
+    140s       752 statements
+    145s       752 statements
+    150s       752 statements
+    155s       756 statements
+    160s       779 statements
+    165s       779 statements
+    170s       779 statements
+    175s       784 statements
+    180s       925 statements
+    185s       945 statements
+    190s       945 statements
+    195s       945 statements
+    200s     1,003 statements
+    205s     1,090 statements
+    210s     1,090 statements
+    215s     1,090 statements
+    220s     1,090 statements
+    225s     1,117 statements
+    230s     1,138 statements
+    235s     1,138 statements
+    240s     1,138 statements
+    245s     1,153 statements
+    250s     1,214 statements
+    255s     1,214 statements
+    260s     1,214 statements
+    265s     1,252 statements
+    270s     1,299 statements
+    275s     1,299 statements
+    280s     1,299 statements
+    285s     1,299 statements
+    290s     1,342 statements
+    295s     1,342 statements
+    300s     1,342 statements
+    305s     1,342 statements
+    310s     1,344 statements
+
+query                          execs   t/o  err    avg ms    p95 ms    max ms   total s
+product_view_funnel               15    15    0   20003.6   20018.8     20019     300.1
+abandoned_checkouts                7     7    0   20002.2   20008.2     20008     140.0
+events_by_type_store               6     6    0   20001.5   20002.2     20002     120.0
+top_products_store                29     0    0     659.0    1434.7      1605      19.1
+store_dashboard_kpis              60     0    0     273.0     771.1       957      16.4
+daily_revenue_platform            14     0    0     545.3    1102.2      1102       7.6
+recent_orders_store              103     0    0      63.0     199.0       249       6.5
+store_orders_by_status            55     0    0      37.6      91.1       140       2.1
+order_search_by_city              22     0    0      54.9      98.7       111       1.2
+customer_search_lastname          38     0    0      27.8      94.6        96       1.1
+order_items_for_order            160     0    0       5.8      32.3        47       0.9
+customer_by_email                126     0    0       4.4      29.6        31       0.6
+payments_for_order               103     0    0       5.1      29.8        46       0.5
+customer_order_history            82     0    0       5.2      28.5        47       0.4
+events_for_session                37     0    0      10.8      48.3        51       0.4
+order_by_id                      209     0    0       1.8       2.0        31       0.4
+order_by_number                   85     0    0       3.8      26.5        46       0.3
+product_by_sku                   131     0    0       2.2       2.8        33       0.3
+store_by_slug                     62     0    0       0.8       1.5         2       0.1
+
+1344 statements in 310s = 4 statements/s (client-side view; now compare with sys.statement_analysis)

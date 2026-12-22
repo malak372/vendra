@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { prisma } from '../lib/prisma';
 import { authDb } from '../lib/auth-db';
+import { searchProductIds } from '../lib/search';
 import type { RowDataPacket } from 'mysql2';
 import { bigId, HttpError, integer, json, optionalString, pageArgs } from '../lib/http';
 export const catalogRouter = Router();
@@ -32,7 +33,32 @@ catalogRouter.get('/catalog/products',async(req,res)=>{
  if(maxPrice!==undefined && (!/^(?:\d{1,8})(?:\.\d{1,2})?$/.test(maxPrice)))throw new HttpError(400,'Invalid max_price');
  if(minRating!==undefined && (!/^(?:[0-4](?:\.\d)?|5(?:\.0)?)$/.test(minRating)))throw new HttpError(400,'Invalid min_rating');
  const conditions=['p.is_active=1'];const params:(string|number)[]=[];
- if(q){conditions.push('(p.title LIKE ? OR p.category LIKE ? OR s.name LIKE ? OR p.sku LIKE ?)');for(let i=0;i<4;i++)params.push(`%${q}%`);}
+ let searchEngine = 'mysql';
+
+ if(q) {
+  let ids: string[] | null = null;
+
+  if(process.env.ELASTICSEARCH_URL) {
+   try {
+    ids = await searchProductIds(q);
+   } catch {
+    console.warn('Elasticsearch unavailable; using MySQL fallback');
+   }
+  }
+
+  if(ids && ids.length > 0) {
+   conditions.push(
+    `(p.id IN (${ids.map(() => '?').join(',')}) OR s.name LIKE ?)`
+   );
+   params.push(...ids, `%${q}%`);
+   searchEngine = 'elasticsearch';
+  } else {
+   conditions.push('(p.title LIKE ? OR p.category LIKE ? OR s.name LIKE ? OR p.sku LIKE ?)');
+   for(let i=0;i<4;i++) params.push(`%${q}%`);
+  }
+ }
+
+ res.setHeader('X-Search-Engine', searchEngine);
  if(category){conditions.push('p.category=?');params.push(category);}
  if(slug){conditions.push('s.slug=?');params.push(slug);}
  if(maxPrice!==undefined){conditions.push('p.price<=?');params.push(maxPrice);}

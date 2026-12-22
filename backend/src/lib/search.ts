@@ -26,3 +26,31 @@ async function prismaProductsBatch(cursor:bigint|undefined,storeId:number|undefi
  const {prisma}=await import('./prisma');
  return prisma.products.findMany({where:{...(storeId?{store_id:storeId}:{}),...(cursor?{id:{gt:cursor}}:{})},take:500,orderBy:{id:'asc'},select:{id:true,store_id:true,tenant_id:true,title:true,sku:true,category:true,price:true,is_active:true,stock_qty:true}});
 }
+
+export async function searchProductIds(q: string): Promise<string[] | null> {
+  const name = process.env.ELASTICSEARCH_INDEX || 'vendra-products';
+  const limit = 2000;
+
+  const result = await elastic().search({
+    index: name,
+    size: limit,
+    track_total_hits: true,
+    _source: false,
+    query: {
+      multi_match: {
+        query: q,
+        fields: ['title^3', 'sku^2', 'category']
+      }
+    }
+  });
+
+  const total = result.hits.total;
+  const count = typeof total === 'number' ? total : total?.value ?? 0;
+
+  // Use SQL fallback for broad searches or no matches.
+  if (count === 0 || count > limit) return null;
+
+  return result.hits.hits
+    .map(hit => hit._id)
+    .filter((id): id is string => typeof id === 'string' && /^\d+$/.test(id));
+}

@@ -1,0 +1,13 @@
++------------+---------------------------------+---------+
+| table_name | index_name                      | size_MB |
++------------+---------------------------------+---------+
+| customers  | idx_customers_store_lastname    |   41.59 |
+| customers  | uq_customers_store_email        |  115.00 |
+| events     | idx_events_session_occurred     | 2603.00 |
+| orders     | fk_orders_customer              |  211.00 |
+| orders     | idx_orders_created_status_total |  168.80 |
+| orders     | idx_orders_number               |  182.83 |
+| orders     | idx_orders_store_city_created   |  242.98 |
+| orders     | idx_orders_store_created        |  148.73 |
+| orders     | idx_orders_store_status_created |  155.75 |
++------------+---------------------------------+---------+
