@@ -268,9 +268,10 @@ def main():
         print("Server:", server["hostname"])
 
         # Ensure we are using the correct database.
-        if server["db"] != "shopdb":
+        # shopdb_full was approved by the team for image seeding (Dec 2026).
+        if server["db"] not in ("shopdb", "shopdb_full"):
             raise RuntimeError(
-                "Expected shopdb. Operation cancelled."
+                "Expected shopdb or shopdb_full. Operation cancelled."
             )
 
         # Check image_url column.
