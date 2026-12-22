@@ -1,0 +1,41 @@
+{
+  "scale": 1.0,
+  "seed": 42,
+  "generated_at": "2026-12-19T18:02:41",
+  "rows": {
+    "tenants": 180,
+    "stores": 200,
+    "products": 60001,
+    "customers": 1500001,
+    "orders": 6000000,
+    "order_items": 14398957,
+    "payments": 5975864,
+    "events": 44000040
+  },
+  "biggest_stores": [
+    {
+      "store_id": 1,
+      "order_share": 0.12
+    },
+    {
+      "store_id": 2,
+      "order_share": 0.0514
+    },
+    {
+      "store_id": 3,
+      "order_share": 0.0504
+    },
+    {
+      "store_id": 4,
+      "order_share": 0.0413
+    },
+    {
+      "store_id": 5,
+      "order_share": 0.0293
+    }
+  ],
+  "time_range": [
+    "2024-09-01T00:00:00",
+    "2026-09-13T00:00:00"
+  ]
+}

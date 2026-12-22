@@ -1,0 +1,34 @@
+
+========== BEFORE - Opposite lock order ==========
+Worker 2: locked product 4
+Worker 1: locked product 2
+Worker 2: locked product 2
+Worker 1: ERROR (1213, 'Deadlock found when trying to get lock; try restarting transaction')
+Worker 2: COMMIT, attempt=1
+RESULTS: ['ERROR 1213', 'COMMIT']
+Final stock: ((2, 9), (4, 9))
+
+========== AFTER - Consistent lock order ==========
+Worker 2: locked product 2
+Worker 2: locked product 4
+Worker 2: COMMIT, attempt=1
+Worker 1: locked product 2
+Worker 1: locked product 4
+Worker 1: COMMIT, attempt=1
+RESULTS: ['COMMIT', 'COMMIT']
+Final stock: ((2, 8), (4, 8))
+
+========== RECOVERY - Deadlock with retry ==========
+Worker 2: locked product 4
+Worker 1: locked product 2
+Worker 1: locked product 4
+Worker 2: ERROR (1213, 'Deadlock found when trying to get lock; try restarting transaction')
+Worker 2: RETRY with sorted lock order
+Worker 1: COMMIT, attempt=1
+Worker 2: locked product 2
+Worker 2: locked product 4
+Worker 2: COMMIT, attempt=2
+RESULTS: ['COMMIT', 'COMMIT']
+Final stock: ((2, 8), (4, 8))
+
+T05 ALL TESTS PASSED

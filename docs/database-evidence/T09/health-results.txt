@@ -1,0 +1,12 @@
+Disk Usage: 81.9%
+Free Disk: 5.06 GiB
+Available RAM: 2616 MiB
+CPU Load: (1.5, 1.24609375, 0.8955078125)
+MySQL Status: UP
+Aborted_connects: 24
+Slow_queries: 111
+Threads_connected: 1
+Threads_running: 2
+Uptime: 743170
+Backup Age: 0.01 hours
+STATUS: HEALTHY

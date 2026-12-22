@@ -1,0 +1,100 @@
+
+========== QUERY 1 ==========
+Executions: 19
+Total time: 135.166 s
+Average time: 7113.981 ms
+Rows examined: 2639525
+Rows sent: 380
+Errors: 0
+Digest: SELECT /*+ MAX_EXECUTION_TIME (?) */ `id` , `order_number` , STATUS , `total` , `created_at` FROM `orders` WHERE `store_id` = ? ORDER BY `created_at` DESC LIMIT ?
+Sample SQL: SELECT /*+ MAX_EXECUTION_TIME(20000) */ id, order_number, status, total, created_at FROM orders WHERE store_id = 8 ORDER BY created_at DESC LIMIT 20
+
+========== QUERY 2 ==========
+Executions: 13
+Total time: 115.133 s
+Average time: 8856.372 ms
+Rows examined: 1662067
+Rows sent: 13
+Errors: 0
+Digest: SELECT /*+ MAX_EXECUTION_TIME (?) */ COUNT ( * ) , SUM ( `total` ) , AVG ( `total` ) FROM `orders` WHERE `store_id` = ? AND `created_at` >= DATE_SUB ( ? , INTERVAL ? SQL_TSI_DAY )
+Sample SQL: SELECT /*+ MAX_EXECUTION_TIME(20000) */ COUNT(*), SUM(total), AVG(total) FROM orders WHERE store_id = 16 AND created_at >= DATE_SUB('2026-09-13 00:00:00', INTERVAL 30 DAY)
+
+========== QUERY 3 ==========
+Executions: 14
+Total time: 110.719 s
+Average time: 7908.520 ms
+Rows examined: 84000000
+Rows sent: 14
+Errors: 0
+Digest: SELECT /*+ MAX_EXECUTION_TIME (?) */ `id` , `store_id` , STATUS , `total` , `created_at` FROM `orders` WHERE `order_number` = ?
+Sample SQL: SELECT /*+ MAX_EXECUTION_TIME(20000) */ id, store_id, status, total, created_at FROM orders WHERE order_number = 'S035-00003207'
+
+========== QUERY 4 ==========
+Executions: 4
+Total time: 80.019 s
+Average time: 20004.796 ms
+Rows examined: 76038648
+Rows sent: 0
+Errors: 4
+Digest: SELECT /*+ MAX_EXECUTION_TIME (?) */ `id` , `event_type` , `product_id` , `occurred_at` FROM EVENTS WHERE `session_id` = ? ORDER BY `occurred_at`
+Sample SQL: NULL
+
+========== QUERY 5 ==========
+Executions: 9
+Total time: 54.772 s
+Average time: 6085.810 ms
+Rows examined: 2341156
+Rows sent: 402
+Errors: 0
+Digest: SELECT /*+ MAX_EXECUTION_TIME (?) */ `id` , `order_number` , `total` , `created_at` FROM `orders` WHERE `store_id` = ? AND STATUS = ? AND `created_at` >= DATE_SUB ( ? , INTERVAL ? SQL_TSI_DAY ) ORDER BY `created_at` DESC LIMIT ?
+Sample SQL: SELECT /*+ MAX_EXECUTION_TIME(20000) */ id, order_number, total, created_at FROM orders WHERE store_id = 1 AND status = 'shipped' AND created_at >= DATE_SUB('2026-09-13 00:00:00', INTERVAL 27 DAY) ORDER BY created_at DESC LIMIT 50
+
+========== QUERY 6 ==========
+Executions: 5
+Total time: 46.981 s
+Average time: 9396.233 ms
+Rows examined: 1137669
+Rows sent: 250
+Errors: 0
+Digest: SELECT /*+ MAX_EXECUTION_TIME (?) */ `id` , `order_number` , `total` , `created_at` FROM `orders` WHERE `store_id` = ? AND `shipping_city` = ? ORDER BY `created_at` DESC LIMIT ?
+Sample SQL: SELECT /*+ MAX_EXECUTION_TIME(20000) */ id, order_number, total, created_at FROM orders WHERE store_id = 2 AND shipping_city = 'Henrystad' ORDER BY created_at DESC LIMIT 50
+
+========== QUERY 7 ==========
+Executions: 6
+Total time: 46.281 s
+Average time: 7713.565 ms
+Rows examined: 1231546
+Rows sent: 60
+Errors: 0
+Digest: SELECT /*+ MAX_EXECUTION_TIME (?) */ `p` . `id` , `p` . `title` , SUM ( `oi` . `quantity` ) AS `qty` FROM `orders` `o` JOIN `order_items` `oi` ON `oi` . `order_id` = `o` . `id` JOIN `products` `p` ON `p` . `id` = `oi` . `product_id` WHERE `o` . `store_id` = ? AND `o` . `created_at` >= DATE_SUB ( ? , INTERVAL ? SQL_TSI_DAY ) GROUP BY `p` . `id` , `p` . `title` ORDER BY `qty` DESC LIMIT ?
+Sample SQL: SELECT /*+ MAX_EXECUTION_TIME(20000) */ p.id, p.title, SUM(oi.quantity) AS qty FROM orders o JOIN order_items oi ON oi.order_id = o.id JOIN products p ON p.id = oi.product_id WHERE o.store_id = 27 AND o.created_at >= DATE_SUB('2026-09-13 00:00:00', INTERVAL 29 DAY) GROUP BY p.id, p.title ORDER BY qty DESC LIMIT 10
+
+========== QUERY 8 ==========
+Executions: 2
+Total time: 12.562 s
+Average time: 6280.998 ms
+Rows examined: 12000017
+Rows sent: 17
+Errors: 0
+Digest: SELECT /*+ MAX_EXECUTION_TIME (?) */ DATE ( `created_at` ) AS `d` , COUNT ( * ) AS `orders_` , SUM ( `total` ) AS `revenue` FROM `orders` WHERE `created_at` >= DATE_SUB ( ? , INTERVAL ? SQL_TSI_DAY ) AND STATUS IN (...) GROUP BY `d` ORDER BY `d`
+Sample SQL: SELECT /*+ MAX_EXECUTION_TIME(20000) */ DATE(created_at) AS d, COUNT(*) AS orders_, SUM(total) AS revenue FROM orders WHERE created_at >= DATE_SUB('2026-09-13 00:00:00', INTERVAL 10 DAY) AND status IN ('paid','fulfilled','shipped','delivered') GROUP BY d ORDER BY d
+
+========== QUERY 9 ==========
+Executions: 7
+Total time: 6.049 s
+Average time: 864.152 ms
+Rows examined: 30411
+Rows sent: 134
+Errors: 0
+Digest: SELECT /*+ MAX_EXECUTION_TIME (?) */ `id` , `email` , `first_name` , `last_name` FROM `customers` WHERE `store_id` = ? AND `last_name` LIKE ? LIMIT ?
+Sample SQL: SELECT /*+ MAX_EXECUTION_TIME(20000) */ id, email, first_name, last_name FROM customers WHERE store_id = 63 AND last_name LIKE 'Dav%' LIMIT 20
+
+========== QUERY 10 ==========
+Executions: 1
+Total time: 2.483 s
+Average time: 2482.932 ms
+Rows examined: 6000000
+Rows sent: 200
+Errors: 0
+Digest: SELECT `store_id` , COUNT ( * ) FROM `orders` GROUP BY `store_id`
+Sample SQL: SELECT store_id, COUNT(*) FROM orders GROUP BY store_id

@@ -1,0 +1,3 @@
+Backup started: 2026-12-21T20:58:28+00:00
+BACKUP SUCCESSFUL: 2026-12-21T21:02:10+00:00
+-rw------- 1 azureuser azureuser 2.2G Dec 21 21:01 /home/azureuser/vendra-backups/scheduled/latest.sql.gz

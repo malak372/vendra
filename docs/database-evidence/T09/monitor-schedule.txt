@@ -1,0 +1,2 @@
+0 2 * * * /home/azureuser/vendra-backups/daily-backup.sh >> /home/azureuser/vendra-backups/daily.log 2>&1
+* * * * * /usr/bin/python3 /home/azureuser/vendra-monitor/monitor.py >> /home/azureuser/vendra-monitor/monitor.log 2>&1
