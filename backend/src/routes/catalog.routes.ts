@@ -77,6 +77,12 @@ catalogRouter.get('/catalog/categories',async(_req,res)=>{
  json(res,{data:data.map(x=>({category:x.category,product_count:x._count._all}))});
 });
 
+// GET /api/catalog/price-range -> lowest / highest active price (used by the price slider on /products)
+catalogRouter.get('/catalog/price-range',async(_req,res)=>{
+ const [rows]=await authDb().query<RowDataPacket[]>('SELECT MIN(price) AS min_price, MAX(price) AS max_price FROM products WHERE is_active=1');
+ json(res,{min_price:rows[0]?.min_price==null?null:String(rows[0].min_price),max_price:rows[0]?.max_price==null?null:String(rows[0].max_price)});
+});
+
 catalogRouter.get('/catalog/trending',async(req,res)=>{
  const limit=integer(req.query.limit??'8','limit',1,30);
  const [rows]=await authDb().query<RowDataPacket[]>(`

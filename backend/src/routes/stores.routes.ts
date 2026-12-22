@@ -13,12 +13,17 @@ storesRouter.get("/stores", async (req, res, next) => {
     }
     const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
     if (q.length > 120) { res.status(400).json({error:"Invalid q"}); return; }
-    const stores = await prisma.stores.findMany({
-      where: q ? {OR:[{name:{contains:q}},{slug:{contains:q}}]} : undefined,
-      select: { id: true, name: true, slug: true, currency: true, logo_url:true },
-      orderBy: { id: "asc" }, skip: (page - 1) * limit, take: limit,
-    });
-    res.json({ data: stores, page, limit });
+    const where = q ? {OR:[{name:{contains:q}},{slug:{contains:q}}]} : undefined;
+    const [stores, total] = await Promise.all([
+      prisma.stores.findMany({
+        where,
+        select: { id: true, name: true, slug: true, currency: true, logo_url:true, _count: { select: { products: { where: { is_active: true } } } } },
+        orderBy: { id: "asc" }, skip: (page - 1) * limit, take: limit,
+      }),
+      prisma.stores.count({ where }),
+    ]);
+    // product_count + total power the storefront "Stores" page
+    res.json({ data: stores.map(({ _count, ...s }) => ({ ...s, product_count: _count.products })), total, page, limit });
   } catch (err) { next(err); }
 });
 

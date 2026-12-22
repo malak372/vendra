@@ -151,6 +151,9 @@ function Navbar() {
     getCart().catch(() => {});
   }, [user]);
 
+  // Store owners get a shortcut to their dashboard instead of "My Orders"
+  const isMerchant = user?.role === "merchant";
+
   const handleLogout = async () => {
     setMenuOpen(false);
     await logout();
@@ -599,7 +602,7 @@ function Navbar() {
 
               <Link
 
-                to="/orders"
+                to={isMerchant ? "/merchant" : "/orders"}
 
                 className="vx-icon-btn"
 
@@ -609,12 +612,12 @@ function Navbar() {
 
               >
 
-                <i className="bi bi-box-seam"></i>
+                <i className={`bi ${isMerchant ? "bi-shop" : "bi-box-seam"}`}></i>
 
 
                 <span className="d-lg-none">
 
-                  My Orders
+                  {isMerchant ? "My Store" : "My Orders"}
 
                 </span>
 
@@ -655,7 +658,7 @@ function Navbar() {
 
               <Link
 
-                to="/orders"
+                to={isMerchant ? "/merchant" : "/orders"}
 
                 className="vx-signin"
 
@@ -665,9 +668,9 @@ function Navbar() {
 
               >
 
-                <i className="bi bi-box-seam"></i>
+                <i className={`bi ${isMerchant ? "bi-shop" : "bi-box-seam"}`}></i>
 
-                My Orders
+                {isMerchant ? "My Store" : "My Orders"}
 
               </Link>
 

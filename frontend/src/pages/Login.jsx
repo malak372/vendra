@@ -97,7 +97,7 @@ export default function Login() {
       if (!adminSignIn && role === "seller" && user.role !== "merchant") {
         setError("Signed in, but this account is a shopper account (not a store owner).");
       }
-      setTimeout(() => navigate(redirect || (user.role === "admin" ? "/admin" : "/")), 550);
+      setTimeout(() => navigate(redirect || (user.role === "admin" ? "/admin" : user.role === "merchant" ? "/merchant" : "/")), 550);
     } catch (err) {
       setError(err.status === 401 ? "Incorrect email or password." : err.message);
       setIsSubmitting(false);
