@@ -76,15 +76,18 @@ export function createOrderCount(fetchCount: () => Promise<unknown>, now: () => 
     return snapshot ? now() - Date.parse(snapshot.orders_as_of) : Infinity;
   }
 
-  async function refresh() {
+  async function refresh(startup: boolean) {
     const started = now();
     try {
       const orders = count(await fetchCount());
       if (orders === null) throw new Error('Invalid count');
       snapshot = { orders, orders_as_of: new Date(started).toISOString() };
       retryAfter = 0;
-    } catch {
-      retryAfter = now() + failureDelay;
+    } catch (error) {
+      // The local tunnel may open after the API starts. A refused connection
+      // never ran COUNT, so allow the first authenticated read to try again.
+      const refused = startup && (error as NodeJS.ErrnoException | null)?.code === 'ECONNREFUSED';
+      retryAfter = refused ? 0 : now() + failureDelay;
       log('warn', 'admin_order_count_failed', { durationMs: now() - started });
       return;
     }
@@ -106,12 +109,12 @@ export function createOrderCount(fetchCount: () => Promise<unknown>, now: () => 
     };
   }
 
-  async function read() {
+  async function read(source: 'request' | 'startup' = 'request') {
     await (initialized ??= restore());
     if (age() < 0 || age() >= maxAge) snapshot = undefined;
     if (!pending && age() >= refreshAge && now() >= retryAfter) {
-      // Only a demand read starts work. No periodic scan and no request waits for it.
-      pending = refresh().finally(() => { pending = undefined; });
+      // Startup and dashboard requests share one scan. No periodic timer.
+      pending = refresh(source === 'startup').finally(() => { pending = undefined; });
     }
     return current();
   }

@@ -13,6 +13,19 @@ const query: Query = async (sql, params) => {
   return rows;
 };
 
+// The two overview queries and recent activity can run together. Restoring
+// a fresh snapshot otherwise leaves the pool empty after a process restart.
+export async function warmDashboardPool(
+  counting: boolean,
+  acquire: () => Promise<{ release(): void }> = () => authDb().getConnection(),
+) {
+  const slots = counting ? 2 : 3;
+  await Promise.all(Array.from({ length: slots }, async () => {
+    const connection = await acquire();
+    connection.release();
+  }));
+}
+
 async function metric<T>(name: string, read: () => Promise<T>) {
   try {
     return await read();
