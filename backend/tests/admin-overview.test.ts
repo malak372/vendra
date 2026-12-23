@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createAdminOverview } from '../src/lib/admin-overview';
+import { createAdminOverview, warmDashboardPool } from '../src/lib/admin-overview';
 import { adminReads } from '../src/lib/admin-reads';
 import { authDb, closeAuthDb } from '../src/lib/auth-db';
 
@@ -61,6 +61,73 @@ test('cold requests finish independently of one pending count and accept a real 
   assert.equal((await overview()).orders, 0);
   assert.equal((await orderCount()).orders_refreshing, false);
   assert.equal(calls, 1);
+});
+
+test('startup returns before the count, shares the pending scan and restores it on restart', async () => {
+  let saved: unknown;
+  const store: SnapshotStore = {
+    async load() { return saved; },
+    async save(value) { saved = value; },
+  };
+  let resolve!: (value: number) => void;
+  const result = new Promise<number>((finish) => { resolve = finish; });
+  let calls = 0;
+  const start = () => createAdminOverview(async (sql) => {
+    assert.match(sql, /COUNT\(\*\) AS orders FROM orders/);
+    calls++;
+    return [{ orders: await result }];
+  }, () => 1000, store);
+  const server = start();
+  const cold = await server.orderCount('startup');
+  assert.equal(cold.orders_refreshing, true);
+  assert.equal(cold.orders, null);
+  assert.deepEqual(await server.orderCount(), cold);
+  resolve(42);
+  await tick();
+  const warm = await server.orderCount();
+  assert.equal(warm.orders, 42);
+  assert.equal(warm.orders_as_of, new Date(1000).toISOString());
+  assert.deepEqual(await start().orderCount('startup'), warm);
+  assert.equal(calls, 1);
+});
+
+test('a closed tunnel at startup allows a request to retry, but a timed out scan still backs off', async () => {
+  for (const code of ['ECONNREFUSED', 'ER_QUERY_TIMEOUT']) {
+    let calls = 0;
+    const cache = createOrderCount(async () => {
+      if (++calls === 1) throw Object.assign(new Error('unavailable'), { code });
+      return 17;
+    }, () => 100);
+    await cache.read('startup');
+    await tick();
+    await cache.read();
+    await tick();
+    const refused = code === 'ECONNREFUSED';
+    assert.equal(calls, refused ? 2 : 1);
+    assert.equal(cache.current().orders, refused ? 17 : null);
+    assert.equal(cache.current().orders_retry_at, refused ? null : new Date(300100).toISOString());
+  }
+});
+
+test('startup warms only the parallel dashboard slots, releasing every successful checkout', async () => {
+  for (const counting of [true, false]) {
+    let checkedOut = 0;
+    let released = 0;
+    const warming = warmDashboardPool(counting, async () => {
+      checkedOut++;
+      return { release() { released++; } };
+    });
+    assert.equal(checkedOut, counting ? 2 : 3);
+    await warming;
+    assert.equal(released, checkedOut);
+  }
+  let tries = 0;
+  let released = 0;
+  await assert.rejects(warmDashboardPool(false, async () => {
+    if (++tries === 2) throw new Error('offline');
+    return { release() { released++; } };
+  }), /offline/);
+  assert.equal(released, 2);
 });
 
 test('one refresh serves stale data with its original timestamp then replaces it', async () => {

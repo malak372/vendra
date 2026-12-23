@@ -94,6 +94,10 @@ export default function Login() {
     setIsSubmitting(true);
     try {
       const user = await login(email.trim().toLowerCase(), password);
+      if (adminSignIn && user.role === "admin") {
+        navigate(redirect);
+        return;
+      }
       if (!adminSignIn && role === "seller" && user.role !== "merchant") {
         setError("Signed in, but this account is a shopper account (not a store owner).");
       }
