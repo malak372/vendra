@@ -16,7 +16,7 @@ export default function AdminActivity() {
   return (
     <AdminList
       title="Activity"
-      description="Marketplace events across all tenants."
+      description="Marketplace events across all tenants. Administrator security logs are separate."
       endpoint="/admin/events"
       columns={columns}
       filters={activityFilters}

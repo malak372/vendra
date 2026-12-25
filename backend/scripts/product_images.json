@@ -6,61 +6,12 @@
     "license": "CC0",
     "artist": "Mariano Fortuny, auteur du modèle"
   },
-  "Apparel:Dress": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/HK_MTR_woman_clothing_Adidas_black_mini_dress_September_2024_R12S_02.jpg/960px-HK_MTR_woman_clothing_Adidas_black_mini_dress_September_2024_R12S_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:HK MTR woman clothing Adidas black mini dress September 2024 R12S 02.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:HK_MTR_woman_clothing_Adidas_black_mini_dress_September_2024_R12S_02.jpg",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:JamezKinaLoon_V802\" title=\"User:JamezKinaLoon V802\">JamezKinaLoon V802</a>"
-  },
-  "Apparel:Hoodie": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Hoodie_m7agar.jpg/960px-Hoodie_m7agar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Hoodie m7agar.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Hoodie_m7agar.jpg",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:YoussefTahoun&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:YoussefTahoun (page does not exist)\">YoussefTahoun</a>"
-  },
   "Apparel:Jacket": {
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Black_worn_leather_jacket_detail_1.jpg/960px-Black_worn_leather_jacket_detail_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "title": "File:Black worn leather jacket detail 1.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Black_worn_leather_jacket_detail_1.jpg",
     "license": "CC0",
     "artist": "<a href=\"//commons.wikimedia.org/wiki/User:W.carter\" title=\"User:W.carter\">W.carter</a>"
-  },
-  "Apparel:Jeans": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Recycled_thread_made_from_old_jeans%2C_on_display_in_Hikarie.jpg/960px-Recycled_thread_made_from_old_jeans%2C_on_display_in_Hikarie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Recycled thread made from old jeans, on display in Hikarie.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Recycled_thread_made_from_old_jeans,_on_display_in_Hikarie.jpg",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Syced\" title=\"User:Syced\">Syced</a>"
-  },
-  "Apparel:Scarf": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Scarf%2C_Victoria_and_Albert_museum.jpg/960px-Scarf%2C_Victoria_and_Albert_museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Scarf, Victoria and Albert museum.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Scarf,_Victoria_and_Albert_museum.jpg",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Robert-brook\" title=\"User:Robert-brook\">Robert-brook</a>"
-  },
-  "Apparel:Socks": {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Ladies_all-wool_socks_1904.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "title": "File:Ladies all-wool socks 1904.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Ladies_all-wool_socks_1904.jpg",
-    "license": "Public domain",
-    "artist": "Unknown author<span style=\"display: none;\">Unknown author</span>"
-  },
-  "Apparel:T-Shirt": {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/A_boy_wearing_T-shirt_and_short_jeans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "title": "File:A boy wearing T-shirt and short jeans.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:A_boy_wearing_T-shirt_and_short_jeans.jpg",
-    "license": "Public domain",
-    "artist": "Josbert Lonnee"
-  },
-  "Baby:Baby Blanket": {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Baby_Doojo_sleeved_blanket_-_20090820.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "title": "File:Baby Doojo sleeved blanket - 20090820.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Baby_Doojo_sleeved_blanket_-_20090820.jpg",
-    "license": "Public domain",
-    "artist": "Ismini Kokkinou"
   },
   "Baby:Bib Set": {
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Baby_Bib_of_William_Anderson_Berryman.jpg/960px-Baby_Bib_of_William_Anderson_Berryman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -69,110 +20,12 @@
     "license": "Public domain",
     "artist": "Unknown author<span style=\"display: none;\">Unknown author</span>"
   },
-  "Books:Cookbook": {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Mrs._Welch%27s_Cookbook%2C_published_in_1884.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "title": "File:Mrs. Welch's Cookbook, published in 1884.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Mrs._Welch%27s_Cookbook,_published_in_1884.jpg",
-    "license": "Public domain",
-    "artist": "Unknown author<span style=\"display: none;\">Unknown author</span>"
-  },
-  "Books:Notebook": {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Trexler_notebook_entry.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "title": "File:Trexler notebook entry.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Trexler_notebook_entry.jpg",
-    "license": "Public domain",
-    "artist": "<a href=\"https://en.wikipedia.org/wiki/James_H._Trexler\" class=\"extiw\" title=\"en:James H. Trexler\">James H. Trexler</a>"
-  },
-  "Books:Novel": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Paulus_Fy_novel_cover.jpg/960px-Paulus_Fy_novel_cover.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Paulus Fy novel cover.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Paulus_Fy_novel_cover.jpg",
-    "license": "Public domain",
-    "artist": "S. W. Reynolds"
-  },
-  "Books:Planner": {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/FranklinPlanner.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "title": "File:FranklinPlanner.png",
-    "source": "https://commons.wikimedia.org/wiki/File:FranklinPlanner.png",
-    "license": "Public domain",
-    "artist": "<a href=\"https://en.wikipedia.org/wiki/User:Rorybowman\" class=\"extiw\" title=\"w:User:Rorybowman\">Rorybowman</a> (<a href=\"https://en.wikipedia.org/wiki/User_talk:Rorybowman\" class=\"extiw\" title=\"w:User talk:Rorybowman\">talk</a>)"
-  },
-  "Books:Sketchbook": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Thomas_Patch_-_A_Boy_with_Long_Curly_Hair%2C_Standing_Facing_the_Artist_-_B1977.14.309%2811%29_-_Yale_Center_for_British_Art.jpg/960px-Thomas_Patch_-_A_Boy_with_Long_Curly_Hair%2C_Standing_Facing_the_Artist_-_B1977.14.309%2811%29_-_Yale_Center_for_British_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Thomas Patch - A Boy with Long Curly Hair, Standing Facing the Artist - B1977.14.309(11) - Yale Center for British Art.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Thomas_Patch_-_A_Boy_with_Long_Curly_Hair,_Standing_Facing_the_Artist_-_B1977.14.309(11)_-_Yale_Center_for_British_Art.jpg",
-    "license": "CC0",
-    "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Thomas_Patch\" class=\"extiw\" title=\"w:en:Thomas Patch\"><span title=\"British artist (1725-1782)\">Thomas Patch</span></a></bdi>"
-  },
-  "Electronics:Charger": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/USA_phone_charger_at_airport_01.jpg/960px-USA_phone_charger_at_airport_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:USA phone charger at airport 01.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:USA_phone_charger_at_airport_01.jpg",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Grandmaster_Huon\" title=\"User:Grandmaster Huon\">Grandmaster Huon</a>"
-  },
-  "Electronics:Earbuds": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/ActiveSound_wireless_earbuds_by_Hykker_%28POJM200483%29.jpg/960px-ActiveSound_wireless_earbuds_by_Hykker_%28POJM200483%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:ActiveSound wireless earbuds by Hykker (POJM200483).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:ActiveSound_wireless_earbuds_by_Hykker_(POJM200483).jpg",
-    "license": "Public domain",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:WrS.tm.pl\" title=\"User:WrS.tm.pl\">Warszawska róg Szerokiej w Tomaszowie Mazowieckim, w województwie łódzkim, PL, EU</a>"
-  },
-  "Electronics:Phone Case": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/PhoneSpinner_Image.png/960px-PhoneSpinner_Image.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:PhoneSpinner Image.png",
-    "source": "https://commons.wikimedia.org/wiki/File:PhoneSpinner_Image.png",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Rexbye&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Rexbye (page does not exist)\">Rexbye</a>"
-  },
-  "Electronics:Power Bank": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Itel_power_bank_Nigeria.jpg/960px-Itel_power_bank_Nigeria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Itel power bank Nigeria.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Itel_power_bank_Nigeria.jpg",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Verified_legend&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Verified legend (page does not exist)\">Verified legend</a>"
-  },
   "Grocery:Olive Oil": {
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Bottle_of_olive_oil.jpg/960px-Bottle_of_olive_oil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "title": "File:Bottle of olive oil.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Bottle_of_olive_oil.jpg",
     "license": "CC0",
     "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://pixabay.com/users/margenauer-271373/\">margenauer from Pixabay</a>"
-  },
-  "Grocery:Tea": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Camellia_sinensis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-025.jpg/960px-Camellia_sinensis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Camellia sinensis - Köhler–s Medizinal-Pflanzen-025.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Camellia_sinensis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-025.jpg",
-    "license": "Public domain",
-    "artist": "Franz Eugen Köhler, <i>Köhler's Medizinal-Pflanzen</i>"
-  },
-  "Grocery:Za'atar": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Palestinian_za%27atar_and_Turkish_candy_in_Lotte_Plaza_Market%2C_Tampa%2C_Florida%2C_on_15_January_2025.jpg/960px-Palestinian_za%27atar_and_Turkish_candy_in_Lotte_Plaza_Market%2C_Tampa%2C_Florida%2C_on_15_January_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Palestinian za'atar and Turkish candy in Lotte Plaza Market, Tampa, Florida, on 15 January 2025.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Palestinian_za%27atar_and_Turkish_candy_in_Lotte_Plaza_Market,_Tampa,_Florida,_on_15_January_2025.jpg",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:MatthewHoobin\" title=\"User:MatthewHoobin\">MatthewHoobin</a>"
-  },
-  "Home:Candle": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Candle_Wax.jpg/960px-Candle_Wax.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Candle Wax.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Candle_Wax.jpg",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:SarKaLay\" title=\"User:SarKaLay\">SarKaLay</a>"
-  },
-  "Home:Cushion": {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/%22Cigar_Box%22_Pin_Cushion-saam_1986.65.92.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "title": "File:\"Cigar Box\" Pin Cushion-saam 1986.65.92.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:%22Cigar_Box%22_Pin_Cushion-saam_1986.65.92.jpg",
-    "license": "CC0",
-    "artist": ""
-  },
-  "Home:Lamp": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Shattered_light_fixture_3.jpg/960px-Shattered_light_fixture_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Shattered light fixture 3.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Shattered_light_fixture_3.jpg",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:W.carter\" title=\"User:W.carter\">W.carter</a>"
   },
   "Home:Mug": {
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Unknown_artist_-_Mug_-_1961.183_-_Cleveland_Museum_of_Art.jpg/960px-Unknown_artist_-_Mug_-_1961.183_-_Cleveland_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -181,139 +34,6 @@
     "license": "CC0",
     "artist": ""
   },
-  "Home:Rug": {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/EB1911_Carpet_-_Fig._4.%E2%80%94Persian_rug_using_tapestry_weave.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "title": "File:EB1911 Carpet - Fig. 4.—Persian rug using tapestry weave.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:EB1911_Carpet_-_Fig._4.%E2%80%94Persian_rug_using_tapestry_weave.jpg",
-    "license": "Public domain",
-    "artist": "<span lang=\"en\">Anonymous</span><span style=\"display:none\">Unknown author</span>"
-  },
-  "Home:Vase": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Siervaas_Berlage.jpg/960px-Siervaas_Berlage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Siervaas Berlage.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Siervaas_Berlage.jpg",
-    "license": "Public domain",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Hanhil\" title=\"User:Hanhil\">Hanhil</a> <span class=\"mw-valign-text-top noprint\" typeof=\"mw:File/Frameless\"><a href=\"//commons.wikimedia.org/wiki/File:Siervaas_Berlage.jpg#P170\" title=\"Edit this at Structured Data on Commons\"><img alt=\"Edit this at Structured Data on Commons\" src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"10\" height=\"10\" class=\"mw-file-element\" data-file-width=\"20\" data-file-height=\"20\"></a></span>"
-  },
-  "Baby:Onesie": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Lace_bodysuits_among_other_items_for_newborn_photography_-_20241116.jpg/960px-Lace_bodysuits_among_other_items_for_newborn_photography_-_20241116.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Lace bodysuits among other items for newborn photography - 20241116.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Lace_bodysuits_among_other_items_for_newborn_photography_-_20241116.jpg",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Tobias_ToMar_Maier\" title=\"User:Tobias ToMar Maier\">Tobias ToMar Maier</a>"
-  },
-  "Baby:Rattle": {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Rattle_%28PSF%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "title": "File:Rattle (PSF).png",
-    "source": "https://commons.wikimedia.org/wiki/File:Rattle_(PSF).png",
-    "license": "Public domain",
-    "artist": "<a href=\"https://en.wikipedia.org/wiki/Pearson_Scott_Foresman\" class=\"extiw\" title=\"en:Pearson Scott Foresman\">Pearson Scott Foresman</a>"
-  },
-  "Baby:Stroller": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Children-sitting-in-the-new-type-of-stroller-142340819115.jpg/960px-Children-sitting-in-the-new-type-of-stroller-142340819115.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Children-sitting-in-the-new-type-of-stroller-142340819115.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Children-sitting-in-the-new-type-of-stroller-142340819115.jpg",
-    "license": "Public domain",
-    "artist": "Unknown photographer"
-  },
-  "Beauty:Face Mask": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Cosmetic_skin_mask_for_cleavage.jpg/960px-Cosmetic_skin_mask_for_cleavage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Cosmetic skin mask for cleavage.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Cosmetic_skin_mask_for_cleavage.jpg",
-    "license": "CC0",
-    "artist": "Stan Kuch"
-  },
-  "Beauty:Hair Oil": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Your_Hair_Will_Look_Better.jpg/960px-Your_Hair_Will_Look_Better.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Your Hair Will Look Better.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Your_Hair_Will_Look_Better.jpg",
-    "license": "Public domain",
-    "artist": "Rowland’s Macassar Oil"
-  },
-  "Beauty:Lipstick": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/DiorLippenstift.jpg/960px-DiorLippenstift.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:DiorLippenstift.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:DiorLippenstift.jpg",
-    "license": "Public domain",
-    "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Sjr&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Sjr (page does not exist)\">Sjr</a>"
-  },
-  "Beauty:Moisturizer": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Rock-_Needs_Moisturizer_%2824618710909%29.jpg/960px-Rock-_Needs_Moisturizer_%2824618710909%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Rock- Needs Moisturizer (24618710909).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Rock-_Needs_Moisturizer_(24618710909).jpg",
-    "license": "Public domain",
-    "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/glaciernps/\">GlacierNPS</a>"
-  },
-  "Beauty:Perfume": {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Patent_drawing_for_a_bottle_for_%27Sleeping%27_perfume_by_Elsa_Schiaparelli%2C_1939._USD116055_crop_01.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "title": "File:Patent drawing for a bottle for 'Sleeping' perfume by Elsa Schiaparelli, 1939. USD116055 crop 01.png",
-    "source": "https://commons.wikimedia.org/wiki/File:Patent_drawing_for_a_bottle_for_%27Sleeping%27_perfume_by_Elsa_Schiaparelli,_1939._USD116055_crop_01.png",
-    "license": "Public domain",
-    "artist": "Unknown artist, patent drawing for a perfume bottle in the form of a candle in holder for 'Sleeping' fragrance. The original design by Marcel Vertes for Elsa Schiaparelli."
-  },
-  "Electronics:Smart Watch": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Black_Olio_Brown_Leather_Strap_Front.jpg/960px-Black_Olio_Brown_Leather_Strap_Front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Black Olio Brown Leather Strap Front.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Black_Olio_Brown_Leather_Strap_Front.jpg",
-    "license": "Public domain",
-    "artist": "United States Federal Communications Commission"
-  },
-  "Electronics:Speaker": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Beats_By_Dr._Dre_Pill_Portable_Bluetooth_Speaker_Black_N2.jpg/960px-Beats_By_Dr._Dre_Pill_Portable_Bluetooth_Speaker_Black_N2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Beats By Dr. Dre Pill Portable Bluetooth Speaker Black N2.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Beats_By_Dr._Dre_Pill_Portable_Bluetooth_Speaker_Black_N2.jpg",
-    "license": "CC0",
-    "artist": "Beats"
-  },
-  "Footwear:Boots": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Boots_of_a_man.jpg/960px-Boots_of_a_man.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Boots of a man.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Boots_of_a_man.jpg",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:W.carter\" title=\"User:W.carter\">W.carter</a>"
-  },
-  "Footwear:Loafers": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/A_Penny_Loafer.jpg/960px-A_Penny_Loafer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:A Penny Loafer.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:A_Penny_Loafer.jpg",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Wikipedia-ce\" title=\"User:Wikipedia-ce\">Wikipedia-ce</a>"
-  },
-  "Footwear:Running Shoes": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Running_shoes_display.JPG/960px-Running_shoes_display.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Running shoes display.JPG",
-    "source": "https://commons.wikimedia.org/wiki/File:Running_shoes_display.JPG",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:MarkBuckawicki\" title=\"User:MarkBuckawicki\">MarkBuckawicki</a>"
-  },
-  "Footwear:Sandals": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Pair_of_sandals%2C_leather_-_Museo_Egizio%2C_Turin_S_14090_p03.jpg/960px-Pair_of_sandals%2C_leather_-_Museo_Egizio%2C_Turin_S_14090_p03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Pair of sandals, leather - Museo Egizio, Turin S 14090 p03.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Pair_of_sandals,_leather_-_Museo_Egizio,_Turin_S_14090_p03.jpg",
-    "license": "CC0",
-    "artist": ""
-  },
-  "Footwear:Slippers": {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Slippers_%28drawing%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "title": "File:Slippers (drawing).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Slippers_(drawing).jpg",
-    "license": "CC0",
-    "artist": "<div class=\"fn value\">\nDavid Ring</div>"
-  },
-  "Footwear:Sneakers": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Avia_Shoes.jpg/960px-Avia_Shoes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Avia Shoes.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Avia_Shoes.jpg",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Nave_do_Conhecimento\" title=\"User:Nave do Conhecimento\">Nave do Conhecimento</a>"
-  },
-  "Garden:Garden Gloves": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Students_selecting_gardening_gloves_%2818555064718%29.jpg/960px-Students_selecting_gardening_gloves_%2818555064718%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Students selecting gardening gloves (18555064718).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Students_selecting_gardening_gloves_(18555064718).jpg",
-    "license": "Public domain",
-    "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/usfwssoutheast/\">USFWS/Southeast</a>"
-  },
   "Garden:Planter": {
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Maceta.jpg/960px-Maceta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "title": "File:Maceta.jpg",
@@ -321,61 +41,12 @@
     "license": "Public domain",
     "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Michelangelo-36\" title=\"User:Michelangelo-36\">Michelangelo-36</a>"
   },
-  "Garden:Seeds Pack": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/J._Steckler_Seed_Co.%2C_Ltd._garden_manual_1900_%2816385379498%29.jpg/960px-J._Steckler_Seed_Co.%2C_Ltd._garden_manual_1900_%2816385379498%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:J. Steckler Seed Co., Ltd. garden manual 1900 (16385379498).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:J._Steckler_Seed_Co.,_Ltd._garden_manual_1900_(16385379498).jpg",
-    "license": "Public domain",
-    "artist": "Henry G. Gilbert Nursery and Seed Trade Catalog Collection.; J. Steckler Seed Co."
-  },
-  "Garden:Watering Can": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Auguste_Renoir_-_A_Girl_with_a_Watering_Can_-_Google_Art_Project.jpg/960px-Auguste_Renoir_-_A_Girl_with_a_Watering_Can_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Auguste Renoir - A Girl with a Watering Can - Google Art Project.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_A_Girl_with_a_Watering_Can_-_Google_Art_Project.jpg",
-    "license": "Public domain",
-    "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Pierre-Auguste_Renoir\" class=\"extiw\" title=\"w:en:Pierre-Auguste Renoir\"><span title=\"French painter and sculptor (1841–1919)\">Pierre-Auguste Renoir</span></a></bdi>"
-  },
   "Grocery:Coffee Beans": {
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Roasted_coffee_beans.jpg/960px-Roasted_coffee_beans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "title": "File:Roasted coffee beans.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans.jpg",
     "license": "Public domain",
     "artist": "<a href=\"//commons.wikimedia.org/wiki/User:MarkSweep\" title=\"User:MarkSweep\">MarkSweep</a>"
-  },
-  "Grocery:Dates": {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Penny_Magazine_1832_020_Date-Palm%2C_and_Fruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "title": "File:Penny Magazine 1832 020 Date-Palm, and Fruit.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Penny_Magazine_1832_020_Date-Palm,_and_Fruit.jpg",
-    "license": "Public domain",
-    "artist": "Unknown artist<span style=\"display: none;\">Unknown artist</span>"
-  },
-  "Grocery:Halva": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Restaurant_Almyvita_%28Almyrida%29_-_dessert_%C3%A0_base_de_halva_de_tahine.jpg/960px-Restaurant_Almyvita_%28Almyrida%29_-_dessert_%C3%A0_base_de_halva_de_tahine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Restaurant Almyvita (Almyrida) - dessert à base de halva de tahine.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Restaurant_Almyvita_(Almyrida)_-_dessert_%C3%A0_base_de_halva_de_tahine.jpg",
-    "license": "CC0",
-    "artist": "<bdi><a href=\"https://www.wikidata.org/wiki/Q42790984\" class=\"extiw\" title=\"d:Q42790984\"><span title=\"French computing engineer\">Benoît Prieur</span></a></bdi>"
-  },
-  "Grocery:Honey": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Antiguan_honey_products_at_an_exhibition_in_Saint_Lucia.jpg/960px-Antiguan_honey_products_at_an_exhibition_in_Saint_Lucia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Antiguan honey products at an exhibition in Saint Lucia.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Antiguan_honey_products_at_an_exhibition_in_Saint_Lucia.jpg",
-    "license": "Public domain",
-    "artist": "Government of Antigua and Barbuda"
-  },
-  "Home:Blanket": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/India%2C_19th_century_-_Blanket_-_1918.16_-_Cleveland_Museum_of_Art.jpg/960px-India%2C_19th_century_-_Blanket_-_1918.16_-_Cleveland_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:India, 19th century - Blanket - 1918.16 - Cleveland Museum of Art.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:India,_19th_century_-_Blanket_-_1918.16_-_Cleveland_Museum_of_Art.jpg",
-    "license": "CC0",
-    "artist": ""
-  },
-  "Jewelry:Bracelet": {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Bracelet_%28jewelry%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "title": "File:Bracelet (jewelry).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Bracelet_(jewelry).jpg",
-    "license": "CC0",
-    "artist": "<div class=\"fn value\">\nDavid Ring</div>"
   },
   "Jewelry:Earrings": {
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/960px-1665_Girl_with_a_Pearl_Earring.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -391,47 +62,12 @@
     "license": "Public domain",
     "artist": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Kit.macallister&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Kit.macallister (page does not exist)\">Kit.macallister</a>"
   },
-  "Jewelry:Watch": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Alexei_Leonov.jpg/960px-Alexei_Leonov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Alexei Leonov.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Alexei_Leonov.jpg",
-    "license": "Public domain",
-    "artist": "This image or video was catalogued by Lyndon B. Johnson Space Center of the United States <a href=\"https://en.wikipedia.org/wiki/NASA\" class=\"extiw\" title=\"w:NASA\">National Aeronautics and Space Administration</a> (NASA) under <b>Photo ID:</b> <a rel=\"nofollow\" class=\"external text\" href=\"https://images.nasa.gov/search?q=S74-20824&amp;page=1&amp;media=image,video,audio&amp;yearStart=1920&amp;yearEnd=2026\">S74-20824</a>."
-  },
   "Sports:Dumbbells": {
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Exercise_equipment_%28rubber_ball%2C_light-weight_dumbbells%2C_jump_rope%29.jpg/960px-Exercise_equipment_%28rubber_ball%2C_light-weight_dumbbells%2C_jump_rope%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "title": "File:Exercise equipment (rubber ball, light-weight dumbbells, jump rope).jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Exercise_equipment_(rubber_ball,_light-weight_dumbbells,_jump_rope).jpg",
     "license": "Public domain",
     "artist": "CDC/ Debora Cartagena"
-  },
-  "Sports:Water Bottle": {
-    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Sports_cap_%28bottle%29_-_open.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "title": "File:Sports cap (bottle) - open.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Sports_cap_(bottle)_-_open.jpg",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Mikael_H%C3%A4ggstr%C3%B6m\" title=\"User:Mikael Häggström\">Mikael Häggström</a>"
-  },
-  "Toys:Board Game": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Board_game_pieces.jpg/960px-Board_game_pieces.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Board game pieces.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Board_game_pieces.jpg",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Mshuang2\" title=\"User:Mshuang2\">Mshuang2</a>"
-  },
-  "Toys:Building Blocks": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Building_blocks_design-2.jpg/960px-Building_blocks_design-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Building blocks design-2.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Building_blocks_design-2.jpg",
-    "license": "CC0",
-    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:SAHAYA_RAJAN_S\" title=\"User:SAHAYA RAJAN S\">SAHAYA RAJAN S</a>"
-  },
-  "Toys:Kite": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Children_playing_with_kites%2C_Afghanistan_-_20121209.jpg/960px-Children_playing_with_kites%2C_Afghanistan_-_20121209.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:Children playing with kites, Afghanistan - 20121209.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Children_playing_with_kites,_Afghanistan_-_20121209.jpg",
-    "license": "Public domain",
-    "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/39955793@N07\">U.S. Department of Defense Current Photos</a>"
   },
   "Toys:Puzzle": {
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Der_B%C3%BCcherwurm_-_Jigsaw_puzzle.jpg/960px-Der_B%C3%BCcherwurm_-_Jigsaw_puzzle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -446,20 +82,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Gold_necklace_MET_DP336810.jpg",
     "license": "CC0",
     "artist": ""
-  },
-  "Sports:Football": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/President_William_J._Clinton_Kicking_a_Soccer_Ball_-_DPLA_-_37ba2c68327df7d00558e9bf38f4ee51.jpg/960px-President_William_J._Clinton_Kicking_a_Soccer_Ball_-_DPLA_-_37ba2c68327df7d00558e9bf38f4ee51.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:President William J. Clinton Kicking a Soccer Ball - DPLA - 37ba2c68327df7d00558e9bf38f4ee51.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:President_William_J._Clinton_Kicking_a_Soccer_Ball_-_DPLA_-_37ba2c68327df7d00558e9bf38f4ee51.jpg",
-    "license": "Public domain",
-    "artist": "President (1993-2001 : Clinton). White House Photograph Office. 1/20/1993-1/20/2001"
-  },
-  "Sports:Gym Bag": {
-    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/%28US%29_BAG%2C_DUFFEL_%28Escadron_de_protection%29%2C_2002.1535%282%29.jpg/960px-%28US%29_BAG%2C_DUFFEL_%28Escadron_de_protection%29%2C_2002.1535%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "title": "File:(US) BAG, DUFFEL (Escadron de protection), 2002.1535(2).jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:(US)_BAG,_DUFFEL_(Escadron_de_protection),_2002.1535(2).jpg",
-    "license": "CC0",
-    "artist": "Anonyme"
   },
   "Toys:Plush Bear": {
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/BoydsB.JPG/960px-BoydsB.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",

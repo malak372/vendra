@@ -10,13 +10,13 @@ import { registerAdminAccountActions } from './admin-account.routes';
 import { createAdminAccountActions } from '../lib/admin-accounts';
 import { log } from '../lib/logger';
 export const adminRouter=Router();
+adminRouter.use('/admin', (_req, res, next) => {
+  res.locals.adminStarted = performance.now();
+  next();
+});
 adminRouter.use('/admin', requireIdentity, requireRole('admin'));
 registerAdminReads(adminRouter, adminReads);
 registerAdminAccountActions(adminRouter, createAdminAccountActions(), requireAuthWrites, log);
-adminRouter.get('/admin/overview',async(_req,res)=>{
- const [stores,products,orders,tenants]=await Promise.all([prisma.stores.count(),prisma.products.count(),prisma.orders.count(),prisma.tenants.count()]);
- json(res,{stores,products,orders,tenants});
-});
 adminRouter.post('/admin/search/reindex',async(req,res)=>{
  if(!process.env.ELASTICSEARCH_URL)throw new HttpError(503,'Set ELASTICSEARCH_URL first');
  const storeId=req.body?.storeId===undefined?undefined:integer(req.body.storeId,'storeId');

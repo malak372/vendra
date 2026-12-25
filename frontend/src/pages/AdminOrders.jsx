@@ -104,7 +104,7 @@ export function AdminOrderDetail() {
               </dl>
             </section>
             <section className="va-admin-panel" aria-labelledby="admin-order-payment">
-              <h2 className="va-admin-detail-heading" id="admin-order-payment">Payment summary</h2>
+              <h2 className="va-admin-detail-heading" id="admin-order-payment">Order totals</h2>
               <dl className="va-admin-payment">
                 {[["Subtotal", "subtotal"], ["Shipping fee", "shipping_fee"], ["Discount", "discount"], ["Total", "total"]].map(([label, field]) => (
                   <div key={field}><dt>{label}</dt><dd>{amountLabel(order[field], order.currency)}</dd></div>

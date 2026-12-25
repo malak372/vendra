@@ -2,11 +2,16 @@ import type { RowDataPacket } from 'mysql2';
 import type { events_event_type, orders_channel, orders_status } from '../../generated/prisma/enums';
 import { authDb } from './auth-db';
 import type { AdminFilters } from './admin-filters';
+import { createAdminOverview } from './admin-overview';
+import { localSnapshot } from './admin-order-count';
 import { HttpError } from './http';
 
 type Page = { limit: number; skip: number };
 type Account = { id: string; email: string; role: 'admin' | 'customer' | 'merchant'; is_active: number; created_at: Date };
 type Store = { id: number; tenant_id: number; name: string; slug: string; currency: string };
+type MerchantPreview = RowDataPacket & {
+  store_id: number; tenant_id: number; email: string; merchant_count: string;
+};
 type Event = {
   id: string; tenant_id: number; store_id: number; event_type: events_event_type;
   order_id: string | null; product_id: string | null; occurred_at: Date;
@@ -73,7 +78,7 @@ async function selectPage<T>(page: Page, fields: string, from: string, id: strin
     );
     return rows;
   } catch (error) {
-    if ((error as { errno?: number }).errno === 3024) throw new AdminSearchTimeout();
+    if ([1317, 3024].includes((error as { errno: number }).errno)) throw new AdminSearchTimeout();
     throw error;
   } finally {
     // Avoid accumulating one cached statement for each combination of optional filters.
@@ -118,6 +123,27 @@ function orderOutput<T extends {
 }
 
 export const adminReads = {
+  ...createAdminOverview(undefined, Date.now, localSnapshot),
+
+  async numericSearch(id: string) {
+    // Independent primary-key lookups in one round trip. No relationships are inferred from equal IDs.
+    type Matches = {
+      title: string | null; sku: string | null; order_number: string | null; status: string | null;
+      total: string | null; currency: string | null; name: string | null; slug: string | null;
+      email: string | null; role: string | null; event_type: string | null; store_id: number | null;
+    };
+    const [rows] = await authDb().execute<(RowDataPacket & Matches)[]>(`
+      SELECT /*+ MAX_EXECUTION_TIME(1200) */ p.title, p.sku, o.order_number, o.status, o.total, o.currency,
+        s.name, s.slug, u.email, u.role, e.event_type, e.store_id
+      FROM (SELECT CAST(? AS UNSIGNED) AS id) needle
+      LEFT JOIN products p ON p.id = needle.id
+      LEFT JOIN orders o ON o.id = needle.id
+      LEFT JOIN stores s ON s.id = needle.id
+      LEFT JOIN app_users u ON u.id = needle.id
+      LEFT JOIN events e ON e.id = needle.id`, [id]);
+    return rows[0] as Matches;
+  },
+
   merchants(page: Page, filters: AdminFilters<'merchants'>) {
     const where = accountConditions({ ...filters, role: 'merchant' });
     if (filters.store_id !== undefined || filters.tenant_id !== undefined) {
@@ -143,6 +169,33 @@ export const adminReads = {
     where.prefix('s.slug', filters.slug);
     if (search) where.add("(s.slug LIKE ? ESCAPE '=' OR s.name LIKE ? ESCAPE '=')", literalPrefix(search), literalPrefix(search));
     return selectPage<Store>(page, 's.id, s.tenant_id, s.name, s.slug, s.currency', 'stores s', 's.id', where, filters.sort ?? 'id_asc');
+  },
+
+  async withMerchants(stores: Store[]) {
+    if (!stores.length) return [];
+    // Batch just the visible page. Cap previews without truncating the filtered merchant directory.
+    const [rows] = await authDb().query<MerchantPreview[]>(`
+      SELECT /*+ MAX_EXECUTION_TIME(1200) */ store_id, tenant_id, email, merchant_count
+      FROM (
+        SELECT a.store_id, a.tenant_id, u.email,
+          ROW_NUMBER() OVER (PARTITION BY a.store_id, a.tenant_id ORDER BY u.id) AS position_in_store,
+          COUNT(*) OVER (PARTITION BY a.store_id, a.tenant_id) AS merchant_count
+        FROM merchant_assignments a
+        JOIN stores s ON s.id = a.store_id AND s.tenant_id = a.tenant_id
+        JOIN app_users u ON u.id = a.user_id AND u.role = 'merchant'
+        WHERE a.store_id IN (?)
+      ) ranked WHERE position_in_store <= 2
+      ORDER BY store_id, position_in_store`, [stores.map(({ id }) => id)]);
+    const groups = new Map<number, MerchantPreview[]>();
+    for (const row of rows) {
+      const group = groups.get(row.store_id) ?? [];
+      group.push(row);
+      groups.set(row.store_id, group);
+    }
+    return stores.map((store) => {
+      const group = (groups.get(store.id) ?? []).filter((row) => row.tenant_id === store.tenant_id);
+      return { ...store, merchant_count: Number(group[0]?.merchant_count ?? 0), merchants: group.map(({ email }) => email) };
+    });
   },
 
   async assignments(id: bigint, { limit, skip }: Page): Promise<Assignment[] | null> {

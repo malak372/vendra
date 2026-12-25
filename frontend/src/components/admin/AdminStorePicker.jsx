@@ -13,7 +13,7 @@ export default function AdminStorePicker() {
     const controller = new AbortController();
     request("/admin/stores", { query: { page, limit: PAGE_SIZE }, signal: controller.signal })
       .then((response) => {
-        if (!controller.signal.aborted) setResult({ page, attempt, stores: readAdminPage(response, page) });
+        if (!controller.signal.aborted) setResult({ page, attempt, stores: readAdminPage(response, page), hasMore: response.has_more });
       })
       .catch((error) => {
         if (!controller.signal.aborted) setResult({ page, attempt, error });
@@ -62,7 +62,7 @@ export default function AdminStorePicker() {
         <button
           className="va-admin-button va-admin-button-outline"
           type="button"
-          disabled={!hasNextPage(page, stores?.length === PAGE_SIZE)}
+          disabled={!hasNextPage(page, current?.hasMore ?? stores?.length === PAGE_SIZE)}
           onClick={() => move(page + 1)}
         >
           Next <Icon name="chevron-right" />

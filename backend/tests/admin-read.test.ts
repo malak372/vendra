@@ -26,6 +26,31 @@ const product = {
 };
 let readCount = 0;
 const reads: Reads = {
+  async orderCount() {
+    readCount++;
+    return { orders: 9, orders_as_of: timestamp.toISOString(), orders_retry_at: null, orders_refreshing: false };
+  },
+  async numericSearch(id) {
+    readCount++;
+    assert.ok(id === orderId.toString() || id === '27');
+    return {
+      title: 'Test', sku: 'TEST', order_number: 'TEST', status: 'paid', total: '9999999999.99', currency: 'USD',
+      name: null, slug: null, email: 'owner@example.test', role: id === '27' ? 'customer' : 'merchant',
+      event_type: 'order_placed', store_id: 1,
+    };
+  },
+  async overview() {
+    readCount++;
+    return {
+      users: 4, products: 5, orders: 9, stores: 1, tenants: 1, orders_as_of: timestamp.toISOString(), orders_retry_at: null,
+      orders_refreshing: false,
+      order_window: 1000, order_values: [{ currency: 'ILS', amount: '1234.50', eligible: 2 }],
+    };
+  },
+  async withMerchants(stores) {
+    readCount++;
+    return stores.map((store) => ({ ...store, merchant_count: 0, merchants: [] }));
+  },
   async merchants(page, filters) {
     readCount++;
     if (page.limit === 5) {
@@ -101,6 +126,7 @@ const reads: Reads = {
 const app = express();
 const router = Router();
 router.use('/admin', (req, res, next) => {
+  res.locals.adminStarted = performance.now();
   // Tests supply the result of a verified session without creating a Redis session.
   const role = req.get('x-test-role');
   if (role) {
@@ -143,7 +169,7 @@ test('all new read routes reject missing sessions and non-admin users before que
   const beforeReads = readCount;
   for (const route of [
     '/merchants', '/merchants/1/assignments', '/orders', '/orders/1', '/orders/1/items', '/products',
-    '/stores', '/users', '/events', '/search?q=abcd',
+    '/stores', '/users', '/events', '/search?q=abcd', '/overview', '/overview/orders',
   ]) {
     assert.equal((await get(route, '')).status, 401);
     assert.equal((await get(route, 'customer')).status, 403);
@@ -165,11 +191,29 @@ test('invalid queries, dates and identifiers are rejected before querying', asyn
     '/products?min_price=100000000.00', '/products?min_stock=3&max_stock=2', '/products?stock=0',
     '/stores?currency=EU', '/users?role=password', '/events?event_type=toString', '/events?product_id=18446744073709551616',
     '/search?q=ab', '/search?q=abc&q=def', '/search?q=abc&category=reports', `/search?q=${'a'.repeat(191)}`,
-    '/stores?sort=id_desc%3BSELECT%201',
+    '/stores?sort=id_desc%3BSELECT%201', '/overview?status=paid', '/stores?is_active=true', '/merchants?approval=pending',
+    '/overview/orders?refresh=true', '/search?q=18446744073709551616',
   ]) {
     assert.equal((await get(route)).status, 400, route);
   }
   assert.equal(readCount, beforeReads);
+});
+
+test('admin overview returns only the server metrics and disallows HTTP caching', async () => {
+  const response = await get('/overview');
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(await response.json(), await reads.overview());
+});
+
+test('count polling returns only the snapshot and supports admin timing without another overview', async () => {
+  const before = readCount;
+  const response = await get('/overview/orders');
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.match(response.headers.get('server-timing')!, /^admin;dur=\d+\.\d$/);
+  assert.equal(readCount, before + 1);
+  assert.deepEqual(await response.json(), await reads.orderCount());
 });
 
 test('lists trim lookahead and keep the shared pagination envelope', async () => {
@@ -252,7 +296,8 @@ test('store, user and activity filters are forwarded with consistent pagination 
   const stores = await get('/stores?page=3&name=Harbor&slug=harbor&tenant_id=2&currency=gbp&sort=id_desc');
   assert.equal(stores.status, 200);
   assert.deepEqual(await stores.json(), {
-    data: [{ id: 1, name: 'Harbor', slug: 'harbor', tenant_id: 2, currency: 'GBP' }], page: 3, limit: 20, has_more: false,
+    data: [{ id: 1, name: 'Harbor', slug: 'harbor', tenant_id: 2, currency: 'GBP', merchant_count: 0, merchants: [] }],
+    page: 3, limit: 20, has_more: false,
   });
   const users = await get(`/users?id=${orderId}&q=owner&role=merchant&is_active=false&from=2024-01-01&to=2024-01-31`);
   assert.equal(users.status, 200);
@@ -264,14 +309,26 @@ test('store, user and activity filters are forwarded with consistent pagination 
   });
 });
 
+test('global ID search normalizes IDs and never labels a customer as a merchant', async () => {
+  const { groups } = await (await get('/search?q=00027')).json();
+  assert.deepEqual(groups[3], { category: 'merchants', results: [], unavailable: false });
+  assert.deepEqual(groups[4].results, [{ id: '27', label: 'owner@example.test', detail: 'customer' }]);
+  assert.deepEqual(groups[2].results, []);
+});
+
 test('global search bounds each group, routes numeric IDs and isolates slow categories', async () => {
+  const before = readCount;
   const response = await get(`/search?q=${orderId}`);
+  assert.equal(readCount, before + 1);
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('cache-control'), 'no-store');
   const { groups } = await response.json();
   assert.deepEqual(groups.map(({ category, results }: { category: string; results: unknown[] }) => [category, results.length]), [
-    ['products', 5], ['orders', 1], ['stores', 0], ['merchants', 1], ['users', 1], ['activity', 1],
+    ['products', 1], ['orders', 1], ['stores', 0], ['merchants', 1], ['users', 1], ['activity', 1],
   ]);
+  assert.equal(groups[1].results[0].detail, 'paid · 9999999999.99 USD');
+  const scopedProducts = await get(`/search?q=${orderId}&category=products`);
+  assert.equal((await scopedProducts.json()).groups[0].results.length, 5);
   assert.deepEqual(groups[4].results[0], { id: orderId.toString(), label: 'owner@example.test', detail: 'merchant' });
   const scoped = await get('/search?q=TEST&category=orders');
   assert.equal(scoped.status, 200);
