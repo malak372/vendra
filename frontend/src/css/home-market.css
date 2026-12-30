@@ -29,10 +29,10 @@
 /* ---------------- hero ---------------- */
 .vh2-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: clamp(28px, 4vw, 64px);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
+  gap: clamp(28px, 4vw, 56px);
   align-items: center;
-  max-width: 1240px;
+  max-width: 1360px;
   margin: 0 auto;
   padding: clamp(36px, 6vw, 84px) 24px clamp(40px, 5vw, 72px);
 }
@@ -40,7 +40,7 @@
 .vh2-hero h1 {
   margin: 0;
   max-width: 13ch;
-  font-size: clamp(2.4rem, 5.2vw, 4.3rem);
+  font-size: clamp(2.3rem, 4.4vw, 3.9rem);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.045em;
@@ -71,9 +71,9 @@
 .vh2-wall {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(3, clamp(96px, 10.5vw, 150px));
-  gap: 10px;
-  padding: 12px;
+  grid-template-rows: repeat(3, clamp(110px, 13vw, 205px));
+  gap: 12px;
+  padding: 14px;
   border-radius: 28px;
   background: var(--forest);
   box-shadow: 0 30px 60px -34px rgba(11, 61, 46, 0.8);

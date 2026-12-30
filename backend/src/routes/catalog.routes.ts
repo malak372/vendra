@@ -83,18 +83,57 @@ catalogRouter.get('/catalog/price-range',async(_req,res)=>{
  json(res,{min_price:rows[0]?.min_price==null?null:String(rows[0].min_price),max_price:rows[0]?.max_price==null?null:String(rows[0].max_price)});
 });
 
+// Best sellers need a GROUP BY over every order item, which is slow on the full dataset.
+// The result is computed in the background and kept in memory; until it is ready the
+// endpoint answers at once with active products that have a real image.
+const TRENDING_TTL_MS=10*60_000;
+const TRENDING_WAIT_MS=1500;
+let trendingCache:{at:number;rows:RowDataPacket[]}|null=null;
+let trendingJob:Promise<RowDataPacket[]>|null=null;
+const trendingRow=(r:RowDataPacket)=>({id:String(r.id),title:r.title,category:r.category,price:String(r.price),stock_qty:Number(r.stock_qty),
+ image_url:r.image_url,store_id:r.store_id,store_name:r.store_name,store_slug:r.store_slug,currency:r.currency,sold_count:Number(r.sold_count??0)});
+function refreshTrending(){
+ if(!trendingJob){
+  trendingJob=authDb().query<RowDataPacket[]>(`
+  SELECT p.id,p.title,p.category,p.price,p.stock_qty,p.image_url,p.store_id,
+  s.name AS store_name,s.slug AS store_slug,s.currency, t.sold_count
+  FROM (SELECT product_id,SUM(quantity) AS sold_count FROM order_items GROUP BY product_id
+  ORDER BY sold_count DESC,product_id ASC LIMIT 30) t
+  JOIN products p ON p.id=t.product_id AND p.is_active=1
+  JOIN stores s ON s.id=p.store_id AND s.tenant_id=p.tenant_id
+  ORDER BY t.sold_count DESC,p.id ASC`).then(([rows])=>{trendingCache={at:Date.now(),rows};return rows;})
+  .finally(()=>{trendingJob=null;});
+ }
+ return trendingJob;
+}
+setTimeout(()=>{refreshTrending().catch(()=>{});},3000).unref?.();
+
 catalogRouter.get('/catalog/trending',async(req,res)=>{
  const limit=integer(req.query.limit??'8','limit',1,30);
- const [rows]=await authDb().query<RowDataPacket[]>(`
- SELECT p.id,p.title,p.category,p.price,p.stock_qty,p.image_url,p.store_id,
- s.name AS store_name,s.slug AS store_slug,s.currency, t.sold_count
- FROM (SELECT product_id,SUM(quantity) AS sold_count FROM order_items GROUP BY product_id
- ORDER BY sold_count DESC,product_id ASC LIMIT ?) t
- JOIN products p ON p.id=t.product_id AND p.is_active=1
- JOIN stores s ON s.id=p.store_id AND s.tenant_id=p.tenant_id
- ORDER BY t.sold_count DESC,p.id ASC`,[limit]);
- json(res,{data:rows.map(r=>({id:String(r.id),title:r.title,category:r.category,price:String(r.price),stock_qty:Number(r.stock_qty),
- image_url:r.image_url,store_id:r.store_id,store_name:r.store_name,store_slug:r.store_slug,currency:r.currency,sold_count:Number(r.sold_count)}))});
+ let rows:RowDataPacket[]|null=null;
+ if(trendingCache&&Date.now()-trendingCache.at<TRENDING_TTL_MS) rows=trendingCache.rows;
+ else{
+  const job=refreshTrending();
+  job.catch(()=>{});
+  if(trendingCache) rows=trendingCache.rows; // serve the stale list while refreshing
+  else rows=await Promise.race([job,new Promise<null>(r=>setTimeout(()=>r(null),TRENDING_WAIT_MS))]).catch(()=>null);
+ }
+ if(!rows){
+  const [fast]=await authDb().query<RowDataPacket[]>(`
+  SELECT p.id,p.title,p.category,p.price,p.stock_qty,p.image_url,p.store_id,
+  s.name AS store_name,s.slug AS store_slug,s.currency, 0 AS sold_count
+  FROM products p JOIN stores s ON s.id=p.store_id AND s.tenant_id=p.tenant_id
+  WHERE p.is_active=1 AND p.image_url IS NOT NULL AND p.image_url<>''
+  ORDER BY (p.id*7919)%10007 LIMIT 300`);
+  // a new category and a new store first, so the list is not twelve planters from one shop
+  const cats=new Set<string>(); const stores=new Set<number>(); const first:RowDataPacket[]=[]; const rest:RowDataPacket[]=[];
+  for(const r of fast){
+   if(!cats.has(r.category)&&!stores.has(r.store_id)){ first.push(r); cats.add(r.category); stores.add(r.store_id); }
+   else rest.push(r);
+  }
+  rows=[...first,...rest];
+ }
+ json(res,{data:rows.slice(0,limit).map(trendingRow)});
 });
 
 catalogRouter.get('/catalog/products/:id',async(req,res)=>{

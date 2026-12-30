@@ -47,13 +47,15 @@ export default function Home() {
     listCategories().then(setCategories).catch(() => {});
 
     // Best sellers first; fall back to top-rated products when there are no sales yet
-    listTrending(16)
-      .then(async (rows) => (rows.length >= 8 ? rows : (await listProducts({ sort: "rating", limit: 16 })).data))
+    listTrending(30)
+      .then(async (rows) => (rows.length >= 8 ? rows : (await listProducts({ sort: "rating", limit: 30 })).data))
       .then((rows) => {
-        const real = rows.filter((p) => p.image && !p.image.startsWith("data:"));
-        const pool = real.length >= 7 ? real : rows;
-        setWall(pool.slice(0, 7).map(withImage));
-        setTrending(rows.slice(0, 8).map(withImage));
+        // Products with a real photo go first, drawn pictures only fill the gaps
+        const isReal = (p) => p.image && !p.image.startsWith("data:");
+        const ordered = [...rows.filter(isReal), ...rows.filter((p) => !isReal(p))];
+        setWall(ordered.slice(0, 8).map(withImage));
+        const rest = ordered.slice(8);
+        setTrending((rest.length >= 8 ? rest : ordered).slice(0, 8).map(withImage));
       })
       .catch(() => {});
 
@@ -127,7 +129,7 @@ export default function Home() {
 
         {/* The market wall: real products, each tagged with the store that sells it */}
         <div className="vh2-wall" aria-label="Products from different stores">
-          {(wall.length ? wall : Array.from({ length: 7 }, (_, i) => ({ id: `s${i}` }))).map((p, i) => (
+          {(wall.length ? wall : Array.from({ length: 8 }, (_, i) => ({ id: `s${i}` }))).map((p, i) => (
             <Link key={p.id} to={p.name ? `/product/${encodeURIComponent(p.id)}` : "/products"} className={`vh2-tile vh2-tile-${i}`} aria-label={p.name ? `${p.name} from ${p.store}` : "Loading product"}>
               {p.image ? <img src={p.image} alt="" loading={i < 3 ? "eager" : "lazy"} /> : <span className="vh2-tile-skeleton" />}
               {p.name && (
