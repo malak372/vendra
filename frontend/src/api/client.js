@@ -62,7 +62,7 @@ export function setGuestCartId(id) {
 
 // ---------- core request ----------
 
-export async function request(path, { method = "GET", body, query, auth = true, cartId, signal } = {}) {
+export async function request(path, { method = "GET", body, query, auth = true, cartId, signal, headers: extraHeaders } = {}) {
   let url = `${API_BASE}${path}`;
   if (query) {
     const params = new URLSearchParams();
@@ -79,6 +79,7 @@ export async function request(path, { method = "GET", body, query, auth = true, 
   const token = auth ? getToken() : null;
   if (token) headers.Authorization = `Bearer ${token}`;
   if (cartId) headers["x-cart-id"] = cartId;
+  if (extraHeaders) Object.assign(headers, extraHeaders);
 
   let response;
   try {

@@ -114,7 +114,7 @@ export default function Stores() {
                     <Link to={`/products?store=${encodeURIComponent(store.slug)}`}>{store.name}</Link>
                   </h3>
                   <p className="vp-card-desc">
-                    {store.product_count} product{store.product_count === 1 ? "" : "s"} available
+                    {store.product_count == null ? "Browse this store's products" : `${store.product_count} product${store.product_count === 1 ? "" : "s"} available`}
                   </p>
                   <div className="vp-card-footer">
                     <span />

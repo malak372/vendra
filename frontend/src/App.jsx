@@ -29,6 +29,12 @@ import AdminOrders, { AdminOrderDetail } from "./pages/AdminOrders";
 import AdminProducts from "./pages/AdminProducts";
 import AdminReports from "./pages/AdminReports";
 import AdminSettings from "./pages/AdminSettings";
+import MerchantGate from "./components/merchant/MerchantGate";
+import MerchantLayout from "./components/merchant/MerchantLayout";
+import MerchantOverview from "./pages/merchant/MerchantOverview";
+import MerchantProducts from "./pages/merchant/MerchantProducts";
+import MerchantOrders from "./pages/merchant/MerchantOrders";
+import MerchantStore from "./pages/merchant/MerchantStore";
 
 function StorefrontLayout() {
   return (
@@ -58,6 +64,17 @@ function App() {
             <Route path="reports" element={<AdminReports />} />
             <Route path="settings" element={<AdminSettings />} />
             <Route path="*" element={<AdminPageUnavailable />} />
+          </Route>
+        </Route>
+
+        {/* Store owner (merchant) workspace */}
+        <Route path="/merchant" element={<MerchantGate />}>
+          <Route element={<MerchantLayout />}>
+            <Route index element={<MerchantOverview />} />
+            <Route path="products" element={<MerchantProducts key="products" mode="products" />} />
+            <Route path="inventory" element={<MerchantProducts key="inventory" mode="inventory" />} />
+            <Route path="orders" element={<MerchantOrders />} />
+            <Route path="store" element={<MerchantStore />} />
           </Route>
         </Route>
 

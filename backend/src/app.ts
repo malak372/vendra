@@ -16,6 +16,7 @@ import { statsRouter } from './routes/stats.routes';
 import { featuredRouter } from './routes/featured.routes';
 import { reviewsRouter } from './routes/reviews.routes';
 import { wishlistRouter } from './routes/wishlist.routes';
+import { publicCache } from './middleware/public-cache';
 export const app=express();
 const origin=process.env.FRONTEND_ORIGIN;
 app.disable('x-powered-by');
@@ -24,6 +25,7 @@ app.use(express.json({limit:'256kb'}));
 app.use((req,res,next)=>{
  const started=Date.now();res.on('finish',()=>log('info','request',{method:req.method,path:req.path,status:res.statusCode,durationMs:Date.now()-started}));next();
 });
+app.use('/api',publicCache);
 app.use('/api',healthRouter);
 app.use('/api',statsRouter);
 app.use('/api',featuredRouter);

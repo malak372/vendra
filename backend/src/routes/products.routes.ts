@@ -28,10 +28,10 @@ productsRouter.get("/stores/:slug/products", async (req, res, next) => {
         ...(category ? { category } : {}),
         ...(search ? { title: { contains: search } } : {}),
       },
-      select: { id: true, sku: true, title: true, category: true, price: true, stock_qty: true },
+      select: { id: true, sku: true, title: true, category: true, price: true, old_price: true, stock_qty: true, image_url: true },
       orderBy: { id: "asc" }, skip: (page - 1) * limit, take: limit,
     });
     // BigInt is not JSON-serializable in JavaScript; convert IDs to strings.
-    res.json({ store, data: products.map((p) => ({ ...p, id: p.id.toString(), price: p.price.toString() })), page, limit });
+    res.json({ store, data: products.map((p) => ({ ...p, id: p.id.toString(), price: p.price.toString(), old_price: p.old_price?.toString() ?? null })), page, limit });
   } catch (err) { next(err); }
 });
